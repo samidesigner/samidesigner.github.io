@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio Manager · Sami Ullah</title>
+<style>
+  :root { --paper:#f2efe8; --paper2:#e8e4da; --ink:#141413; --muted:#64625b; --line:rgba(20,20,19,.16); --accent:#2b45ff; --ok:#1d8a4e; --bad:#c62f2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--paper); color:var(--ink); }
+  header { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; padding:.9rem 1.25rem; background:var(--ink); color:var(--paper); }
+  header h1 { font-size:1rem; margin:0 1rem 0 0; font-weight:600; }
+  header .sp { flex:1; }
+  button, .file { font:inherit; border:0; border-radius:999px; padding:.55rem .95rem; cursor:pointer; background:var(--paper); color:var(--ink); }
+  button.primary { background:var(--accent); color:#fff; }
+  button.ghost { background:transparent; color:inherit; box-shadow:inset 0 0 0 1px currentColor; }
+  button.small { padding:.3rem .6rem; font-size:.82rem; }
+  button.danger { background:var(--bad); color:#fff; }
+  .file input { display:none; }
+  main { display:grid; grid-template-columns: 340px 1fr; min-height: calc(100vh - 56px); }
+  aside { border-right:1px solid var(--line); padding:1rem; overflow:auto; max-height: calc(100vh - 56px); position:sticky; top:56px; }
+  .help { font-size:.85rem; color:var(--muted); margin:.25rem 0 1rem; }
+  .list { list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+  .row { display:grid; grid-template-columns: 1fr auto; gap:.4rem; align-items:center; padding:.6rem .7rem; border-radius:8px; background:#fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; }
+  .row.active { box-shadow:0 0 0 2px var(--accent); }
+  .row .t { font-weight:600; }
+  .row .m { font-size:.78rem; color:var(--muted); }
+  .row .btns { display:flex; gap:.2rem; }
+  .badge { display:inline-block; font-size:.7rem; padding:.05rem .4rem; border-radius:999px; background:var(--paper2); margin-right:.25rem; }
+  .badge.off { background:#f5d9d9; }
+  .badge.feat { background:#dfe4ff; }
+  section.editor { padding:1.25rem 1.5rem 4rem; overflow:auto; }
+  .empty { color:var(--muted); padding:3rem 0; }
+  fieldset { border:0; padding:0; margin:0 0 1.5rem; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.9rem 1rem; }
+  legend { font-weight:700; margin-bottom:.6rem; font-size:1.05rem; grid-column:1/-1; }
+  label { display:grid; gap:.3rem; font-size:.82rem; color:var(--muted); }
+  label.full { grid-column:1/-1; }
+  input[type=text], input[type=number], textarea, select { font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; padding:.55rem .65rem; width:100%; }
+  textarea { min-height: 84px; resize: vertical; }
+  textarea.code { font:12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; min-height: 320px; }
+  .check { display:flex; align-items:center; gap:.5rem; color:var(--ink); font-size:.95rem; }
+  .preview { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; align-items:start; margin-bottom:1.5rem; }
+  .card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 0 0 1px var(--line); }
+  .card .img { aspect-ratio:16/9; display:grid; place-items:center; color:var(--muted); font-size:.85rem; }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .meta { padding:.8rem 1rem; }
+  .card .meta b { display:block; font-size:1.15rem; letter-spacing:-.02em; }
+  .issues { list-style:none; padding:0; margin:0; display:grid; gap:.35rem; font-size:.88rem; }
+  .issues li::before { content:"● "; }
+  .issues .bad { color:var(--bad); }
+  .issues .ok { color:var(--ok); }
+  .sections { display:grid; gap:1rem; }
+  .sec { background:#fff; border-radius:10px; box-shadow:0 0 0 1px var(--line); padding:1rem; display:grid; gap:.7rem; }
+  .sec-h { display:flex; gap:.5rem; align-items:center; }
+  .sec-h b { flex:1; }
+  .thumbs { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .thumbs img { width:64px; height:64px; object-fit:cover; border-radius:6px; background:var(--paper2); }
+  .thumbs .miss { width:64px; height:64px; border-radius:6px; background:#f5d9d9; color:var(--bad); font-size:.65rem; display:grid; place-items:center; text-align:center; padding:2px; }
+  .toast { position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:.7rem 1.1rem; border-radius:999px; opacity:0; transition:opacity .3s; pointer-events:none; }
+  .toast.on { opacity:1; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { position:static; max-height:none; } fieldset, .preview { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Portfolio Manager</h1>
+  <label class="file">Open projects.json<input type="file" id="open" accept=".json,application/json" /></label>
+  <label class="file">Choose assets/projects folder<input type="file" id="assets" webkitdirectory multiple /></label>
+  <span class="sp"></span>
+  <button class="ghost" id="add" style="color:var(--paper)">+ New project</button>
+  <button class="primary" id="save">Download updated projects.json</button>
+</header>
+<main>
+  <aside>
+    <p class="help">Order here = order on the website. Use ↑ ↓ to move. Click a project to edit it. Nothing is uploaded anywhere: this page only works on your computer.</p>
+    <ul class="list" id="list"></ul>
+  </aside>
+  <section class="editor" id="editor"><p class="empty">Open <b>src/data/projects.json</b> from your website folder to start. Choosing the <b>assets/projects</b> folder as well lets this page show your images and warn about missing files.</p></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const CATS = ['Brand Identity','Social Media','Campaigns','Print & Packaging','UI/UX','Motion'];
+let projects = [], current = -1, files = {};
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); };
+const slugify = (s) => s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+const imgName = (r) => typeof r === 'string' ? r : r.src;
+const fileFor = (id, name) => files[`${id}/${name}`];
+
+$('#open').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { projects = JSON.parse(await f.text()); projects.sort((a,b) => a.order - b.order); current = projects.length ? 0 : -1; render(); toast(`Loaded ${projects.length} projects`); }
+  catch (err) { alert('That file is not valid JSON: ' + err.message); }
+});
+$('#assets').addEventListener('change', (e) => {
+  files = {};
+  for (const f of e.target.files) {
+    const parts = f.webkitRelativePath.split('/');
+    if (parts.length < 3) continue;
+    const id = parts[parts.length - 2], name = parts[parts.length - 1].replace(/\.[^.]+$/, '');
+    files[`${id}/${name}`] = URL.createObjectURL(f);
+  }
+  render(); toast(`${Object.keys(files).length} images found`);
+});
+$('#add').addEventListener('click', () => {
+  const id = prompt('Short project ID (lowercase, no spaces). Your images go in assets/projects/<ID>/', 'new-project');
+  if (!id) return;
+  const clean = slugify(id);
+  if (projects.some((p) => p.id === clean)) return alert('That ID is already used.');
+  projects.push({
+    id: clean, slug: clean, title: 'New project', subtitle: 'One line about the project', client: 'Client name or Self-initiated',
+    type: 'Client work', year: new Date().getFullYear(), categories: ['Brand Identity'], tags: [], summary: 'Two sentences about what you made and why.',
+    role: 'Your role', deliverables: [], tools: [], featured: false, order: projects.length + 1, published: false, accent: '#E8E4DA',
+    cover: { src: 'cover', alt: 'Describe the cover image' }, card: 'cover',
+    sections: [
+      { type: 'text', label: 'The brief', title: 'A short headline', body: ['First paragraph.'] },
+      { type: 'gallery', label: 'Work', layout: 'grid', cols: 3, images: [{ src: 'image-01', alt: 'Describe this image' }] }
+    ],
+    related: []
+  });
+  current = projects.length - 1; render();
+});
+$('#save').addEventListener('click', () => {
+  if (!projects.length) return toast('Open projects.json first');
+  projects.forEach((p, i) => p.order = i + 1);
+  const blob = new Blob([JSON.stringify(projects, null, 2) + '\n'], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'projects.json'; a.click();
+  toast('Saved. Replace src/data/projects.json with this file.');
+});
+
+function move(i, d) { const j = i + d; if (j < 0 || j >= projects.length) return; [projects[i], projects[j]] = [projects[j], projects[i]]; if (current === i) current = j; else if (current === j) current = i; render(); }
+
+function issues(p) {
+  const out = [];
+  if (!p.title) out.push(['bad','Title is empty']);
+  if (!/^[a-z0-9-]+$/.test(p.slug)) out.push(['bad','URL slug may only use lowercase letters, numbers and hyphens']);
+  if (projects.filter((x) => x.slug === p.slug).length > 1) out.push(['bad','Another project uses the same URL slug']);
+  if (!p.cover?.alt) out.push(['bad','Cover image needs a description (alt text)']);
+  const names = [p.cover?.src, p.card, ...p.sections.flatMap((s) => (s.images || []).map(imgName)), ...p.sections.map((s) => s.poster).filter(Boolean)].filter(Boolean);
+  const noAlt = p.sections.flatMap((s) => (s.images || [])).filter((r) => typeof r === 'string' || !r.alt).length;
+  if (noAlt) out.push(['bad', `${noAlt} gallery image(s) have no description`]);
+  if (Object.keys(files).length) {
+    const missing = [...new Set(names)].filter((n) => !fileFor(p.id, n));
+    if (missing.length) out.push(['bad', `Missing in assets/projects/${p.id}/: ${missing.join(', ')}`]);
+    else out.push(['ok','All images found']);
+  }
+  if (!p.published) out.push(['ok','Hidden: not shown on the website until "Published" is ticked']);
+  if (!out.length) out.push(['ok','Looks good']);
+  return out;
+}
+
+function render() {
+  $('#list').innerHTML = projects.map((p, i) => `
+    <li class="row ${i === current ? 'active' : ''}" data-i="${i}">
+      <div><div class="t">${String(i + 1).padStart(2,'0')} ${esc(p.title)}</div>
+      <div class="m">${p.published ? '' : '<span class="badge off">hidden</span>'}${p.featured ? '<span class="badge feat">featured</span>' : ''}${esc(p.categories.join(', '))}</div></div>
+      <div class="btns"><button class="small ghost" data-up="${i}" aria-label="Move up">↑</button><button class="small ghost" data-down="${i}" aria-label="Move down">↓</button></div>
+    </li>`).join('');
+  $('#list').querySelectorAll('.row').forEach((r) => r.addEventListener('click', (e) => {
+    if (e.target.dataset.up) return move(+e.target.dataset.up, -1);
+    if (e.target.dataset.down) return move(+e.target.dataset.down, 1);
+    current = +r.dataset.i; render();
+  }));
+  const p = projects[current];
+  if (!p) return;
+  const coverUrl = fileFor(p.id, p.card || p.cover.src);
+  $('#editor').innerHTML = `
+    <div class="preview">
+      <div class="card"><div class="img" style="background:${esc(p.accent)}">${coverUrl ? `<img src="${coverUrl}" alt="">` : 'Card image preview'}</div>
+        <div class="meta"><b>${esc(p.title)}</b><span>${esc(p.subtitle)}</span><div class="m" style="font-size:.8rem;color:var(--muted);margin-top:.3rem">${esc(p.categories.join(' · '))} · ${esc(p.type)} · ${esc(p.year)}</div></div></div>
+      <div><b>Checks</b><ul class="issues">${issues(p).map(([c,t]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul>
+        <p class="help" style="margin-top:1rem">Website address: /work/${esc(p.slug)}/<br>Image folder: assets/projects/${esc(p.id)}/</p>
+        <button class="danger small" id="del">Delete project</button></div>
+    </div>
+    <fieldset><legend>Basics</legend>
+      ${field('title','Project title')}${field('subtitle','Subtitle (one line)')}
+      ${field('slug','URL slug (lowercase-with-hyphens)')}${field('client','Client (or "Self-initiated")')}
+      <label>Type<select data-k="type">${['Client work','Studio work','Self-initiated','Concept','Personal project'].map((t) => `<option ${t===p.type?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label>Year<input type="number" data-k="year" value="${esc(p.year)}"></label>
+      <label class="check"><input type="checkbox" data-k="published" ${p.published?'checked':''}> Published (visible on the website)</label>
+      <label class="check"><input type="checkbox" data-k="featured" ${p.featured?'checked':''}> Featured on the home page</label>
+    </fieldset>
+    <fieldset><legend>Details</legend>
+      <label class="full">Summary (shown under the title on the project page)<textarea data-k="summary">${esc(p.summary)}</textarea></label>
+      ${field('role','My role')}
+      <label>Card background colour<input type="text" data-k="accent" value="${esc(p.accent)}"></label>
+      <label class="full">Categories (used for the filters)<div style="display:flex;flex-wrap:wrap;gap:.8rem">${[...new Set([...CATS, ...p.categories])].map((c) => `<span class="check"><input type="checkbox" data-cat="${esc(c)}" ${p.categories.includes(c)?'checked':''}> ${esc(c)}</span>`).join('')}</div></label>
+      <label class="full">Deliverables (comma separated)<input type="text" data-list="deliverables" value="${esc(p.deliverables.join(', '))}"></label>
+      <label class="full">Tools (comma separated, leave empty to hide)<input type="text" data-list="tools" value="${esc(p.tools.join(', '))}"></label>
+      <label class="full">Tags (comma separated)<input type="text" data-list="tags" value="${esc(p.tags.join(', '))}"></label>
+      <label class="full">Related project IDs (comma separated)<input type="text" data-list="related" value="${esc(p.related.join(', '))}"></label>
+    </fieldset>
+    <fieldset><legend>Cover</legend>
+      <label>Cover image file name (no extension)<input type="text" data-cover="src" value="${esc(p.cover.src)}"></label>
+      <label>Card image on home and archive<input type="text" data-k="card" value="${esc(p.card || '')}"></label>
+      <label class="full">Cover description (alt text)<input type="text" data-cover="alt" value="${esc(p.cover.alt)}"></label>
+    </fieldset>
+    <fieldset style="display:block"><legend>Sections</legend>
+      <p class="help">Galleries: one image per line as <code>file-name | description</code>. Layouts: grid (with columns), row (sideways scroll), stack (full width), tall (three tall pieces).</p>
+      <div class="sections">${p.sections.map((s, i) => sectionEditor(p, s, i)).join('')}</div>
+      <p style="display:flex;gap:.5rem;margin-top:1rem"><button class="small" data-addsec="text">+ Text section</button><button class="small" data-addsec="gallery">+ Gallery</button></p>
+    </fieldset>`;
+  bind(p);
+}
+function field(k, label) { return `<label>${label}<input type="text" data-k="${k}" value="${esc(projects[current][k])}"></label>`; }
+function sectionEditor(p, s, i) {
+  const thumbs = (s.images || []).map((r) => { const n = imgName(r); const u = fileFor(p.id, n); return u ? `<img src="${u}" alt="" title="${esc(n)}">` : (Object.keys(files).length ? `<span class="miss">${esc(n)}</span>` : ''); }).join('');
+  return `<div class="sec" data-sec="${i}">
+    <div class="sec-h"><b>${i + 1}. ${s.type === 'gallery' ? 'Gallery' : s.type === 'video' ? 'Video' : 'Text'}</b>
+      <button class="small ghost" data-sup="${i}">↑</button><button class="small ghost" data-sdown="${i}">↓</button><button class="small danger" data-sdel="${i}">Remove</button></div>
+    <fieldset style="margin:0">
+      <label>Small label<input type="text" data-s="label" value="${esc(s.label)}"></label>
+      <label>Heading<input type="text" data-s="title" value="${esc(s.title)}"></label>
+      ${s.type === 'text' ? `<label class="full">Paragraphs (blank line between paragraphs)<textarea data-s="body">${esc((s.body || []).join('\n\n'))}</textarea></label>` : ''}
+      ${s.type !== 'text' ? `<label class="full">Short text<textarea data-s="text">${esc(s.text)}</textarea></label>` : ''}
+      ${s.type === 'gallery' ? `
+        <label>Layout<select data-s="layout">${['grid','row','stack','tall'].map((l) => `<option ${l === (s.layout||'grid') ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Columns (grid only)<select data-s="cols">${[2,3,4].map((c) => `<option ${c === (s.cols||3) ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+        <label class="full">Images<textarea class="code" style="min-height:140px" data-s="images">${esc((s.images || []).map((r) => typeof r === 'string' ? r : `${r.src} | ${r.alt || ''}`).join('\n'))}</textarea></label>
+        <div class="thumbs" style="grid-column:1/-1">${thumbs}</div>` : ''}
+    </fieldset></div>`;
+}
+function bind(p) {
+  const ed = $('#editor');
+  ed.querySelectorAll('[data-k]').forEach((el) => el.addEventListener('change', () => {
+    const k = el.dataset.k; p[k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value;
+    if (k === 'title' && p.slug.startsWith('new-project')) p.slug = slugify(p.title);
+    render();
+  }));
+  ed.querySelectorAll('[data-list]').forEach((el) => el.addEventListener('change', () => { p[el.dataset.list] = el.value.split(',').map((x) => x.trim()).filter(Boolean); render(); }));
+  ed.querySelectorAll('[data-cat]').forEach((el) => el.addEventListener('change', () => { const c = el.dataset.cat; p.categories = el.checked ? [...p.categories, c] : p.categories.filter((x) => x !== c); render(); }));
+  ed.querySelectorAll('[data-cover]').forEach((el) => el.addEventListener('change', () => { p.cover[el.dataset.cover] = el.value; render(); }));
+  ed.querySelectorAll('[data-sec]').forEach((box) => {
+    const s = p.sections[+box.dataset.sec];
+    box.querySelectorAll('[data-s]').forEach((el) => el.addEventListener('change', () => {
+      const k = el.dataset.s;
+      if (k === 'body') s.body = el.value.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+      else if (k === 'cols') s.cols = Number(el.value);
+      else if (k === 'images') s.images = el.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [src, ...alt] = l.split('|'); return { src: src.trim(), alt: alt.join('|').trim() }; });
+      else if (el.value) s[k] = el.value; else delete s[k];
+      render();
+    }));
+  });
+  ed.querySelectorAll('[data-sup],[data-sdown],[data-sdel]').forEach((b) => b.addEventListener('click', () => {
+    const i = +(b.dataset.sup ?? b.dataset.sdown ?? b.dataset.sdel);
+    if (b.dataset.sdel !== undefined) { if (confirm('Remove this section?')) p.sections.splice(i, 1); }
+    else { const j = i + (b.dataset.sup !== undefined ? -1 : 1); if (j >= 0 && j < p.sections.length) [p.sections[i], p.sections[j]] = [p.sections[j], p.sections[i]]; }
+    render();
+  }));
+  ed.querySelectorAll('[data-addsec]').forEach((b) => b.addEventListener('click', () => {
+    p.sections.push(b.dataset.addsec === 'text' ? { type: 'text', label: '', title: '', body: [] } : { type: 'gallery', layout: 'grid', cols: 3, images: [] });
+    render();
+  }));
+  $('#del').addEventListener('click', () => { if (confirm(`Delete "${p.title}" from the list? (Its image files stay on your computer.)`)) { projects.splice(current, 1); current = Math.min(current, projects.length - 1); render(); } });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+# Looking after your portfolio
+
+This guide is written for you, Sami, as a designer, not a developer. You never need to touch code to keep the site up to date. Everything lives in two text files and a few folders.
+
+Your site: **https://samiullah-coder.github.io/samiullah.pk/**
+Your repository: **https://github.com/samiullah-coder/samiullah.pk**
+
+---
+
+## 1. The easiest way to edit: on github.com
+
+You can do almost everything in your browser.
+
+1. Open the repository on github.com.
+2. Click into a file, for example `src/data/profile.json`.
+3. Click the pencil icon (Edit), make your change, then click **Commit changes**.
+4. Wait about two minutes. The **Actions** tab shows a yellow dot while the site is being published and a green tick when it's live.
+
+If the tick turns into a red cross, open it: the message at the bottom says exactly what's wrong (for example "image case-05 not found"). Fix that and commit again. The live site stays as it was until the fix goes through.
+
+---
+
+## 2. Add a new project
+
+### Step 1: prepare the images
+
+- Export each image as **PNG, JPG or WebP**, ideally **2400 px wide** (never more than 2400).
+- Name them simply, with no spaces: `cover.jpg`, `image-01.png`, `image-02.png`…
+- You don't need to make small versions. The site creates them automatically.
+
+### Step 2: upload the images
+
+1. On github.com, open the folder `assets/projects/`.
+2. Click **Add file → Upload files**.
+3. In the box at the top that shows the path, type a new folder name after `assets/projects/`, for example `assets/projects/acme-rebrand/`. The folder name is the project **ID**: lowercase, with hyphens.
+4. Drag your images in and click **Commit changes**.
+
+### Step 3: add the project text
+
+**Option A, the Portfolio Manager (recommended)**
+
+1. Download the repository to your computer (green **Code** button → **Download ZIP**) and unzip it.
+2. Double-click `tools/portfolio-manager.html`. It opens in your browser and works offline.
+3. Click **Open projects.json** and choose `src/data/projects.json`.
+4. Optional: click **Choose assets/projects folder** and select the `assets/projects` folder. The manager then shows your images and warns you about missing files.
+5. Click **+ New project**, use the same ID as your image folder, and fill in the fields. Galleries take one image per line:
+   ```
+   image-01 | Front of the packaging on a white table
+   image-02 | Logo in green on cream
+   ```
+6. Tick **Published** when it's ready, and **Featured** if it should appear on the home page.
+7. Click **Download updated projects.json**.
+8. On github.com, open `src/data/projects.json`, click the three dots → **Upload files** in the same folder (or open the file, click the pencil, select all, paste the new content) and commit.
+
+**Option B, edit the file directly**
+
+Copy an existing project block in `src/data/projects.json`, paste it at the end (mind the commas between `{ … }` blocks) and change the text. The fields are:
+
+| Field | What it does |
+| --- | --- |
+| `id` | Same as the image folder name |
+| `slug` | The web address: `/work/<slug>/` |
+| `title`, `subtitle` | Shown on cards and the project page |
+| `client`, `type`, `year`, `role` | Facts on the project page |
+| `categories` | Used for the filters. Use: Brand Identity, Social Media, Campaigns, Print & Packaging, UI/UX, Motion |
+| `summary` | Two sentences under the cover |
+| `deliverables`, `tools` | Lists. Leave `[]` to hide |
+| `featured` | `true` shows it on the home page |
+| `order` | Position. 1 is first |
+| `published` | `false` hides it everywhere |
+| `accent` | Background colour behind the cover, like `#E8E0D2` |
+| `cover` | `{ "src": "cover", "alt": "Describe the image" }` |
+| `card` | Image used on cards (usually the same as the cover) |
+| `sections` | The story: text blocks, galleries and videos, in order |
+| `related` | IDs of up to two similar projects |
+
+Gallery layouts: `grid` (with `cols` 2, 3 or 4), `row` (slides that scroll sideways, good for carousels), `stack` (full-width images, good for presentation boards), `tall` (three tall pieces like standees).
+
+**Always write a short description (`alt`) for every image.** It helps blind visitors and search engines.
+
+---
+
+## 3. Reorder, feature or hide projects
+
+- **Order:** change the `order` numbers, or use the ↑ ↓ arrows in the Portfolio Manager.
+- **Home page:** `"featured": true` or `false`. The home page lays featured projects out in a pattern of six (wide, left, right, offset, pair). Six works best.
+- **Hide without deleting:** `"published": false`.
+
+---
+
+## 4. Update your CV
+
+1. Export your new CV as PDF. Remove your phone number if you don't want it public.
+2. On github.com open `public/resume/`, click **Add file → Upload files**, upload it with the exact name `Sami-Ullah-CV.pdf` and commit. It replaces the old one.
+
+---
+
+## 5. Update contact details, bio and experience
+
+Everything is in `src/data/profile.json`:
+
+- `contact.email`: the email shown in the contact section and used by "Copy email".
+- `contact.whatsapp`: add your number in international format (for example `+923001234567`) to show a WhatsApp link. Leave it `""` to hide it.
+- `social`: LinkedIn, Behance… Add Instagram the same way: `{ "label": "Instagram", "url": "https://instagram.com/yourname" }`. Links with an empty URL are hidden.
+- `availability`: the line with the green dot.
+- `hero`: the home page introduction. Words between `*stars*` appear in the blue italic accent.
+- `bio`, `approach`, `expertise`, `tools`, `experience`, `education`: the About page.
+- `site.title`, `site.description`: what Google and LinkedIn show.
+
+---
+
+## 6. Change the look
+
+Open `src/styles/global.css`. The first block (`:root`) holds every colour, size and timing:
+
+- `--accent: #2b45ff;` the electric blue
+- `--paper` and `--ink`: background and text
+- `--t-reveal`, `--t-page`: how fast things animate
+
+Change a value, commit, and it updates across the whole site.
+
+---
+
+## 7. Share previews (LinkedIn, WhatsApp)
+
+Each page has its own share image in `public/og/` (1200 × 630). When you add a project you can add `public/og/<slug>.jpg`; without it the link still works but shows no picture. LinkedIn caches previews: paste your link into https://www.linkedin.com/post-inspector/ to refresh it.
+
+---
+
+## 8. Use your own domain later (for example samiullah.pk)
+
+1. Buy the domain and, at your domain provider, add the DNS records GitHub lists here: https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
+2. On github.com: **Settings → Pages → Custom domain**, type the domain, save, and tick **Enforce HTTPS** once it's available.
+3. In `src/data/profile.json` change:
+   ```json
+   "url": "https://samiullah.pk",
+   "base": "/"
+   ```
+4. Commit. All links, share images and the sitemap update automatically.
+
+---
+
+## 9. Working on your computer (optional)
+
+If you ever want to preview changes before publishing:
+
+1. Install Node.js 22 from https://nodejs.org.
+2. In the website folder, open a terminal and run `npm install` once.
+3. Run `npm run dev` and open http://localhost:4321/samiullah.pk/
+
+---
+
+## 10. Things to keep out of the repository
+
+The repository is public. Never upload:
+
+- client source files (.ai, .psd, .fig) or anything a client hasn't approved for public use
+- contracts, invoices, passwords or private documents
+- drafts you don't want seen (keep them on your computer, or set `"published": false` only for text that's fine to be public)

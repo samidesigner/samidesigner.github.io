@@ -1,0 +1,19 @@
+{
+  "name": "samiullah-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio website of Sami Ullah, graphic and UI/UX designer.",
+  "scripts": {
+    "images": "node scripts/build-images.mjs",
+    "dev": "node scripts/build-images.mjs && astro dev",
+    "build": "node scripts/check-content.mjs && node scripts/build-images.mjs && astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "site": {
+    "url": "https://samiullah-coder.github.io",
+    "base": "/samiullah.pk",
+    "title": "Sami Ullah | Graphic Designer & UI/UX Designer",
+    "description": "Sami Ullah is a graphic and UI/UX designer in Pakistan. Brand identities, social campaigns, print and digital design for healthcare, tech and hospitality brands.",
+    "language": "en",
+    "themeColor": "#F2EFE8"
+  },
+  "name": "Sami Ullah",
+  "firstName": "Sami",
+  "role": "Graphic & UI/UX Designer",
+  "location": "Pakistan",
+  "availability": "Open to freelance projects and remote roles",
+  "hero": {
+    "eyebrow": "Graphic & UI/UX Designer, based in Pakistan",
+    "statement": "I design brand identities, campaigns and print that *stay clear* from the first post to the seventieth.",
+    "intro": "Currently designing healthcare technology content at Vitruvia Technologies and leading design at Creaeza, the studio I co-founded.",
+    "deck": [
+      {
+        "project": "creaeza",
+        "image": "campaign-16"
+      },
+      {
+        "project": "valencia",
+        "image": "pulso-01"
+      },
+      {
+        "project": "e-active",
+        "image": "social-01"
+      },
+      {
+        "project": "vitruvia",
+        "image": "singles-02"
+      },
+      {
+        "project": "valencia",
+        "image": "brunzi-03"
+      },
+      {
+        "project": "vitruvia",
+        "image": "singles-04"
+      },
+      {
+        "project": "creaeza",
+        "image": "campaign-01"
+      },
+      {
+        "project": "e-active",
+        "image": "social-05"
+      }
+    ]
+  },
+  "bio": [
+    "I'm a graphic designer from Pakistan with a computer science degree from NUML. Most of my work sits where brand and content meet: identities, campaign systems, carousels, print and the occasional app screen.",
+    "Right now I design the LinkedIn content for Vitruvia Technologies, a healthcare technology company, and the brand, product and social visuals for a UK paint manufacturer. I also co-founded Creaeza, a small digital studio, where I lead design for clients in the US, UK, Australia and Pakistan.",
+    "Studying computer science changed how I design. I think in systems: one clear idea, a few strict rules, then hundreds of pieces that still look like they belong together. It also means I can talk to developers and build the website when a brand needs one."
+  ],
+  "approach": [
+    {
+      "title": "One idea first",
+      "text": "Before any layout I write the single sentence the brand or post has to say. If I can't, the design isn't ready."
+    },
+    {
+      "title": "Systems, not one-offs",
+      "text": "Grids, type scales and colour rules that let a team ship the 70th post as cleanly as the first."
+    },
+    {
+      "title": "Built to be used",
+      "text": "Print-ready files, organised exports and templates people can actually work from after I hand over."
+    }
+  ],
+  "contact": {
+    "email": "samiullahrandhawa786@gmail.com",
+    "whatsapp": "",
+    "heading": "Let's work together.",
+    "text": "Tell me about the brand, the deadline and what you need. Email is the quickest way to reach me."
+  },
+  "social": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/sami-ullah203/"
+    },
+    {
+      "label": "Behance",
+      "url": "https://www.behance.net/sami_-ullah"
+    }
+  ],
+  "resume": {
+    "file": "resume/Sami-Ullah-CV.pdf",
+    "label": "Download CV"
+  },
+  "experience": [
+    {
+      "role": "Graphic Designer",
+      "company": "Vitruvia Technologies",
+      "place": "Remote",
+      "period": "Mar 2026 – Present",
+      "text": "Design and own the company's LinkedIn content for a healthcare technology brand: numbered single posts and carousels within a 70-post plan, from brief to approval."
+    },
+    {
+      "role": "Graphic Designer",
+      "company": "UK paint manufacturer",
+      "place": "Remote",
+      "period": "2026 – Present",
+      "text": "Building the brand's visual identity for the UK market: product posts, carousels, ad creatives, print-ready label artwork and short social videos."
+    },
+    {
+      "role": "Co-founder",
+      "company": "Creaeza",
+      "place": "Remote",
+      "period": "2024 – Present",
+      "text": "Co-founded a digital studio serving small businesses in the US, UK, Australia and Pakistan. I lead design across brand, social, presentation decks and websites."
+    },
+    {
+      "role": "Freelance Graphic Designer",
+      "company": "Self-employed",
+      "place": "Remote",
+      "period": "2021 – 2024",
+      "text": "Brand identities, logos, social campaigns, posters and UI design for clients in Pakistan, the US, the UK and Australia."
+    },
+    {
+      "role": "Graphic Designer & Assistant Instructor",
+      "company": "Tech Hub Institute",
+      "place": "Faisalabad",
+      "period": "2021 – 2023",
+      "text": "Designed marketing material for tech projects and taught design and software fundamentals to students."
+    }
+  ],
+  "education": [
+    {
+      "title": "BS Computer Science",
+      "place": "National University of Modern Languages (NUML)",
+      "period": "2020 – 2024",
+      "text": "Coursework included graphic design, computer graphics and human-computer interaction."
+    }
+  ],
+  "expertise": [
+    {
+      "title": "Brand identity",
+      "text": "Logos, colour and type systems, guidelines and the applications that make a brand real."
+    },
+    {
+      "title": "Social media & campaigns",
+      "text": "Carousels, single posts, stories and multi-week campaign systems for LinkedIn, Instagram and Facebook."
+    },
+    {
+      "title": "Print & packaging",
+      "text": "Booklets, standees, wall graphics, folders, labels and packaging prepared to printer specs."
+    },
+    {
+      "title": "Advertising creatives",
+      "text": "Paid social ads and promotional visuals built around a single, fast message."
+    },
+    {
+      "title": "UI/UX & web design",
+      "text": "App screens and websites in Figma, and front-end builds in HTML and CSS when needed."
+    },
+    {
+      "title": "Presentation design",
+      "text": "Pitch decks and company presentations that read clearly on a screen and in a room."
+    }
+  ],
+  "tools": [
+    "Adobe Illustrator",
+    "Adobe Photoshop",
+    "Adobe InDesign",
+    "Figma",
+    "Adobe XD",
+    "Canva",
+    "PowerPoint",
+    "HTML & CSS",
+    "Midjourney",
+    "Adobe Firefly",
+    "Higgsfield"
+  ],
+  "facts": [
+    {
+      "label": "Now",
+      "value": "Graphic Designer, Vitruvia Technologies"
+    },
+    {
+      "label": "Studio",
+      "value": "Co-founder, Creaeza"
+    },
+    {
+      "label": "Education",
+      "value": "BS Computer Science, NUML"
+    },
+    {
+      "label": "Based in",
+      "value": "Pakistan, working remotely"
+    }
+  ]
+}

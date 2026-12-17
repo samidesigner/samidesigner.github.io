@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import { profile, url, image, pad, projects, projectUrl } from '../lib/site';
+const portrait = image('profile/portrait');
+const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK paint manufacturer', 'Creaeza and its clients'];
+---
+<Base title="About" description="About Sami Ullah: graphic and UI/UX designer from Pakistan, co-founder of Creaeza and designer at Vitruvia Technologies. Experience, expertise, tools and CV.">
+  <section class="about wrap" aria-labelledby="about-title">
+    <div class="about__grid">
+      <div class="about__head">
+        <p class="label">About</p>
+        <h1 id="about-title" class="h1" data-lines="flow">
+          <span class="line-mask"><span style="--i:0">Designer,</span></span>{" "}
+          <span class="line-mask"><span style="--i:1"><em class="serif">systems</em> thinker,</span></span>{" "}
+          <span class="line-mask"><span style="--i:2">co-founder.</span></span>
+        </h1>
+      </div>
+      <figure class="about__photo media" data-reveal="mask">
+        <Img img={portrait} alt="Sami Ullah, portrait" sizes="(min-width: 900px) 36vw, 90vw" eager />
+        <figcaption class="label about__cap">{profile.name} · {profile.location}</figcaption>
+      </figure>
+      <div class="about__bio prose">
+        {profile.bio.map((para, i) => <p data-reveal style={`--d:${i}`} class={i === 0 ? 'about__first' : ''}>{para}</p>)}
+        <div class="about__ctas" data-reveal style="--d:3">
+          <a class="btn" href={url(profile.resume.file)} download data-magnetic>{profile.resume.label} <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href={url('work/')} data-magnetic>See the work <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach wrap" aria-labelledby="approach-title">
+    <div class="sec-head">
+      <p class="label">How I work</p>
+      <h2 id="approach-title" class="h2" data-reveal>Three rules I <em class="serif">don't break.</em></h2>
+    </div>
+    <ol class="approach__list" role="list">
+      {profile.approach.map((a, i) => (
+        <li class="approach__item" data-reveal style={`--d:${i}`}>
+          <span class="approach__num">{pad(i + 1)}</span>
+          <h3 class="h4">{a.title}</h3>
+          <p class="muted">{a.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Expertise</p>
+        <h2 id="expertise-title" class="h2" data-reveal>What you can <em class="serif">hire me for.</em></h2>
+      </div>
+      <ul class="expertise__list" role="list">
+        {profile.expertise.map((e, i) => (
+          <li class="expertise__row" data-reveal style={`--d:${i % 3}`}>
+            <span class="label">{pad(i + 1)}</span>
+            <h3 class="expertise__title">{e.title}</h3>
+            <p class="expertise__text">{e.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="tools">
+        <p class="label">Software I work in</p>
+        <ul class="tools__list" role="list" data-reveal>
+          {profile.tools.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience wrap" aria-labelledby="experience-title">
+    <div class="sec-head">
+      <p class="label">Experience</p>
+      <h2 id="experience-title" class="h2" data-reveal>Where I've <em class="serif">been working.</em></h2>
+    </div>
+    <ol class="timeline" role="list">
+      {profile.experience.map((x, i) => (
+        <li class="timeline__row" data-reveal style={`--d:${i % 3}`}>
+          <p class="label timeline__period">{x.period}</p>
+          <div>
+            <h3 class="timeline__role">{x.role}<span class="muted">, {x.company}</span></h3>
+            <p class="timeline__text">{x.text}</p>
+          </div>
+          <p class="label timeline__place">{x.place}</p>
+        </li>
+      ))}
+      {profile.education.map((x) => (
+        <li class="timeline__row timeline__row--edu" data-reveal>
+          <p class="label timeline__period">{x.period}</p>
+          <div>
+            <h3 class="timeline__role">{x.title}<span class="muted">, {x.place}</span></h3>
+            <p class="timeline__text">{x.text}</p>
+          </div>
+          <p class="label timeline__place">Education</p>
+        </li>
+      ))}
+    </ol>
+    <div class="clients" data-reveal>
+      <p class="label">Recent work for</p>
+      <ul role="list">{clients.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about { padding-top: clamp(7rem, 5rem + 6vw, 11rem); }
+  .about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: start; }
+  .about__head { grid-column: 1 / -1; display: grid; gap: var(--space-s); }
+  .about__head .h1 { font-size: var(--step-6); }
+  .about__photo { grid-column: 1 / span 5; aspect-ratio: 4 / 5; border-radius: var(--radius); }
+  .about__cap { position: absolute; left: 1rem; bottom: 1rem; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.35); }
+  .about__bio { grid-column: 7 / span 6; display: grid; gap: 1.1rem; font-size: var(--step-1); line-height: 1.5; letter-spacing: -0.01em; max-width: none; }
+  .about__first { font-size: var(--step-2); line-height: 1.25; letter-spacing: -0.025em; color: var(--ink); font-weight: 450; }
+  .about__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-s); }
+
+  .sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0.75rem; padding-block: var(--space-2xl) var(--space-l); }
+  .sec-head > .label { grid-column: 1 / span 3; padding-top: 0.6rem; }
+  .sec-head .h2 { grid-column: 4 / span 9; max-width: 16ch; }
+
+  .approach__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .approach__item { display: grid; gap: 0.75rem; align-content: start; padding-top: 1.2rem; border-top: 1px solid var(--ink); }
+  .approach__num { font-family: var(--font-serif); font-style: italic; font-size: var(--step-4); line-height: 1; color: var(--accent); }
+
+  .expertise { margin-top: var(--space-2xl); background: var(--ink); color: var(--on-dark); padding-bottom: var(--space-xl); }
+  .expertise .sec-head { padding-top: var(--space-xl); }
+  .expertise .label { color: rgba(243, 240, 232, 0.6); }
+  .expertise .serif { color: #8c9bff; }
+  .expertise__list { border-top: 1px solid rgba(243, 240, 232, 0.2); }
+  .expertise__row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: baseline;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid rgba(243, 240, 232, 0.2);
+    transition: padding 400ms var(--ease-out);
+  }
+  .expertise__row:hover { padding-left: 0.5rem; }
+  .expertise__row > .label { grid-column: 1 / span 1; }
+  .expertise__title { grid-column: 2 / span 5; font-size: var(--step-3); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+  .expertise__text { grid-column: 8 / span 5; color: rgba(243, 240, 232, 0.72); }
+  .tools { margin-top: var(--space-xl); display: grid; gap: 1rem; }
+  .tools__list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tools__list li { padding: 0.55rem 1rem; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(243, 240, 232, 0.28); font-size: 0.95rem; }
+
+  .timeline { border-top: 1px solid var(--line-strong); }
+  .timeline__row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 0.4rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line-strong);
+    align-items: baseline;
+  }
+  .timeline__period { grid-column: 1 / span 3; color: var(--ink); }
+  .timeline__row > div { grid-column: 4 / span 7; }
+  .timeline__role { font-size: var(--step-1); font-weight: 550; letter-spacing: -0.02em; }
+  .timeline__text { margin-top: 0.4rem; color: var(--muted); max-width: 60ch; }
+  .timeline__place { grid-column: 11 / span 2; text-align: right; }
+  .clients { margin-top: var(--space-l); display: grid; gap: 0.75rem; }
+  .clients ul { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: var(--step-1); letter-spacing: -0.015em; }
+
+  @media (max-width: 900px) {
+    .about__photo { grid-column: 1 / span 9; }
+    .about__bio { grid-column: 1 / -1; }
+    .sec-head > .label, .sec-head .h2 { grid-column: 1 / -1; }
+    .approach__list { grid-template-columns: 1fr; }
+    .expertise__row > .label { grid-column: 1 / -1; }
+    .expertise__title, .expertise__text { grid-column: 1 / -1; }
+    .expertise__text { margin-top: 0.4rem; }
+    .timeline__period, .timeline__row > div { grid-column: 1 / -1; }
+    .timeline__place { grid-column: 1 / -1; text-align: left; grid-row: 1; justify-self: end; }
+  }
+</style>

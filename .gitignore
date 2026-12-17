@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+public/img/
+src/data/images.generated.json
+.DS_Store
+Thumbs.db

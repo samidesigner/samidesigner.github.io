@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+import { profile, url, projects, projectUrl } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string; // path relative to the site, e.g. "og/home.jpg"
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  jsonld?: Record<string, unknown>[];
+  bodyClass?: string;
+  noContact?: boolean;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = profile.site.description,
+  image = 'og/home.jpg',
+  imageAlt = 'Sami Ullah, Graphic and UI/UX Designer',
+  type = 'website',
+  jsonld = [],
+  bodyClass = '',
+  noContact = false,
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${profile.name}` : profile.site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url(image), Astro.site).href;
+const home = new URL(url(''), Astro.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${home}#person`,
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.site.description,
+  url: home,
+  image: new URL(url('img/profile/portrait-960.webp'), Astro.site).href,
+  email: `mailto:${profile.contact.email}`,
+  address: { '@type': 'PostalAddress', addressCountry: 'PK' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Modern Languages (NUML)' },
+  worksFor: [{ '@type': 'Organization', name: 'Vitruvia Technologies' }],
+  knowsAbout: profile.expertise.map((e) => e.title),
+  sameAs: profile.social.map((s) => s.url).filter(Boolean),
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: profile.site.title,
+  url: home,
+  author: { '@id': `${home}#person` },
+  hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: new URL(projectUrl(p), Astro.site).href })),
+};
+const schemas = [person, website, ...jsonld];
+
+const fontCss = `
+@font-face{font-family:'Bricolage';src:url('${url('fonts/bricolage.woff2')}') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('${url('fonts/instrument-serif-italic.woff2')}') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('${url('fonts/geist-mono.woff2')}') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Bricolage Fallback';src:local('Arial');size-adjust:104%;ascent-override:92%;descent-override:24%}
+`;
+---
+<!doctype html>
+<html lang={profile.site.language} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content={profile.site.themeColor} />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('site.webmanifest')} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href={url('fonts/bricolage.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontCss}></style>
+    <script is:inline>document.documentElement.classList.replace('no-js','js');</script>
+    <slot name="head" />
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body class={bodyClass} id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {!noContact && <Contact />}
+    <div class="cursor" aria-hidden="true" data-cursor-el><span data-cursor-label>View</span></div>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  body { font-family: 'Bricolage', 'Bricolage Fallback', ui-sans-serif, system-ui, sans-serif; }
+  main:focus { outline: none; }
+  .cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .cursor > span {
+    position: absolute;
+    left: -44px;
+    top: -44px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transform: scale(0);
+    transition: transform 420ms var(--ease-out);
+  }
+  .cursor.is-on > span { transform: scale(1); }
+  @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+</style>

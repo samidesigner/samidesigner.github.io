@@ -1,0 +1,70 @@
+---
+import Img from './Img.astro';
+import { type Project, projectImage, projectUrl, pad } from '../lib/site';
+interface Props { project: Project; index: number; variant: string; sizes: string; ratio?: string; eager?: boolean }
+const { project: p, index, variant, sizes, ratio, eager = false } = Astro.props;
+const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
+---
+<article class:list={['feature', `feature--${variant}`]}>
+  <a class="feature__link" href={projectUrl(p)} data-cursor="View project">
+    <div class="feature__media" data-reveal="mask" style={`--accent-bg:${p.accent};${ratio ? `aspect-ratio:${ratio}` : ''}`}>
+      <Img img={img} alt={img.alt} sizes={sizes} vt={`vt-${p.id}`} eager={eager} />
+    </div>
+    <div class="feature__meta" data-reveal>
+      <span class="label feature__num">{pad(index)}</span>
+      <div class="feature__text">
+        <h3 class="feature__title"><span>{p.title}</span><svg class="feature__arrow" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17 17 5M7 5h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></h3>
+        <p class="feature__sub">{p.subtitle}</p>
+      </div>
+      <p class="label feature__info"><span>{p.categories.slice(0, 2).join(' · ')}</span><span>{p.type} · {p.year}</span></p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .feature { container-type: inline-size; }
+  .feature__link { display: block; }
+  .feature__media {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent-bg, var(--paper-2));
+    border-radius: var(--radius);
+  }
+  .feature__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1100ms var(--ease-out) !important;
+  }
+  .feature__link:hover .feature__media :global(img) { transform: scale(1.035); }
+  .feature__meta {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.25rem 1.25rem;
+    align-items: start;
+    padding-top: 1rem;
+  }
+  .feature__num { padding-top: 0.45rem; }
+  .feature__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step-2);
+    font-weight: 550;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .feature__title span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 500ms var(--ease-out);
+  }
+  .feature__link:hover .feature__title span { background-size: 100% 1.5px; }
+  .feature__arrow { flex: none; opacity: 0; transform: translate(-6px, 6px); transition: opacity 300ms, transform 500ms var(--ease-out); color: var(--accent); }
+  .feature__link:hover .feature__arrow, .feature__link:focus-visible .feature__arrow { opacity: 1; transform: none; }
+  .feature__sub { color: var(--muted); margin-top: 0.2rem; max-width: 46ch; }
+  .feature__info { display: grid; justify-items: end; text-align: right; padding-top: 0.45rem; gap: 0.1rem; }
+  @container (max-width: 620px) {
+    .feature__meta { grid-template-columns: auto 1fr; }
+    .feature__info { grid-column: 2; justify-items: start; text-align: left; padding-top: 0.35rem; }
+  }
+</style>

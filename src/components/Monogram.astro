@@ -1,0 +1,14 @@
+---
+// The SU monogram. The right stem of the U ends early and its dot sits above it,
+// like the point where an idea lands. Used in the header, favicon and share images.
+interface Props { size?: number; class?: string; title?: string }
+const { size = 32, class: cls = '', title } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 48 48" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <rect width="48" height="48" rx="11" fill="var(--mono-bg, #141413)" />
+  <g fill="none" stroke="var(--mono-fg, #F3F0E8)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.74 12.73 A6.4 6.4 0 1 0 14.5 22.8 A7.2 7.2 0 1 1 8.6 34.13" />
+    <path d="M27 10.4 V30.7 A6.5 6.5 0 0 0 40 30.7 V18.2" />
+  </g>
+  <circle class="mono-dot" cx="40" cy="11.2" r="2.75" fill="var(--mono-dot, #2B45FF)" />
+</svg>

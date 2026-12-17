@@ -1,0 +1,27 @@
+---
+import type { ImageData } from '../lib/site';
+interface Props {
+  img: ImageData;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  vt?: string;
+  style?: string;
+}
+const { img, alt, sizes = '100vw', eager = false, class: cls, vt, style } = Astro.props;
+const st = [vt ? `view-transition-name:${vt}` : '', style ?? ''].filter(Boolean).join(';');
+---
+<img
+  src={img.src}
+  srcset={img.srcset}
+  sizes={sizes}
+  width={img.w}
+  height={img.h}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={cls}
+  style={st || undefined}
+/>

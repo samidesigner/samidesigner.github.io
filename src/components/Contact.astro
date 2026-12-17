@@ -1,0 +1,116 @@
+---
+import { profile, url } from '../lib/site';
+const c = profile.contact;
+const [first, ...rest] = c.heading.split(' ');
+const year = new Date().getFullYear();
+const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '';
+---
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact__top">
+      <p class="label contact__label">Contact</p>
+      <p class="label contact__avail"><span class="dot" aria-hidden="true"></span>{profile.availability}</p>
+    </div>
+    <h2 class="contact__title" data-lines>
+      <span class="line-mask"><span style="--i:0">{first} {rest.slice(0, -1).join(' ')}</span></span>
+      <span class="line-mask"><span style="--i:1" class="serif">{rest.slice(-1)}</span></span>
+    </h2>
+    <div class="contact__grid">
+      <p class="contact__text" data-reveal>{c.text}</p>
+      <div class="contact__email" data-reveal style="--d:1">
+        <a class="contact__mail" href={`mailto:${c.email}`} data-cursor="Email">
+          <span set:html={c.email.replace('@', '<wbr>@')} />
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 21 21 7M9 7h12v12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <button class="btn btn--ghost btn--small copy-btn" type="button" data-copy={c.email}>
+          <span data-copy-label>Copy email</span>
+        </button>
+        <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+      </div>
+      <ul class="contact__links" role="list" data-reveal style="--d:2">
+        {profile.social.filter((s) => s.url).map((s) => (
+          <li><a class="arrow-link" href={s.url} target="_blank" rel="noopener me"><span class="link">{s.label}</span><span aria-hidden="true">↗</span></a></li>
+        ))}
+        {wa && <li><a class="arrow-link" href={wa} target="_blank" rel="noopener"><span class="link">WhatsApp</span><span aria-hidden="true">↗</span></a></li>}
+        <li><a class="arrow-link" href={url(profile.resume.file)} download><span class="link">{profile.resume.label}</span><span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </div>
+    <div class="contact__bottom">
+      <p class="label">© {year} {profile.name}</p>
+      <p class="label">{profile.role}, {profile.location}</p>
+      <a class="label label--ink back-top" href="#top" data-back-top>Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    position: relative;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    background: var(--ink);
+    color: var(--on-dark);
+    overflow: hidden;
+  }
+  .contact .label { color: rgba(243, 240, 232, 0.62); }
+  .contact .label--ink { color: var(--on-dark); }
+  .contact__top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .contact__avail { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #48d17a; box-shadow: 0 0 0 0 rgba(72, 209, 122, 0.5); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(72, 209, 122, 0); } 100% { box-shadow: 0 0 0 0 rgba(72, 209, 122, 0); } }
+  .contact__title {
+    margin-top: var(--space-l);
+    font-size: var(--step-6);
+    font-weight: 600;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+  }
+  .contact__title .serif { font-weight: 400; letter-spacing: -0.03em; color: #8c9bff; }
+  .contact__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-m) var(--gutter);
+    margin-top: var(--space-l);
+    padding-bottom: var(--space-xl);
+    align-items: end;
+  }
+  .contact__text { grid-column: 1 / span 4; color: rgba(243, 240, 232, 0.78); max-width: 34ch; }
+  .contact__email { grid-column: 5 / span 6; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .contact__mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: clamp(1.1rem, 0.55rem + 1.55vw, 2.05rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 500ms var(--ease-out), color 300ms;
+    padding-bottom: 0.15rem;
+  }
+  .contact__mail:hover { background-size: 100% 2px; color: #fff; }
+  .contact__mail svg { flex: none; transition: transform 400ms var(--ease-out); }
+  .contact__mail:hover svg { transform: translate(3px, -3px); }
+  .copy-btn { --fg: var(--on-dark); box-shadow: inset 0 0 0 1px rgba(243, 240, 232, 0.32); }
+  .copy-btn.is-copied { --bg: #48d17a; --fg: var(--ink); box-shadow: none; }
+  .contact__links { grid-column: 11 / span 2; display: grid; gap: 0.55rem; justify-items: start; }
+  .contact__links a { font-size: var(--step-1); letter-spacing: -0.01em; }
+  .contact__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid rgba(243, 240, 232, 0.16);
+  }
+  .back-top:hover { color: #8c9bff; }
+  @media (max-width: 960px) {
+    .contact__text { grid-column: 1 / -1; }
+    .contact__email { grid-column: 1 / span 8; }
+    .contact__links { grid-column: 9 / span 4; justify-self: end; }
+  }
+  @media (max-width: 640px) {
+    .contact__email, .contact__links { grid-column: 1 / -1; }
+    .contact__bottom { flex-direction: column; }
+  }
+</style>

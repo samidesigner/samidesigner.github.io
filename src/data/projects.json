@@ -1,0 +1,1183 @@
+[
+  {
+    "id": "vitruvia",
+    "slug": "vitruvia-healthcare-content-system",
+    "title": "Vitruvia Technologies",
+    "subtitle": "A LinkedIn content system for healthcare technology",
+    "client": "Vitruvia Technologies",
+    "type": "Client work",
+    "year": 2026,
+    "categories": [
+      "Social Media",
+      "Campaigns",
+      "Motion"
+    ],
+    "tags": [
+      "LinkedIn",
+      "Carousels",
+      "Healthcare",
+      "Information design",
+      "B2B"
+    ],
+    "summary": "Seventy numbered posts and carousels that turn HL7, FHIR, AI readiness and healthcare security into ideas you can read in a few seconds.",
+    "role": "Graphic Designer, owning the content design from brief to approval",
+    "deliverables": [
+      "Single posts",
+      "Carousels",
+      "PNG, PDF and Illustrator files",
+      "Brand film"
+    ],
+    "tools": [],
+    "featured": true,
+    "order": 1,
+    "published": true,
+    "accent": "#DFE6F0",
+    "cover": {
+      "src": "cover",
+      "alt": "Three Vitruvia LinkedIn posts: Too few hands, too much paperwork; Connected is easy, reliable is designed; 45.8% less data-entry time."
+    },
+    "card": "cover",
+    "hero": [
+      "singles-02",
+      "singles-01",
+      "singles-04"
+    ],
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make interoperability readable in a feed.",
+        "body": [
+          "Vitruvia Technologies connects hospital systems: EHRs, labs, billing, scheduling and newer AI tools. Its audience is healthcare and IT leaders scrolling LinkedIn between meetings, and the topics are dense. HL7 versus FHIR, prior authorization deadlines, TEFCA, ransomware, the Model Context Protocol.",
+          "I was asked to own the company's LinkedIn design across a 70-post plan. Each post had to explain one idea quickly, stay accurate, and still look like the same company on post seventy as on post one."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Single posts",
+        "title": "One headline, one diagram, one number.",
+        "text": "Every single post follows the same order. A two-line headline in condensed capitals, the second line in the accent colour. A drawing that makes the idea visible: a clock for clinician burden, a blueprint for an integration process, a floor plan for security. A sourced figure at the bottom, and the same header and footer every time.",
+        "layout": "grid",
+        "cols": 4,
+        "images": [
+          {
+            "src": "singles-01",
+            "alt": "Post 70: Check every door. Not just the front one. A floor plan diagram of healthcare systems connected through APIs."
+          },
+          {
+            "src": "singles-02",
+            "alt": "Post 69: Connected is easy. Reliable is designed. A blueprint showing six steps of an integration process."
+          },
+          {
+            "src": "singles-03",
+            "alt": "Post 68: Your records. Your call. A phone showing hospital, lab and pharmacy records shared with a new provider."
+          },
+          {
+            "src": "singles-04",
+            "alt": "Post 67: Too few hands. Too much paperwork. A clock showing three hours of after-hours documentation, with 34%."
+          },
+          {
+            "src": "singles-05",
+            "alt": "Post 66: Modernize one layer at a time. Legacy systems linked to APIs, cloud and an AI layer."
+          },
+          {
+            "src": "singles-07",
+            "alt": "Post 64: 45.8% less data-entry time, with a 3.28 minute bar and a 2.8 minutes saved tag."
+          },
+          {
+            "src": "singles-08",
+            "alt": "Post 63: Not just connected. Connected right. A semicircle of five integration principles."
+          },
+          {
+            "src": "singles-09",
+            "alt": "Post 62: Only what it's authorized to do. An AI agent train passing identity, permission and audit checkpoints."
+          },
+          {
+            "src": "singles-10",
+            "alt": "Post 61: Trusted isn't the same as safe. 43% of large healthcare breaches involved a business associate."
+          },
+          {
+            "src": "singles-11",
+            "alt": "Post 60: The model is the easy part. Pipes connecting data, integration, governance and security to an AI tap."
+          },
+          {
+            "src": "singles-12",
+            "alt": "Post 59: FHIR shares data. MCP connects AI. A robot using tools to reach EHR records."
+          },
+          {
+            "src": "singles-13",
+            "alt": "Post 57: 2 in 5 data elements aren't ready for AI. A block labelled AI with ticked and broken pieces."
+          },
+          {
+            "src": "singles-15",
+            "alt": "Post 53: Systems down. Care goes on. Locked monitors beside a paper checklist."
+          },
+          {
+            "src": "singles-16",
+            "alt": "Post 51: Agents can ask. Epic can answer. A robot at a desk labelled MCP retrieving EHR records."
+          },
+          {
+            "src": "singles-17",
+            "alt": "Post 50: 1 in 10 is ready. 9 are still pending. A prior authorization form stamped pending."
+          },
+          {
+            "src": "singles-19",
+            "alt": "Post 47: Great model. Stuck on the pad. A rocket labelled AI held on the pilot launch pad."
+          },
+          {
+            "src": "singles-20",
+            "alt": "Post 45: On time by design. A stopwatch with integration project stages around it."
+          },
+          {
+            "src": "singles-21",
+            "alt": "Post 44: Care starts before the clinic. A phone linked to scheduling, messaging and telehealth."
+          },
+          {
+            "src": "singles-23",
+            "alt": "Post 40: Less typing. More caring. A conversation waveform turning into a draft note."
+          },
+          {
+            "src": "singles-25",
+            "alt": "Post 33: Don't replace. Connect. HL7 v2 passing through an integration layer to FHIR apps."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Carousels",
+        "title": "Longer ideas, one step per slide.",
+        "text": "When a topic needs more room it becomes a carousel. The cover carries the hook, the middle slides each hold a single step, and the last slide closes with the same footer rhythm as the single posts.",
+        "layout": "row",
+        "images": [
+          {
+            "src": "carousel-a-01",
+            "alt": "Digital Front Door carousel, slide 1."
+          },
+          {
+            "src": "carousel-a-02",
+            "alt": "Digital Front Door carousel, slide 2."
+          },
+          {
+            "src": "carousel-a-03",
+            "alt": "Digital Front Door carousel, slide 3."
+          },
+          {
+            "src": "carousel-a-04",
+            "alt": "Digital Front Door carousel, slide 4."
+          },
+          {
+            "src": "carousel-a-05",
+            "alt": "Digital Front Door carousel, slide 5."
+          },
+          {
+            "src": "carousel-a-06",
+            "alt": "Digital Front Door carousel, slide 6."
+          },
+          {
+            "src": "carousel-a-07",
+            "alt": "Digital Front Door carousel, slide 7."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "row",
+        "images": [
+          {
+            "src": "carousel-b-01",
+            "alt": "Data-entry time carousel, slide 1."
+          },
+          {
+            "src": "carousel-b-02",
+            "alt": "Data-entry time carousel, slide 2."
+          },
+          {
+            "src": "carousel-b-03",
+            "alt": "Data-entry time carousel, slide 3."
+          },
+          {
+            "src": "carousel-b-04",
+            "alt": "Data-entry time carousel, slide 4."
+          },
+          {
+            "src": "carousel-b-05",
+            "alt": "Data-entry time carousel, slide 5."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Invisible Hours",
+        "text": "An earlier carousel about the hidden admin time in healthcare, built as a four-slide story.",
+        "layout": "grid",
+        "cols": 4,
+        "images": [
+          {
+            "src": "carousel-c-01",
+            "alt": "Invisible Hours carousel, slide 1."
+          },
+          {
+            "src": "carousel-c-02",
+            "alt": "Invisible Hours carousel, slide 2."
+          },
+          {
+            "src": "carousel-c-03",
+            "alt": "Invisible Hours carousel, slide 3."
+          },
+          {
+            "src": "carousel-c-04",
+            "alt": "Invisible Hours carousel, slide 4."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "label": "Motion",
+        "title": "Connecting Systems, a 45-second brand film.",
+        "text": "The same visual language in motion: scattered systems, the line that connects them, and a patient journey that follows the data from lab to claim.",
+        "src": "media/vitruvia-brand-film.mp4",
+        "poster": "brand-film-poster",
+        "ratio": "16 / 9"
+      },
+      {
+        "type": "text",
+        "label": "Delivery",
+        "title": "Files a team can keep using.",
+        "body": [
+          "Each post was delivered as PNG for posting, PDF for LinkedIn documents and an editable Illustrator file, organised in one folder per post. The result is a feed that reads as one system across seventy topics."
+        ]
+      }
+    ],
+    "related": [
+      "e-active",
+      "creaeza"
+    ]
+  },
+  {
+    "id": "fernwell",
+    "slug": "fernwell-coffee-roasters",
+    "title": "Fernwell Coffee Roasters",
+    "subtitle": "Brand identity for a small-batch roastery",
+    "client": "Self-initiated",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "Print & Packaging"
+    ],
+    "tags": [
+      "Logo",
+      "Packaging",
+      "Coffee",
+      "Typography"
+    ],
+    "summary": "A calm, crafted identity for a Bristol coffee roastery, built around a fern that unfolds slowly, the way good coffee is roasted.",
+    "role": "Brand identity, packaging and art direction",
+    "deliverables": [
+      "Logo and symbol",
+      "Colour and type system",
+      "Packaging",
+      "Print and signage",
+      "Website and social"
+    ],
+    "tools": [],
+    "featured": true,
+    "order": 2,
+    "published": true,
+    "accent": "#1F3B2D",
+    "cover": {
+      "src": "case-01",
+      "alt": "Fernwell coffee bag on a pale studio surface."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "No beans, no cups, no steam.",
+        "body": [
+          "Fernwell is a small-batch roastery concept in Bristol. Specialty shelves tend to look the same, so the brief was an identity that feels calm, crafted and confident without leaning on the usual coffee clichés.",
+          "The mark grows from the fern, a plant that opens one frond at a time. The frond sits inside an arched window, a nod to the old warehouse window the roastery looks out from."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Fernwell horizontal logo in oat on deep forest green."
+          },
+          {
+            "src": "case-04",
+            "alt": "Construction of the fern symbol inside an arched window, with size variations."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Colour and type",
+        "title": "Forest and oat do the heavy lifting.",
+        "text": "Deep forest green and warm oat carry the whole system. Apricot appears only to mark each origin. Gloock brings a little warmth to headlines, and Familjen Grotesk keeps everything else quiet and clear.",
+        "layout": "grid",
+        "cols": 2,
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Fernwell colour palette: forest, fern, oat, roast and apricot."
+          },
+          {
+            "src": "case-06",
+            "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Applications",
+        "title": "Bags, cups, cards and the street.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "Fernwell Ethiopia coffee bag."
+          },
+          {
+            "src": "case-08",
+            "alt": "Fernwell takeaway cup."
+          },
+          {
+            "src": "case-09",
+            "alt": "Fernwell business cards on a dark wooden surface."
+          },
+          {
+            "src": "case-10",
+            "alt": "Fernwell fern pattern on green with the stacked logo."
+          },
+          {
+            "src": "case-11",
+            "alt": "Fernwell tote bag and cup."
+          },
+          {
+            "src": "case-12",
+            "alt": "Fernwell poster in a bus shelter: Coffee worth slowing down for."
+          },
+          {
+            "src": "case-13",
+            "alt": "Fernwell social feed with product photos, roast notes and a price card."
+          },
+          {
+            "src": "case-14",
+            "alt": "Fernwell website on a phone held in two hands."
+          },
+          {
+            "src": "case-02",
+            "alt": "Fernwell project overview with scope and details."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "nuvar",
+      "valencia"
+    ]
+  },
+  {
+    "id": "e-active",
+    "slug": "e-active-medical-home-care",
+    "title": "E Active Medical & Home Care",
+    "subtitle": "Social content and print for a home healthcare provider",
+    "client": "E Active Medical & Home Care, via Creaeza",
+    "type": "Client work",
+    "year": 2026,
+    "categories": [
+      "Social Media",
+      "Campaigns",
+      "Print & Packaging"
+    ],
+    "tags": [
+      "Healthcare",
+      "Carousels",
+      "Booklet",
+      "Standees",
+      "Print"
+    ],
+    "summary": "Weekly carousels that help families care for someone at home, and a print set for the clinic: a 16-page booklet, standees, a wall flex and a file folder.",
+    "role": "Graphic Designer at Creaeza",
+    "deliverables": [
+      "Carousels and stories",
+      "A5 booklet",
+      "2 × 5 ft standees",
+      "Office wall flex",
+      "A4 file folder"
+    ],
+    "tools": [],
+    "featured": true,
+    "order": 4,
+    "published": true,
+    "accent": "#CFE3EC",
+    "cover": {
+      "src": "cover",
+      "alt": "Three E Active carousel covers: Getting home care shouldn't be complicated; Winter is harder on older bodies; Bedsores can appear within hours."
+    },
+    "card": "cover",
+    "hero": [
+      "social-01",
+      "social-05",
+      "social-13"
+    ],
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Useful first, promotional second.",
+        "body": [
+          "E Active provides nursing, caregivers and doctor visits at home across Pakistan. The people reading their posts are usually family members looking after a parent, often worried and short on time.",
+          "So the content leads with practical guidance: warning signs, simple steps and when to call for help. The service and the WhatsApp number come last, as the natural next step."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Carousels",
+        "title": "Calm colour, numbered steps, one clear action.",
+        "text": "A deep teal and blue palette taken from the logo, plenty of space, and numbered cards that a tired reader can follow. Each carousel is also cut for stories.",
+        "layout": "grid",
+        "cols": 4,
+        "images": [
+          {
+            "src": "social-01",
+            "alt": "Winter is harder on older bodies. Carousel cover with an elderly woman in an arched frame."
+          },
+          {
+            "src": "social-02",
+            "alt": "Warning signs of getting too cold, six numbered cards."
+          },
+          {
+            "src": "social-03",
+            "alt": "Keep them warm at home, a checklist of six steps."
+          },
+          {
+            "src": "social-04",
+            "alt": "Very cold, confused or drowsy? Treat it as an emergency."
+          },
+          {
+            "src": "social-05",
+            "alt": "Getting home care shouldn't be complicated, four steps."
+          },
+          {
+            "src": "social-06",
+            "alt": "How home care works, steps one and two."
+          },
+          {
+            "src": "social-07",
+            "alt": "How home care works, steps three and four."
+          },
+          {
+            "src": "social-08",
+            "alt": "Ready when you are, with WhatsApp and website buttons."
+          },
+          {
+            "src": "social-13",
+            "alt": "Bedsores can appear within hours, cover slide."
+          },
+          {
+            "src": "social-14",
+            "alt": "Check these areas every day: elbows, hips, tailbone and heels."
+          },
+          {
+            "src": "social-15",
+            "alt": "Four habits that protect the skin."
+          },
+          {
+            "src": "social-16",
+            "alt": "Warning signs: tell a nurse or doctor."
+          },
+          {
+            "src": "social-09",
+            "alt": "Caregiver, nursing assistant or registered nurse? Comparison cover."
+          },
+          {
+            "src": "social-10",
+            "alt": "Caregiver and nursing assistant roles explained."
+          },
+          {
+            "src": "social-11",
+            "alt": "Registered nurse role explained."
+          },
+          {
+            "src": "social-12",
+            "alt": "Not sure which one fits? Contact slide."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Print",
+        "title": "A 16-page booklet for families and referrers.",
+        "text": "The booklet explains services, how care starts and how patient safety is handled, in the same voice as the feed.",
+        "layout": "grid",
+        "cols": 4,
+        "images": [
+          {
+            "src": "booklet-01",
+            "alt": "Booklet cover: Home healthcare in Pakistan, with hospital-level care."
+          },
+          {
+            "src": "booklet-02",
+            "alt": "Booklet page: one coordinator, one plan, with key numbers."
+          },
+          {
+            "src": "booklet-03",
+            "alt": "Booklet page: We started with one belief, recovery is better at home."
+          },
+          {
+            "src": "booklet-04",
+            "alt": "Booklet page: Our mission, vision and values."
+          },
+          {
+            "src": "booklet-05",
+            "alt": "Booklet page: One team for every kind of care at home."
+          },
+          {
+            "src": "booklet-06",
+            "alt": "Booklet page: Nursing, doctors and daily care at home."
+          },
+          {
+            "src": "booklet-07",
+            "alt": "Booklet page: Therapy that helps patients recover at home."
+          },
+          {
+            "src": "booklet-08",
+            "alt": "Booklet page: Medical equipment, delivered to your home."
+          },
+          {
+            "src": "booklet-09",
+            "alt": "Booklet page: Care for the condition, not just the shift."
+          },
+          {
+            "src": "booklet-10",
+            "alt": "Booklet page: From your first call to care at home."
+          },
+          {
+            "src": "booklet-11",
+            "alt": "Booklet page: Choose the kind of care that fits your day."
+          },
+          {
+            "src": "booklet-12",
+            "alt": "Booklet back cover with contact details."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Large format",
+        "title": "Standees, wall flex and stationery.",
+        "layout": "tall",
+        "images": [
+          {
+            "src": "print-01",
+            "alt": "Standee: Who we are."
+          },
+          {
+            "src": "print-02",
+            "alt": "Standee: What we do."
+          },
+          {
+            "src": "print-03",
+            "alt": "Standee: How care starts."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "grid",
+        "cols": 2,
+        "images": [
+          {
+            "src": "print-04",
+            "alt": "Office wall flex: Home healthcare in Pakistan, with hospital-level care."
+          },
+          {
+            "src": "print-05",
+            "alt": "A4 file folder, outside flat."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "vitruvia",
+      "creaeza"
+    ]
+  },
+  {
+    "id": "nuvar",
+    "slug": "nuvar-fintech-brand-and-app",
+    "title": "Nuvar",
+    "subtitle": "Fintech brand identity and app design",
+    "client": "Self-initiated",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "UI/UX",
+      "Campaigns"
+    ],
+    "tags": [
+      "Fintech",
+      "App design",
+      "Logo",
+      "Out-of-home"
+    ],
+    "summary": "A payments brand for freelancers and small studios. One continuous line runs from the moment an invoice is sent to the coral dot where the money lands.",
+    "role": "Naming, brand identity, app UI and campaign",
+    "deliverables": [
+      "Name and logo",
+      "Colour and type system",
+      "Mobile app screens",
+      "Icon set",
+      "Print and out-of-home"
+    ],
+    "tools": [],
+    "featured": true,
+    "order": 3,
+    "published": true,
+    "accent": "#0F3D3A",
+    "cover": {
+      "src": "case-01",
+      "alt": "A hand holding a phone showing a Nuvar payment received screen for 1,850 euros."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "Treat a one-person business like a company.",
+        "body": [
+          "Nuvar helps freelancers and small studios send invoices, get paid in more than 40 currencies and receive the money without chasing anyone. Most finance brands either talk down to small businesses or hide behind blue gradients.",
+          "Nuvar speaks to them as what they are: companies, even when the company is one person. Calm, direct and a little bit warm."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Nuvar logo in mint on deep teal."
+          },
+          {
+            "src": "case-04",
+            "alt": "Construction of the Nuvar N: one continuous line ending in a coral dot."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "System",
+        "title": "Coral only when something good happens.",
+        "text": "Deep teal and fresh mint set a calm tone. Coral is saved for success states, the moment a payment arrives. Sora and Inter keep the interface clear at small sizes.",
+        "layout": "grid",
+        "cols": 2,
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Nuvar colour palette: deep teal, mint, coral, paper and ink."
+          },
+          {
+            "src": "case-06",
+            "alt": "Nuvar typefaces: Sora and Inter."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Product",
+        "title": "The app, the card and the street.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "Three Nuvar app screens: balance, payment received and new invoice, on mint."
+          },
+          {
+            "src": "case-08",
+            "alt": "Nuvar app in hand, creating a new invoice."
+          },
+          {
+            "src": "case-09",
+            "alt": "A Nuvar card held between fingers."
+          },
+          {
+            "src": "case-10",
+            "alt": "Nuvar business cards and a tote bag."
+          },
+          {
+            "src": "case-11",
+            "alt": "Nuvar poster in a bus shelter and a billboard: Get paid like a company."
+          },
+          {
+            "src": "case-12",
+            "alt": "Nuvar social posts talking to freelancers like businesses."
+          },
+          {
+            "src": "case-13",
+            "alt": "Nuvar icon set drawn with the same round stroke as the mark."
+          },
+          {
+            "src": "case-14",
+            "alt": "Nuvar payment received screen on a phone held in one hand."
+          },
+          {
+            "src": "case-02",
+            "alt": "Nuvar project overview with scope and details."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "fernwell",
+      "creaeza"
+    ]
+  },
+  {
+    "id": "creaeza",
+    "slug": "creaeza-built-around-it-campaign",
+    "title": "Creaeza",
+    "subtitle": "“Built around it”, a 10-day campaign for my own studio",
+    "client": "Creaeza",
+    "type": "Studio work",
+    "year": 2026,
+    "categories": [
+      "Social Media",
+      "Campaigns"
+    ],
+    "tags": [
+      "Agency",
+      "Carousels",
+      "Campaign system",
+      "Facebook",
+      "Instagram",
+      "LinkedIn"
+    ],
+    "summary": "Ten days of posts that make one argument: most small businesses buy marketing in pieces, and the pieces never talk to each other.",
+    "role": "Co-founder and designer: concept, art direction and every post",
+    "deliverables": [
+      "10-day campaign",
+      "Facebook, Instagram and LinkedIn sizes",
+      "Stories and reel covers",
+      "Educational carousels"
+    ],
+    "tools": [],
+    "featured": true,
+    "order": 5,
+    "published": true,
+    "accent": "#151514",
+    "cover": {
+      "src": "cover",
+      "alt": "Three Creaeza campaign posts: Everyone's plugged in, nobody's connected; 48 hours; Built around it."
+    },
+    "card": "cover",
+    "hero": [
+      "campaign-17",
+      "campaign-01",
+      "campaign-37"
+    ],
+    "sections": [
+      {
+        "type": "text",
+        "label": "The campaign",
+        "title": "Everyone's plugged in. Nobody's connected.",
+        "body": [
+          "Creaeza is the studio I co-founded. Its pitch is simple: a website, search, ads and follow-up should work as one system. The campaign opens with a tangle of cables and closes ten days later with the line Built around it.",
+          "In between, each day shows one piece of proof or one quick test a business owner can run on their own site. Black, white and a single signal orange, a heavy grotesk for headlines, and a thin orange line that travels through the whole series."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Days 1 to 10",
+        "layout": "grid",
+        "cols": 4,
+        "images": [
+          {
+            "src": "campaign-01",
+            "alt": "Day 1: Everyone's plugged in. Nobody's connected. Tangled coloured cables."
+          },
+          {
+            "src": "campaign-02",
+            "alt": "Day 2: From 0 to number 2 on Google Maps in 60 days."
+          },
+          {
+            "src": "campaign-03",
+            "alt": "Day 2: Nobody searches for a pizzeria by name."
+          },
+          {
+            "src": "campaign-04",
+            "alt": "Day 2: Relevance, distance, prominence."
+          },
+          {
+            "src": "campaign-05",
+            "alt": "Day 2: Four connected fixes in the right order."
+          },
+          {
+            "src": "campaign-07",
+            "alt": "Day 2: For local searches, your Google Business Profile is often seen before your website."
+          },
+          {
+            "src": "campaign-09",
+            "alt": "Day 3: Give your homepage five seconds. A stranger will."
+          },
+          {
+            "src": "campaign-10",
+            "alt": "Day 3: What do you do?"
+          },
+          {
+            "src": "campaign-14",
+            "alt": "Day 3: Can I trust it?"
+          },
+          {
+            "src": "campaign-16",
+            "alt": "Day 4: Most agencies take two weeks to say hello. 48 hours."
+          },
+          {
+            "src": "campaign-17",
+            "alt": "Day 5: What colour is this? A wall of fabric swatches."
+          },
+          {
+            "src": "campaign-18",
+            "alt": "Day 5: For people with colour blindness, it isn't trivia."
+          },
+          {
+            "src": "campaign-19",
+            "alt": "Day 5: So we built Hue Sense, shown on two phones."
+          },
+          {
+            "src": "campaign-23",
+            "alt": "Day 6: How does your business actually make money? A notebook and pen."
+          },
+          {
+            "src": "campaign-24",
+            "alt": "Day 7: 02:14. Your best lead can't sleep either."
+          },
+          {
+            "src": "campaign-25",
+            "alt": "Day 7: Staiso helps people sleep better."
+          },
+          {
+            "src": "campaign-28",
+            "alt": "Day 7: An assistant connected to calendar and CRM."
+          },
+          {
+            "src": "campaign-30",
+            "alt": "Day 9: The 10-minute growth check."
+          },
+          {
+            "src": "campaign-31",
+            "alt": "Day 9: Website checklist."
+          },
+          {
+            "src": "campaign-37",
+            "alt": "Day 10: Built around it. Concrete stairs with an orange line."
+          },
+          {
+            "src": "campaign-38",
+            "alt": "Day 10: Everyone's plugged in. Nobody's connected."
+          },
+          {
+            "src": "campaign-39",
+            "alt": "Day 10: Your business at the centre of website, search, ads, apps and automation."
+          },
+          {
+            "src": "campaign-41",
+            "alt": "Day 10: Audit first, in three steps."
+          },
+          {
+            "src": "campaign-42",
+            "alt": "Day 10: You have the idea. We build everything around it."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Educational carousels",
+        "title": "Small tests, shown on a phone.",
+        "text": "A second series for the studio's growth sprint. Each carousel turns one common website mistake into a test the reader can try in under a minute.",
+        "layout": "grid",
+        "cols": 4,
+        "images": [
+          {
+            "src": "carousels-01",
+            "alt": "Send this to a business owner who says my website is fine."
+          },
+          {
+            "src": "carousels-02",
+            "alt": "Test 1: Open your site. Don't scroll."
+          },
+          {
+            "src": "carousels-03",
+            "alt": "Test 2: Tap your phone number."
+          },
+          {
+            "src": "carousels-08",
+            "alt": "4 website myths that cost you calls."
+          },
+          {
+            "src": "carousels-09",
+            "alt": "Myth: If it looks good, it works."
+          },
+          {
+            "src": "carousels-14",
+            "alt": "Two websites can look the same and cost 10x apart."
+          },
+          {
+            "src": "carousels-15",
+            "alt": "What you should be paying for, as a receipt."
+          },
+          {
+            "src": "carousels-18",
+            "alt": "Visitors, but no sales? Check these five places."
+          },
+          {
+            "src": "carousels-19",
+            "alt": "Shipping cost: is it on the product page?"
+          },
+          {
+            "src": "carousels-20",
+            "alt": "Delivery date: can a shopper see it before checkout?"
+          },
+          {
+            "src": "carousels-16",
+            "alt": "Cheap quotes quietly skip these three."
+          },
+          {
+            "src": "carousels-10",
+            "alt": "Myth: More traffic will fix it."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "vitruvia",
+      "valencia"
+    ]
+  },
+  {
+    "id": "valencia",
+    "slug": "valencia-instagram-concepts",
+    "title": "Four Valencia brands",
+    "subtitle": "Instagram concepts for hospitality and lifestyle",
+    "client": "Concept work",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Social Media"
+    ],
+    "tags": [
+      "Instagram",
+      "Carousels",
+      "Stories",
+      "Hospitality",
+      "Spanish"
+    ],
+    "summary": "A brunch café, a boutique hotel, a nail studio and a gym. Four fictional Valencia brands, each with its own voice on Instagram, written in Spanish.",
+    "role": "Concept, art direction, copy and design",
+    "deliverables": [
+      "Instagram carousels",
+      "Feed grid",
+      "Stories"
+    ],
+    "tools": [],
+    "featured": true,
+    "order": 6,
+    "published": true,
+    "accent": "#E8E0D2",
+    "cover": {
+      "src": "cover",
+      "alt": "Carousel covers for Casa Marea, Nácar Studio, Pulso Club and Brunzi."
+    },
+    "card": "cover",
+    "hero": [
+      "pulso-01",
+      "casa-marea-01",
+      "brunzi-03"
+    ],
+    "sections": [
+      {
+        "type": "text",
+        "label": "The exercise",
+        "title": "Same city, four different voices.",
+        "body": [
+          "I made these as spec work for a Valencia marketing agency: four fictional local brands, each needing a feed that sounds like itself. The brands are invented and the photography is licensed stock. The type, layouts, copy and art direction are mine.",
+          "Each brand got its own typographic voice. A soft serif for the hotel, an elegant italic for the nail studio, a shouted condensed sans for the gym and a chunky, friendly serif for the café."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Pulso Club",
+        "text": "A gym talking honestly about the first month: the soreness, the scale that doesn't move, the days you don't feel like going.",
+        "layout": "row",
+        "images": [
+          {
+            "src": "pulso-01",
+            "alt": "Pulso Club: Nadie te está mirando. Black and white gym photo with acid green type."
+          },
+          {
+            "src": "pulso-02",
+            "alt": "Pulso Club week 1: Vas a tener agujetas."
+          },
+          {
+            "src": "pulso-03",
+            "alt": "Pulso Club week 2: La báscula no se mueve."
+          },
+          {
+            "src": "pulso-04",
+            "alt": "Pulso Club week 3: Te da pereza ir."
+          },
+          {
+            "src": "pulso-05",
+            "alt": "Pulso Club week 4: Ya te saludan al entrar."
+          },
+          {
+            "src": "pulso-06",
+            "alt": "Pulso Club: Primera clase gratis."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Casa Marea",
+        "text": "A boutique hotel's 48-hour guide to Valencia, written the way the front desk would tell it.",
+        "layout": "row",
+        "images": [
+          {
+            "src": "casa-marea-01",
+            "alt": "Casa Marea: 48 horas en Valencia, beach cover."
+          },
+          {
+            "src": "casa-marea-02",
+            "alt": "Casa Marea: 19:00, a walk through El Cabanyal."
+          },
+          {
+            "src": "casa-marea-03",
+            "alt": "Casa Marea: 10:00, Mercado Central."
+          },
+          {
+            "src": "casa-marea-04",
+            "alt": "Casa Marea: 14:30, paella without hurry."
+          },
+          {
+            "src": "casa-marea-05",
+            "alt": "Casa Marea: 09:00, cycling the Turia."
+          },
+          {
+            "src": "casa-marea-06",
+            "alt": "Casa Marea: We bring the views. You bring the plans."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Nácar Studio",
+        "text": "A nail studio answering the question every client asks: why doesn't my manicure last?",
+        "layout": "row",
+        "images": [
+          {
+            "src": "nacar-01",
+            "alt": "Nácar Studio: ¿Por qué tu manicura no dura?"
+          },
+          {
+            "src": "nacar-02",
+            "alt": "Nácar Studio mistake 1: using your nails as a tool."
+          },
+          {
+            "src": "nacar-03",
+            "alt": "Nácar Studio mistake 2: washing up without gloves."
+          },
+          {
+            "src": "nacar-04",
+            "alt": "Nácar Studio mistake 3: forgetting cuticle oil."
+          },
+          {
+            "src": "nacar-05",
+            "alt": "Nácar Studio mistake 4: peeling off the polish."
+          },
+          {
+            "src": "nacar-06",
+            "alt": "Nácar Studio: Save this for your next appointment."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Brunzi",
+        "text": "A brunch café's first nine posts, planned as a grid, plus stories that invite replies.",
+        "layout": "grid",
+        "cols": 3,
+        "images": [
+          {
+            "src": "brunzi-01",
+            "alt": "Brunzi: croissants, coffee and toast from above."
+          },
+          {
+            "src": "brunzi-02",
+            "alt": "Brunzi: milk poured into a latte."
+          },
+          {
+            "src": "brunzi-03",
+            "alt": "Brunzi: Abrimos a las 9:00. Las tostadas salen a las 9:01."
+          },
+          {
+            "src": "brunzi-04",
+            "alt": "Brunzi: a plated brunch dish."
+          },
+          {
+            "src": "brunzi-05",
+            "alt": "Brunzi: shakshuka in a pan."
+          },
+          {
+            "src": "brunzi-06",
+            "alt": "Brunzi: Russafa location card."
+          },
+          {
+            "src": "brunzi-07",
+            "alt": "Brunzi: pancakes with berries."
+          },
+          {
+            "src": "brunzi-08",
+            "alt": "Brunzi: opening hours card."
+          },
+          {
+            "src": "brunzi-09",
+            "alt": "Brunzi: toast with mushrooms."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "grid",
+        "cols": 4,
+        "images": [
+          {
+            "src": "brunzi-10",
+            "alt": "The Brunzi Instagram profile with the nine-post grid."
+          },
+          {
+            "src": "stories-01",
+            "alt": "Brunzi story: sweet or savoury poll."
+          },
+          {
+            "src": "stories-02",
+            "alt": "Brunzi story: shakshuka with feta, only on Sundays."
+          },
+          {
+            "src": "stories-03",
+            "alt": "Brunzi story: shall we save you a table?"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "creaeza",
+      "fernwell"
+    ]
+  }
+]

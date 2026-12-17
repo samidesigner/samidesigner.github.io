@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, featured, projectUrl } from '../lib/site';
+---
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <section class="nf wrap">
+    <p class="label">Error 404</p>
+    <h1 class="display nf__title">Off <em class="serif">the grid.</em></h1>
+    <p class="lead">This page doesn't exist, or it moved. The work is still here.</p>
+    <div class="nf__ctas">
+      <a class="btn" href={url('')}>Back to home</a>
+      <a class="btn btn--ghost" href={url('work/')}>See all work</a>
+    </div>
+    <ul class="nf__list" role="list">
+      {featured.slice(0, 4).map((p) => <li><a class="arrow-link" href={projectUrl(p)}><span class="link">{p.title}</span> →</a></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .nf { padding-top: clamp(8rem, 6rem + 8vw, 13rem); display: grid; gap: var(--space-m); justify-items: start; }
+  .nf__title { font-size: var(--step-6); }
+  .nf__title .serif { color: var(--accent); }
+  .nf__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .nf__list { display: grid; gap: 0.5rem; margin-top: var(--space-m); font-size: var(--step-1); }
+</style>
