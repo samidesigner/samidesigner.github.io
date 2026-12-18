@@ -78,24 +78,33 @@ function initReveal() {
     els.forEach((el) => el.classList.add('is-in'));
     return;
   }
+  // Masked items start fully clipped, and some browsers then never report them
+  // as visible. So each one is watched through its parent, which is never clipped.
+  const owners = new Map<Element, HTMLElement[]>();
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        (owners.get(entry.target) || []).forEach((el) => el.classList.add('is-in'));
+        owners.delete(entry.target);
+        io.unobserve(entry.target);
       });
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    { rootMargin: '0px 0px -8% 0px', threshold: 0 }
   );
+  const watch = (el: HTMLElement) => {
+    const target = el.dataset.reveal === 'mask' && el.parentElement ? el.parentElement : el;
+    const list = owners.get(target);
+    if (list) list.push(el);
+    else { owners.set(target, [el]); io.observe(target); }
+  };
+  const wait = document.documentElement.classList.contains('intro-run') ? 1650 : 0;
   els.forEach((el) => {
     // Anything already on screen at load is shown straight away.
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.95 && r.bottom > 0) {
-      const wait = document.documentElement.classList.contains('intro-run') ? 1650 : 0;
       window.setTimeout(() => requestAnimationFrame(() => el.classList.add('is-in')), wait);
-    } else io.observe(el);
+    } else watch(el);
   });
 }
 

@@ -115,7 +115,7 @@
   line-height: 0.9;
   letter-spacing: -0.05em;
 }
-.intro__word { display: inline-flex; overflow: hidden; padding-bottom: 0.06em; }
+.intro__word { display: inline-flex; overflow: hidden; padding-bottom: 0.16em; margin-bottom: -0.1em; }
 .intro__word span {
   display: inline-block;
   transform: translateY(105%);
@@ -181,6 +181,8 @@
   line-height: 1.2;
   padding-block: 0.02em;
 }
+.nav__link .roll { vertical-align: bottom; }
+.nav__link { display: inline-block; line-height: 1.2; }
 .roll__a,
 .roll__b {
   display: block;
