@@ -430,14 +430,15 @@
       "Stationery",
       "Web"
     ],
-    "summary": "A calm, warm identity for a small studio that throws stoneware by hand. One mark, a bowl seen from above, carries everything from the box to the website.",
+    "summary": "An identity for a pottery studio where no two pieces carry the same mark. The ring stays fixed, the glaze moves, just like the plates themselves.",
     "role": "Naming, logo, colour and type, packaging, stationery and web",
     "deliverables": [
-      "Name and logo",
+      "Name and changing logo",
       "Colour and type system",
+      "Boxes and stickers",
+      "Business cards",
       "Stationery",
-      "Packaging",
-      "Website hero"
+      "Website"
     ],
     "tools": [
       "Illustrator",
@@ -448,26 +449,38 @@
     "published": true,
     "accent": "#B4613A",
     "cover": {
-      "src": "case-01",
-      "alt": "Korrin logo, a ring with an offset glaze circle, beside the korrin wordmark on kiln clay orange."
+      "src": "scene-01",
+      "alt": "Korrin plates on linen seen from above, each with the ring mark and its glaze dot in a different place."
     },
-    "card": "case-04",
+    "card": "scene-01",
     "sections": [
       {
         "type": "text",
         "label": "The brief",
         "title": "Make handmade feel premium, not rustic.",
         "body": [
-          "Korrin is a pottery studio I created to work through a problem I see often: small craft brands either look homemade or borrow a luxury look that hides the craft.",
-          "The goal was an identity that sells plates at a fair price and still feels like it came out of a real kiln, warm, a little imperfect and completely confident."
+          "Korrin is a pottery studio I created to work on a problem I see often: small craft brands either look homemade or borrow a luxury look that hides the craft.",
+          "The idea came from the plates. No two pieces from a wheel are the same, so the logo isn't either. A fixed ring holds a glaze dot that moves on every order, every box and every card."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "idea-01",
+            "alt": "Thirty-six versions of the Korrin mark in clay, charcoal, sage and white, each with the glaze dot in a different place."
+          }
         ]
       },
       {
         "type": "statement",
-        "quote": "Warm, a little imperfect, completely confident."
+        "quote": "The ring stays. The glaze moves."
       },
       {
         "type": "gallery",
+        "label": "Mark",
+        "title": "A bowl seen from above.",
         "layout": "stack",
         "images": [
           {
@@ -486,26 +499,6 @@
           {
             "src": "case-03",
             "alt": "Korrin colour palette of kiln clay, ash and celadon, with Fraunces and Inter Tight specimens."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "In use",
-        "title": "From the letterhead to the shop window.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-04",
-            "alt": "Korrin letterhead, business cards and a product tag on a sage background."
-          },
-          {
-            "src": "case-05",
-            "alt": "A Korrin shipping box in clay orange with a round sticker and patterned tissue paper."
-          },
-          {
-            "src": "case-06",
-            "alt": "Korrin website hero on a laptop-sized window over a pattern of Korrin marks."
           }
         ]
       },
@@ -533,6 +526,49 @@
           {
             "name": "Charcoal",
             "hex": "#221F1B"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "Every box gets its own mark.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "boxes-01",
+            "alt": "Three Korrin boxes in clay, white and charcoal stacked on linen, each printed with a different version of the mark, beside a Fired twice sticker."
+          },
+          {
+            "src": "case-05",
+            "alt": "Korrin shipping box in clay with a round Fired twice sticker and patterned tissue."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Print",
+        "title": "Seven cards, seven marks.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "cards-01",
+            "alt": "A fan of Korrin business cards in bone, clay and sage, each with a different mark."
+          },
+          {
+            "src": "case-04",
+            "alt": "Korrin letterhead, business card, sticker and hang tag on sage."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Online",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-06",
+            "alt": "Korrin website hero with a celadon plate and the line Plates that look better with food on them."
           }
         ]
       }
