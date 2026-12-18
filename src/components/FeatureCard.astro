@@ -7,7 +7,7 @@ const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
 ---
 <article class:list={['feature', `feature--${variant}`]}>
   <a class="feature__link" href={projectUrl(p)} data-cursor="View project">
-    <div class="feature__media" data-reveal="mask" style={`--accent-bg:${p.accent};${ratio ? `aspect-ratio:${ratio}` : ''}`}>
+    <div class="feature__media" data-reveal="mask" data-tilt style={`--accent-bg:${p.accent};${ratio ? `aspect-ratio:${ratio}` : ''}`}>
       <Img img={img} alt={img.alt} sizes={sizes} vt={`vt-${p.id}`} eager={eager} />
     </div>
     <div class="feature__meta" data-reveal>
@@ -16,7 +16,7 @@ const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
         <h3 class="feature__title"><span>{p.title}</span><svg class="feature__arrow" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17 17 5M7 5h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></h3>
         <p class="feature__sub">{p.subtitle}</p>
       </div>
-      <p class="label feature__info"><span>{p.categories.slice(0, 2).join(' · ')}</span><span>{p.type} · {p.year}</span></p>
+      <p class="label feature__info"><span>{p.categories.slice(0, 2).join(' · ')}</span><span>{p.year}</span></p>
     </div>
   </a>
 </article>

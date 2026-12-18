@@ -73,7 +73,7 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     <section class="project__intro wrap" aria-label="Project overview">
       <p class="project__summary" data-reveal>{p.summary}</p>
       <dl class="project__facts" data-reveal style="--d:1">
-        <div><dt class="label">Client</dt><dd>{p.client}</dd></div>
+        {p.client && <div><dt class="label">Client</dt><dd>{p.client}</dd></div>}
         <div><dt class="label">Year</dt><dd>{p.year}</dd></div>
         <div><dt class="label">Role</dt><dd>{p.role}</dd></div>
         <div><dt class="label">Discipline</dt><dd>{p.categories.join(', ')}</dd></div>

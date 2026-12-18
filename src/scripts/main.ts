@@ -93,7 +93,8 @@ function initReveal() {
     // Anything already on screen at load is shown straight away.
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.95 && r.bottom > 0) {
-      requestAnimationFrame(() => el.classList.add('is-in'));
+      const wait = document.documentElement.classList.contains('intro-run') ? 1650 : 0;
+      window.setTimeout(() => requestAnimationFrame(() => el.classList.add('is-in')), wait);
     } else io.observe(el);
   });
 }
@@ -107,38 +108,51 @@ function initMagnetic() {
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left - r.width / 2) * strength;
       const y = (e.clientY - r.top - r.height / 2) * strength;
+      el.classList.add('is-magnet');
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    el.addEventListener('pointerleave', () => { el.classList.remove('is-magnet'); el.style.transform = ''; });
   });
 }
 
-/* ---------- Context cursor on project images (desktop) ---------- */
+/* ---------- Custom cursor: dot, trailing ring, and a label over projects ---------- */
 function initCursor() {
   const cursor = document.querySelector<HTMLElement>('[data-cursor-el]');
   const label = cursor?.querySelector<HTMLElement>('[data-cursor-label]');
-  if (!cursor || !label || !finePointer) return;
-  let x = -200, y = -200, cx = x, cy = y, raf = 0, active = false;
+  const dot = cursor?.querySelector<HTMLElement>('[data-cursor-dot]');
+  const ring = cursor?.querySelector<HTMLElement>('[data-cursor-ring]');
+  if (!cursor || !label || !dot || !ring || !finePointer || reduceMotion) return;
+  document.documentElement.classList.add('has-cursor');
+  let x = -200, y = -200, rx = x, ry = y, lx = x, ly = y, raf = 0, active = false;
   const loop = () => {
-    cx += (x - cx) * (reduceMotion ? 1 : 0.22);
-    cy += (y - cy) * (reduceMotion ? 1 : 0.22);
-    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 || active ? requestAnimationFrame(loop) : 0;
+    rx += (x - rx) * 0.2;
+    ry += (y - ry) * 0.2;
+    lx += (x - lx) * 0.14;
+    ly += (y - ly) * 0.14;
+    dot.style.translate = `${x}px ${y}px`;
+    ring.style.translate = `${rx.toFixed(1)}px ${ry.toFixed(1)}px`;
+    label.style.translate = `${lx.toFixed(1)}px ${ly.toFixed(1)}px`;
+    raf = Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(x - lx) + Math.abs(y - ly) > 0.4 ? requestAnimationFrame(loop) : 0;
   };
   window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
     x = e.clientX;
     y = e.clientY;
-    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor]');
-    const on = !!t && e.pointerType === 'mouse';
+    cursor.classList.remove('is-hidden');
+    const el = e.target as HTMLElement;
+    const t = el.closest<HTMLElement>('[data-cursor]');
+    const on = !!t;
     if (on) label.textContent = t!.dataset.cursor || 'View';
     if (on !== active) {
       active = on;
       cursor.classList.toggle('is-on', on);
-      if (on) { cx = x; cy = y; }
     }
+    cursor.classList.toggle('is-link', !on && !!el.closest('a, button, [role="button"], label, select'));
     if (!raf) raf = requestAnimationFrame(loop);
   }, { passive: true });
-  document.addEventListener('pointerleave', () => { active = false; cursor.classList.remove('is-on'); });
+  window.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+  window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+  document.addEventListener('pointerleave', () => { active = false; cursor.classList.remove('is-on'); cursor.classList.add('is-hidden'); });
 }
 
 /* ---------- Subtle parallax ---------- */
@@ -200,7 +214,9 @@ function initBackTop() {
   document.querySelectorAll<HTMLAnchorElement>('[data-back-top]').forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number, o?: object) => void } }).__lenis;
+      if (lenis) lenis.scrollTo(0, { duration: 1.6 });
+      else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       document.querySelector<HTMLElement>('.brand')?.focus({ preventScroll: true });
     })
   );

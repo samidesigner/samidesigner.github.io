@@ -25,11 +25,12 @@ const slots = [
 const portrait = image('profile/portrait');
 ---
 <Base>
-  <section class="hero wrap" aria-labelledby="hero-title">
+  <section class="hero wrap" aria-labelledby="hero-title" data-tone="light">
+    <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero__grid">
       <div class="hero__copy">
         <p class="label label--ink hero__eyebrow" data-reveal><span class="hero__pin" aria-hidden="true"></span>{profile.hero.eyebrow}</p>
-        <h1 id="hero-title" class="display hero__name" data-lines>
+        <h1 id="hero-title" class="display hero__name" data-lines data-weight>
           <span class="line-mask"><span style="--i:0">Sami</span></span>
           <span class="line-mask"><span style="--i:1">Ullah<span class="hero__dot" aria-hidden="true">.</span></span></span>
           <span class="sr-only">, {profile.role}</span>
@@ -44,6 +45,13 @@ const portrait = image('profile/portrait');
 
       <div class="hero__deck deck" data-deck role="region" aria-roledescription="carousel" aria-label="Recent work">
         <div class="deck__stack">
+          <a class="badge" href="#contact" aria-label="Get in touch" data-cursor="Say hello">
+            <svg class="badge__ring" data-badge-ring viewBox="0 0 100 100" aria-hidden="true">
+              <defs><path id="badge-circle" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" /></defs>
+              <text><textPath href="#badge-circle" textLength="250" lengthAdjust="spacing">Available for work · Let's talk ·</textPath></text>
+            </svg>
+            <svg class="badge__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
           {deck.map(({ p, img }, i) => (
             <a
               class="deck__card"
@@ -86,7 +94,15 @@ const portrait = image('profile/portrait');
     </dl>
   </section>
 
-  <section class="work wrap" id="work" aria-labelledby="work-title">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" data-marquee>
+      {[0, 1].map(() => profile.expertise.map((e) => (
+        <span class="marquee__item">{e.title}<svg class="marquee__star" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z" fill="currentColor"/></svg></span>
+      )))}
+    </div>
+  </div>
+
+  <section class="work wrap" id="work" aria-labelledby="work-title" data-tone="dark">
     <header class="section-head">
       <p class="label">Selected work <span class="section-head__count">({pad(featured.length)})</span></p>
       <h2 id="work-title" class="h2 section-head__title" data-lines="flow">
@@ -107,7 +123,7 @@ const portrait = image('profile/portrait');
     </div>
   </section>
 
-  <section class="services" aria-labelledby="services-title">
+  <section class="services" aria-labelledby="services-title" data-tone="light">
     <div class="wrap services__grid">
       <div class="services__intro">
         <p class="label">What I do</p>
@@ -126,7 +142,7 @@ const portrait = image('profile/portrait');
     </div>
   </section>
 
-  <section class="intro wrap" aria-labelledby="intro-title">
+  <section class="intro wrap" aria-labelledby="intro-title" data-tone="light">
     <div class="intro__grid">
       <figure class="intro__photo media" data-reveal="mask">
         <div data-parallax="0.05" class="intro__photo-inner">
@@ -148,7 +164,16 @@ const portrait = image('profile/portrait');
 
 <style>
   /* ---------- Hero ---------- */
-  .hero { padding-top: clamp(6.5rem, 5rem + 6vw, 10rem); overflow-x: clip; overflow-y: visible; }
+  .hero { position: relative; isolation: isolate; padding-top: clamp(6.5rem, 5rem + 6vw, 10rem); overflow-x: clip; overflow-y: visible; }
+  .hero__glow { position: absolute; inset: -10% -20% 0; z-index: -1; pointer-events: none; filter: blur(70px); opacity: 0.55; }
+  .hero__glow i { position: absolute; border-radius: 50%; animation: glow-drift 18s var(--ease-in-out) infinite alternate; }
+  .hero__glow i:nth-child(1) { width: 38vw; height: 38vw; right: 8%; top: 4%; background: radial-gradient(circle, rgba(43, 69, 255, 0.42), transparent 65%); }
+  .hero__glow i:nth-child(2) { width: 30vw; height: 30vw; right: 30%; top: 34%; background: radial-gradient(circle, rgba(200, 255, 46, 0.5), transparent 65%); animation-duration: 22s; animation-delay: -6s; }
+  .hero__glow i:nth-child(3) { width: 26vw; height: 26vw; left: 4%; top: 52%; background: radial-gradient(circle, rgba(255, 122, 89, 0.32), transparent 65%); animation-duration: 26s; animation-delay: -12s; }
+  @keyframes glow-drift { to { transform: translate3d(-6vw, 5vh, 0) scale(1.18); } }
+  @media (prefers-reduced-motion: reduce) { .hero__glow i { animation: none; } }
+  .badge { left: -9%; bottom: 7%; }
+  @media (max-width: 560px) { .badge { left: auto; right: -6%; bottom: -4%; width: 5.5rem; } }
   .hero__grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -273,7 +298,13 @@ const portrait = image('profile/portrait');
   .services__intro { grid-column: 1 / span 4; display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
   .services__intro .h3 { max-width: 13ch; }
   .services__list { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--gutter); }
-  .services__item { display: grid; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--line-strong); }
+  .services__item { position: relative; display: grid; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--line-strong); }
+  .services__item::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 700ms var(--ease-out); }
+  .services__item:hover::before { transform: scaleX(1); }
+  .services__item .label { transition: color 300ms; }
+  .services__item:hover .label { color: var(--accent); }
+  .services__title { transition: transform 600ms var(--ease-out); }
+  .services__item:hover .services__title { transform: translateX(0.4rem); }
   .services__title { font-size: var(--step-1); font-weight: 550; letter-spacing: -0.02em; }
   .services__text { color: var(--muted); font-size: 0.98rem; }
 

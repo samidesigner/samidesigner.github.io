@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
 import { profile, url, projects, projectUrl } from '../lib/site';
@@ -101,20 +102,32 @@ const fontCss = `
 
     <link rel="preload" href={url('fonts/bricolage.woff2')} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss}></style>
-    <script is:inline>document.documentElement.classList.replace('no-js','js');</script>
+    <script is:inline>(function(){var d=document.documentElement;d.classList.replace('no-js','js');try{if(!sessionStorage.getItem('su-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-run');sessionStorage.setItem('su-intro','1')}}catch(e){}})();</script>
     <slot name="head" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class={bodyClass} id="top">
+    <div class="intro" data-intro aria-hidden="true">
+      <div class="intro__top"><span>{profile.role}</span><span>{profile.location}</span></div>
+      <div class="intro__inner intro__name">
+        <span class="intro__word">{[...profile.firstName].map((c, i) => <span style={`--c:${i}`}>{c}</span>)}</span>
+        <span class="intro__word">{[...profile.name.split(' ').slice(1).join(' ')].map((c, i) => <span style={`--c:${i + 4}`}>{c}</span>)}<span class="dot" style="--c:9">.</span></span>
+      </div>
+      <div class="intro__bottom"><span>Portfolio {new Date().getFullYear()}</span><span class="intro__count" data-intro-count>000</span></div>
+      <span class="intro__bar"></span>
+    </div>
+    <div class="progress" data-progress aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     {!noContact && <Contact />}
-    <div class="cursor" aria-hidden="true" data-cursor-el><span data-cursor-label>View</span></div>
+    <div class="cursor" aria-hidden="true" data-cursor-el><i class="cursor__ring" data-cursor-ring></i><i class="cursor__dot" data-cursor-dot></i><span data-cursor-label>View</span></div>
     <script>
       import '../scripts/main';
+      import '../scripts/motion';
     </script>
   </body>
 </html>
@@ -122,34 +135,34 @@ const fontCss = `
 <style is:global>
   body { font-family: 'Bricolage', 'Bricolage Fallback', ui-sans-serif, system-ui, sans-serif; }
   main:focus { outline: none; }
-  .cursor {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 60;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-    will-change: transform;
+  .cursor { position: fixed; left: 0; top: 0; z-index: 85; width: 0; height: 0; pointer-events: none; }
+  .cursor__dot, .cursor__ring, .cursor > span { position: absolute; left: 0; top: 0; will-change: transform; }
+  .cursor__dot {
+    width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+    background: var(--ink);
+    transition: opacity 200ms, background-color 300ms;
   }
+  .cursor__ring {
+    width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    transition: width 420ms var(--ease-out), height 420ms var(--ease-out), margin 420ms var(--ease-out), background-color 300ms, box-shadow 300ms, opacity 300ms;
+  }
+  .cursor.is-link .cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .cursor.is-link .cursor__dot { background: var(--accent); }
+  .cursor.is-down .cursor__ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .cursor.is-hidden .cursor__dot, .cursor.is-hidden .cursor__ring { opacity: 0; }
   .cursor > span {
-    position: absolute;
-    left: -44px;
-    top: -44px;
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-ink);
-    display: grid;
-    place-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; text-align: center; line-height: 1.15; padding: 0.6rem;
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase;
     transform: scale(0);
-    transition: transform 420ms var(--ease-out);
+    transition: transform 460ms var(--ease-out);
   }
   .cursor.is-on > span { transform: scale(1); }
+  .cursor.is-on .cursor__ring, .cursor.is-on .cursor__dot { opacity: 0; }
+  html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+  html.has-cursor input, html.has-cursor textarea { cursor: text; }
+  @media (prefers-reduced-motion: reduce) { .cursor { display: none; } html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: auto; } }
   @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 </style>

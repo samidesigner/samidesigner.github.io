@@ -46,7 +46,7 @@ const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK 
     </ol>
   </section>
 
-  <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+  <section class="expertise tone-dark" id="expertise" aria-labelledby="expertise-title" data-tone="dark">
     <div class="wrap">
       <div class="sec-head">
         <p class="label">Expertise</p>
@@ -123,10 +123,10 @@ const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK 
   .approach__item { display: grid; gap: 0.75rem; align-content: start; padding-top: 1.2rem; border-top: 1px solid var(--ink); }
   .approach__num { font-family: var(--font-serif); font-style: italic; font-size: var(--step-4); line-height: 1; color: var(--accent); }
 
-  .expertise { margin-top: var(--space-2xl); background: var(--ink); color: var(--on-dark); padding-bottom: var(--space-xl); }
+  .expertise { margin-top: var(--space-2xl); background: var(--night); color: var(--on-dark); padding-bottom: var(--space-xl); }
   .expertise .sec-head { padding-top: var(--space-xl); }
   .expertise .label { color: rgba(243, 240, 232, 0.6); }
-  .expertise .serif { color: #8c9bff; }
+  .expertise .serif { color: var(--accent); }
   .expertise__list { border-top: 1px solid rgba(243, 240, 232, 0.2); }
   .expertise__row {
     display: grid;

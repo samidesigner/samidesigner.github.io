@@ -5,7 +5,7 @@ const [first, ...rest] = c.heading.split(' ');
 const year = new Date().getFullYear();
 const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '';
 ---
-<footer class="contact" id="contact">
+<footer class="contact tone-dark" id="contact" data-tone="dark">
   <div class="wrap">
     <div class="contact__top">
       <p class="label contact__label">Contact</p>
@@ -48,7 +48,7 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '
     position: relative;
     margin-top: var(--space-xl);
     padding-top: var(--space-xl);
-    background: var(--ink);
+    background: var(--night);
     color: var(--on-dark);
     overflow: hidden;
   }
@@ -65,7 +65,7 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '
     line-height: 0.88;
     letter-spacing: -0.05em;
   }
-  .contact__title .serif { font-weight: 400; letter-spacing: -0.03em; color: #8c9bff; }
+  .contact__title .serif { font-weight: 400; letter-spacing: -0.03em; color: var(--accent); }
   .contact__grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -92,7 +92,7 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '
   .contact__mail svg { flex: none; transition: transform 400ms var(--ease-out); }
   .contact__mail:hover svg { transform: translate(3px, -3px); }
   .copy-btn { --fg: var(--on-dark); box-shadow: inset 0 0 0 1px rgba(243, 240, 232, 0.32); }
-  .copy-btn.is-copied { --bg: #48d17a; --fg: var(--ink); box-shadow: none; }
+  .copy-btn.is-copied { --bg: #48d17a; --fg: #0d0d0c; box-shadow: none; }
   .contact__links { grid-column: 11 / span 2; display: grid; gap: 0.55rem; justify-items: start; }
   .contact__links a { font-size: var(--step-1); letter-spacing: -0.01em; }
   .contact__bottom {
@@ -103,7 +103,7 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '
     padding-block: 1.5rem 2rem;
     border-top: 1px solid rgba(243, 240, 232, 0.16);
   }
-  .back-top:hover { color: #8c9bff; }
+  .back-top:hover { color: var(--accent); }
   @media (max-width: 960px) {
     .contact__text { grid-column: 1 / -1; }
     .contact__email { grid-column: 1 / span 8; }

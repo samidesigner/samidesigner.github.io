@@ -14,7 +14,7 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
         <span class="line-mask"><span style="--i:0">Work <sup class="archive__count" data-count>{pad(projects.length)}</sup></span></span>
       </h1>
       <p class="lead archive__lead" data-reveal style="--d:2">
-        {projects.length} projects and {total} pieces: client work, campaigns for my own studio and self-initiated brand identities.
+        {projects.length} projects and {total} pieces: brand identities, campaign systems, print and UI.
       </p>
     </header>
 
@@ -54,7 +54,7 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
                 <h2 class="item__title">{p.title}</h2>
                 <p class="item__sub">{p.subtitle}</p>
                 <p class="label item__cats">{p.categories.join(', ')}</p>
-                <p class="label item__type">{p.type}</p>
+                <p class="label item__type">{p.categories[0]}</p>
                 <p class="label item__year">{p.year}</p>
               </div>
             </a>
