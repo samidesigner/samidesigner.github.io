@@ -53,6 +53,10 @@
         ]
       },
       {
+        "type": "statement",
+        "quote": "Seventy topics, one feed that reads as one system."
+      },
+      {
         "type": "gallery",
         "label": "Single posts",
         "title": "One headline, one diagram, one number.",
@@ -238,6 +242,33 @@
         "src": "media/vitruvia-brand-film.mp4",
         "poster": "brand-film-poster",
         "ratio": "16 / 9"
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Clinical blues, nothing louder.",
+        "colors": [
+          {
+            "name": "Vitruvia navy",
+            "hex": "#232F77"
+          },
+          {
+            "name": "Deep blue",
+            "hex": "#1E3585"
+          },
+          {
+            "name": "Teal",
+            "hex": "#1C728F"
+          },
+          {
+            "name": "Ice",
+            "hex": "#DDE9F1"
+          },
+          {
+            "name": "White",
+            "hex": "#FFFFFF"
+          }
+        ]
       },
       {
         "type": "text",
@@ -562,6 +593,10 @@
         ]
       },
       {
+        "type": "statement",
+        "quote": "Practical help first, the phone number last."
+      },
+      {
         "type": "gallery",
         "label": "Carousels",
         "title": "Calm colour, numbered steps, one clear action.",
@@ -725,6 +760,33 @@
           {
             "src": "print-05",
             "alt": "A4 file folder, outside flat."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Calm teal taken from the logo.",
+        "colors": [
+          {
+            "name": "E Active teal",
+            "hex": "#096790"
+          },
+          {
+            "name": "Deep sea",
+            "hex": "#20434E"
+          },
+          {
+            "name": "Soft teal",
+            "hex": "#3B7B94"
+          },
+          {
+            "name": "Mist",
+            "hex": "#F0FBFE"
+          },
+          {
+            "name": "White",
+            "hex": "#FFFFFF"
           }
         ]
       }
@@ -1039,6 +1101,10 @@
           "Creaeza is the studio I co-founded. Its pitch is simple: a website, search, ads and follow-up should work as one system. The campaign opens with a tangle of cables and closes ten days later with the line Built around it.",
           "In between, each day shows one piece of proof or one quick test a business owner can run on their own site. Black, white and a single signal orange, a heavy grotesk for headlines, and a thin orange line that travels through the whole series."
         ]
+      },
+      {
+        "type": "statement",
+        "quote": "Ten days, one argument: marketing should work as one system."
       },
       {
         "type": "gallery",
@@ -1378,6 +1444,10 @@
         ]
       },
       {
+        "type": "statement",
+        "quote": "A company, even when the company is one person."
+      },
+      {
         "type": "gallery",
         "layout": "stack",
         "images": [
@@ -1406,6 +1476,33 @@
           {
             "src": "case-06",
             "alt": "Nuvar typefaces: Sora and Inter."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Five colours, one job each.",
+        "colors": [
+          {
+            "name": "Deep teal",
+            "hex": "#15312E"
+          },
+          {
+            "name": "Mint",
+            "hex": "#C0F3DD"
+          },
+          {
+            "name": "Coral",
+            "hex": "#E88973"
+          },
+          {
+            "name": "Paper",
+            "hex": "#F4F3EC"
+          },
+          {
+            "name": "Ink",
+            "hex": "#101415"
           }
         ]
       },
@@ -1634,6 +1731,10 @@
         ]
       },
       {
+        "type": "statement",
+        "quote": "A fern that opens one frond at a time."
+      },
+      {
         "type": "gallery",
         "layout": "stack",
         "images": [
@@ -1662,6 +1763,33 @@
           {
             "src": "case-06",
             "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "The palette in full.",
+        "colors": [
+          {
+            "name": "Forest",
+            "hex": "#2D4537"
+          },
+          {
+            "name": "Oat",
+            "hex": "#EEE8D8"
+          },
+          {
+            "name": "Apricot",
+            "hex": "#E19A63"
+          },
+          {
+            "name": "Fern",
+            "hex": "#96A978"
+          },
+          {
+            "name": "Roast",
+            "hex": "#241912"
           }
         ]
       },
@@ -1764,6 +1892,10 @@
           "I made these as spec work for a Valencia marketing agency: four fictional local brands, each needing a feed that sounds like itself. The brands are invented and the photography is licensed stock. The type, layouts, copy and art direction are mine.",
           "Each brand got its own typographic voice. A soft serif for the hotel, an elegant italic for the nail studio, a shouted condensed sans for the gym and a chunky, friendly serif for the café."
         ]
+      },
+      {
+        "type": "statement",
+        "quote": "Four brands in one city, each with its own voice."
       },
       {
         "type": "gallery",
