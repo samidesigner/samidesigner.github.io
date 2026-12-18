@@ -134,8 +134,7 @@ function initMarquee() {
 function initWeight() {
   const name = document.querySelector<HTMLElement>('[data-weight]');
   if (!name || reduceMotion || !finePointer) return;
-  // Keep the heading's spoken name whole once its letters are split up.
-  name.setAttribute('aria-label', (name.textContent || '').replace(/\s+/g, ' ').replace(/\s*\.\s*,/, ',').trim());
+  // The heading carries an aria-label, so splitting the letters keeps it readable.
   const lines = name.querySelectorAll<HTMLElement>('.line-mask > span');
   const chars: HTMLElement[] = [];
   lines.forEach((line) => {

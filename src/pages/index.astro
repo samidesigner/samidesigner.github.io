@@ -30,7 +30,7 @@ const portrait = image('profile/portrait');
     <div class="hero__grid">
       <div class="hero__copy">
         <p class="label label--ink hero__eyebrow" data-reveal><span class="hero__pin" aria-hidden="true"></span>{profile.hero.eyebrow}</p>
-        <h1 id="hero-title" class="display hero__name" data-lines data-weight>
+        <h1 id="hero-title" class="display hero__name" data-lines data-weight aria-label={`${profile.name}, ${profile.role}`}>
           <span class="line-mask"><span style="--i:0">Sami</span></span>
           <span class="line-mask"><span style="--i:1">Ullah<span class="hero__dot" aria-hidden="true">.</span></span></span>
           <span class="sr-only">, {profile.role}</span>
