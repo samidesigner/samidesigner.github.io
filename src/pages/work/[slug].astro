@@ -114,6 +114,25 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
           </ul>
         )}
 
+        {s.type === 'palette' && s.colors && (
+          <ul class="palette" role="list">
+            {s.colors.map((c, i) => (
+              <li class="palette__chip" data-reveal style={`--d:${i % 5};--c:${c.hex}`}>
+                <span class="palette__swatch" aria-hidden="true"></span>
+                <span class="palette__name">{c.name}</span>
+                <span class="palette__hex label">{c.hex}</span>
+                {c.note && <span class="palette__note">{c.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {s.type === 'statement' && s.quote && (
+          <blockquote class="statement" data-reveal>
+            <p class="statement__text">{s.quote}</p>
+          </blockquote>
+        )}
+
         {s.type === 'video' && s.src && (
           <figure class="video" data-reveal>
             <video
@@ -200,6 +219,15 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   .block--text .block__head { margin-bottom: 0; }
   .block__body { font-size: var(--step-1); line-height: 1.5; letter-spacing: -0.01em; }
 
+  .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--gutter); }
+  .palette__chip { display: grid; gap: 0.35rem; }
+  .palette__swatch { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--c); box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.08); transition: transform 600ms var(--ease-out); }
+  .palette__chip:hover .palette__swatch { transform: translateY(-6px); }
+  .palette__name { font-size: var(--step-1); letter-spacing: -0.01em; margin-top: 0.5rem; }
+  .palette__hex { color: var(--muted); }
+  .palette__note { color: var(--ink-2); font-size: var(--step--1, 0.9rem); line-height: 1.4; }
+  .statement { margin: 0; padding: var(--space-l) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .statement__text { font-family: var(--font-serif, 'Instrument Serif', serif); font-style: italic; font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 22ch; }
   .gallery { display: grid; gap: var(--gutter); }
   .gallery__link { display: block; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--paper-2); }
   .gallery__link::after {

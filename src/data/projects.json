@@ -305,6 +305,10 @@
         ]
       },
       {
+        "type": "statement",
+        "quote": "Warm, a little imperfect, completely confident."
+      },
+      {
         "type": "gallery",
         "layout": "stack",
         "images": [
@@ -344,6 +348,33 @@
           {
             "src": "case-06",
             "alt": "Korrin website hero on a laptop-sized window over a pattern of Korrin marks."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Kiln clay, ash and one cool glaze.",
+        "colors": [
+          {
+            "name": "Kiln clay",
+            "hex": "#B4613A"
+          },
+          {
+            "name": "Fired clay",
+            "hex": "#8E4527"
+          },
+          {
+            "name": "Bone",
+            "hex": "#F2ECE2"
+          },
+          {
+            "name": "Celadon",
+            "hex": "#A3AE94"
+          },
+          {
+            "name": "Charcoal",
+            "hex": "#221F1B"
           }
         ]
       }
@@ -403,6 +434,10 @@
         ]
       },
       {
+        "type": "statement",
+        "quote": "Every poster is a window into a dark room."
+      },
+      {
         "type": "gallery",
         "label": "Posters",
         "title": "Glass, film frames and the last sun of the week.",
@@ -436,6 +471,33 @@
           {
             "src": "case-06",
             "alt": "Nightglass billboard at dusk above a city skyline."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Night, neon and the glow of a screen.",
+        "colors": [
+          {
+            "name": "Night",
+            "hex": "#0B0B0F"
+          },
+          {
+            "name": "Neon pink",
+            "hex": "#FF3D7F"
+          },
+          {
+            "name": "Amber",
+            "hex": "#FFB547"
+          },
+          {
+            "name": "Glass blue",
+            "hex": "#86B9FF"
+          },
+          {
+            "name": "Paper",
+            "hex": "#EFE9DD"
           }
         ]
       }
@@ -673,99 +735,130 @@
     ]
   },
   {
-    "id": "brineform",
-    "slug": "brineform-investor-deck",
-    "title": "Brineform",
-    "subtitle": "Investor deck for a water technology startup",
+    "id": "pathlyn",
+    "slug": "pathlyn-transit-app",
+    "title": "Pathlyn",
+    "subtitle": "App design for city buses and trains",
     "client": "",
     "type": "Self-initiated",
     "year": 2026,
     "categories": [
-      "Presentation",
+      "UI/UX",
       "Brand Identity"
     ],
     "tags": [
-      "Pitch deck",
-      "Data",
-      "Startup"
+      "App",
+      "Product",
+      "Logo"
     ],
-    "summary": "An eight-slide seed deck that tells one story: the problem, the product, how it works and the ask, with every chart built to be read from the back of the room.",
-    "role": "Story structure, slide design and data visuals",
+    "summary": "A transit app that answers one question first: when should I leave? Live times, clear line badges and a day pass that works at the gate.",
+    "role": "Logo, design system and app screens",
     "deliverables": [
-      "Pitch deck",
-      "Charts and diagrams",
-      "Logo mark"
+      "Logo and app icon",
+      "Design system",
+      "Home and route screens",
+      "Live trip",
+      "Day pass",
+      "Lock screen alerts"
     ],
     "tools": [
-      "Figma",
-      "PowerPoint"
+      "Figma"
     ],
     "featured": true,
     "order": 5,
     "published": true,
-    "accent": "#0A1C26",
+    "accent": "#2B4BFF",
     "cover": {
       "src": "case-01",
-      "alt": "Brineform investor deck slides fanned out on a deep navy surface."
+      "alt": "Three Pathlyn app screens on phones over a bright blue background: home, a live trip map and a day pass."
     },
     "card": "case-01",
+    "related": [
+      "nuvar",
+      "brineform"
+    ],
     "sections": [
       {
         "type": "text",
         "label": "The brief",
-        "title": "Eight slides, one idea per slide.",
+        "title": "Leave on time, change without stress.",
         "body": [
-          "Brineform is a startup I made up to design the kind of deck founders send me: too much text, charts nobody can read and no clear ask.",
-          "The rebuild gives every slide one sentence to say. Dark slides carry the big moments, light slides carry the detail, and orange only appears where an investor should look."
+          "Pathlyn is a city transit app I invented to design for people reading their phone while walking, in sunlight, with one hand.",
+          "Every screen leads with the time that matters. Lines get short coloured badges you can read at arm's length, and the next step of a trip moves to the lock screen so the phone can stay in a pocket."
         ]
       },
       {
         "type": "gallery",
-        "label": "Slides",
-        "title": "Big statements, small amount of text.",
+        "label": "Screens",
+        "title": "Four screens, one rhythm.",
+        "text": "Home, route choices, the live trip and the day pass share the same cards, chips and buttons, so the app feels quick to learn.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Four Pathlyn screens side by side: home with nearby departures, three route options, live trip on a map and a day pass with a QR code."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "The time you need, before anything else."
+      },
+      {
+        "type": "gallery",
+        "label": "System",
         "layout": "stack",
         "images": [
           {
             "src": "case-02",
-            "alt": "Brineform cover slide: Fresh water from the coast, run on sunlight."
+            "alt": "Pathlyn logo, six colours, two typefaces and components: line badges, filter chips, buttons and a trip card."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Colours that mean something.",
+        "text": "Blue is the route, coral is where you are going, green means on time and yellow is a heads-up. Nothing is there just for decoration.",
+        "colors": [
+          {
+            "name": "Route blue",
+            "hex": "#2B4BFF"
           },
           {
-            "src": "case-03",
-            "alt": "Problem slide: Coastal towns live next to water they can't drink."
+            "name": "Signal coral",
+            "hex": "#FF6B4A"
           },
           {
-            "src": "case-04",
-            "alt": "Product slide with key numbers and a line drawing of the unit."
+            "name": "On time",
+            "hex": "#2BC48A"
           },
           {
-            "src": "case-05",
-            "alt": "How it works slide with three steps: draw, filter, deliver."
+            "name": "Heads-up",
+            "hex": "#FFC94A"
           },
           {
-            "src": "case-06",
-            "alt": "Roll-out plan slide with a bar chart from 2026 to 2028."
+            "name": "Night ink",
+            "hex": "#0E1116"
           },
           {
-            "src": "case-08",
-            "alt": "The ask slide in signal orange."
+            "name": "Paper",
+            "hex": "#F4F2EE"
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "The whole deck",
+        "label": "Detail",
+        "title": "The next step, on the lock screen.",
         "layout": "stack",
         "images": [
           {
-            "src": "case-07",
-            "alt": "All eight Brineform slides in a grid."
+            "src": "case-04",
+            "alt": "Pathlyn route options next to a lock screen alert telling the rider to change lines at the next stop."
           }
         ]
       }
-    ],
-    "related": [
-      "nightglass",
-      "korrin"
     ]
   },
   {
@@ -819,6 +912,10 @@
         ]
       },
       {
+        "type": "statement",
+        "quote": "Loud enough to stop a thumb at midnight."
+      },
+      {
         "type": "gallery",
         "label": "Feed",
         "title": "Every post says one thing.",
@@ -854,6 +951,33 @@
           {
             "src": "case-05",
             "alt": "Zaffra logo, typefaces and five colours: chilli, saffron, mint chutney, charcoal and paratha."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Five colours taken from the grill.",
+        "colors": [
+          {
+            "name": "Saffron",
+            "hex": "#F4A51C"
+          },
+          {
+            "name": "Chilli",
+            "hex": "#D2361F"
+          },
+          {
+            "name": "Paratha",
+            "hex": "#FFF2DA"
+          },
+          {
+            "name": "Mint chutney",
+            "hex": "#17392B"
+          },
+          {
+            "name": "Charcoal",
+            "hex": "#1A1410"
           }
         ]
       }
@@ -1085,6 +1209,127 @@
     ]
   },
   {
+    "id": "murro",
+    "slug": "murro-tea-packaging",
+    "title": "Murro",
+    "subtitle": "Packaging for a tea company",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Packaging",
+      "Logo",
+      "Labels"
+    ],
+    "summary": "Tins, boxes and a takeaway cup for a tea company with one tea for each part of the day. A rising-sun mark and three warm colours tell you which tea is which from across the shop.",
+    "role": "Name, logo, packaging system and print",
+    "deliverables": [
+      "Logo and sun mark",
+      "Tins",
+      "Tea bag boxes",
+      "Takeaway cup",
+      "Brew card and tote"
+    ],
+    "tools": [
+      "Illustrator",
+      "Photoshop"
+    ],
+    "featured": true,
+    "order": 8,
+    "published": true,
+    "accent": "#1F3B2D",
+    "cover": {
+      "src": "case-01",
+      "alt": "Three Murro tea tins in turmeric, brick and rose standing on a cream shelf."
+    },
+    "card": "case-01",
+    "related": [
+      "korrin",
+      "zaffra"
+    ],
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Tea people can pick by the time of day.",
+        "body": [
+          "Murro is a tea company I made up to work on a common shelf problem: three blends in near-identical boxes, and shoppers left reading small print to tell them apart.",
+          "Each tea got its own hour and its own colour: turmeric for the morning, brick for the strong evening chai and rose for Kashmiri tea. The name, the mark and the type stay the same on all of them."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Murro sun mark and wordmark on a grid, with the colour palette, two typefaces and a repeating arch pattern."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "One sun, three hours of the day."
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Warm colours from a chai stall.",
+        "text": "Each tea owns one colour. Deep tea-leaf green holds every lid and every line of small print together.",
+        "colors": [
+          {
+            "name": "Turmeric",
+            "hex": "#E0A526"
+          },
+          {
+            "name": "Brick",
+            "hex": "#B5452B"
+          },
+          {
+            "name": "Rose",
+            "hex": "#D98C7A"
+          },
+          {
+            "name": "Cream",
+            "hex": "#F1E6CF"
+          },
+          {
+            "name": "Tea leaf",
+            "hex": "#1F3B2D"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "Same system, flatter shelf.",
+        "text": "The tea bag boxes keep the tin's layout so the range reads as one family, with brewing notes set where people look for them.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Three Murro tea bag boxes for Morning Gold, Evening Doodh and Kashmiri Pink on a green surface."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Around the counter",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-04",
+            "alt": "Murro takeaway cup, a card explaining how to make Kashmiri pink tea and a canvas tote."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "nuvar",
     "slug": "nuvar-fintech-brand-and-app",
     "title": "Nuvar",
@@ -1114,7 +1359,7 @@
     ],
     "tools": [],
     "featured": true,
-    "order": 8,
+    "order": 9,
     "published": true,
     "accent": "#0F3D3A",
     "cover": {
@@ -1215,6 +1460,133 @@
     ]
   },
   {
+    "id": "brineform",
+    "slug": "brineform-investor-deck",
+    "title": "Brineform",
+    "subtitle": "Investor deck for a water technology startup",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Presentation",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Pitch deck",
+      "Data",
+      "Startup"
+    ],
+    "summary": "An eight-slide seed deck that tells one story: the problem, the product, how it works and the ask, with every chart built to be read from the back of the room.",
+    "role": "Story structure, slide design and data visuals",
+    "deliverables": [
+      "Pitch deck",
+      "Charts and diagrams",
+      "Logo mark"
+    ],
+    "tools": [
+      "Figma",
+      "PowerPoint"
+    ],
+    "featured": true,
+    "order": 10,
+    "published": true,
+    "accent": "#0A1C26",
+    "cover": {
+      "src": "case-01",
+      "alt": "Brineform investor deck slides fanned out on a deep navy surface."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Eight slides, one idea per slide.",
+        "body": [
+          "Brineform is a startup I made up to design the kind of deck founders send me: too much text, charts nobody can read and no clear ask.",
+          "The rebuild gives every slide one sentence to say. Dark slides carry the big moments, light slides carry the detail, and orange only appears where an investor should look."
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "Eight slides, one story an investor can retell."
+      },
+      {
+        "type": "gallery",
+        "label": "Slides",
+        "title": "Big statements, small amount of text.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Brineform cover slide: Fresh water from the coast, run on sunlight."
+          },
+          {
+            "src": "case-03",
+            "alt": "Problem slide: Coastal towns live next to water they can't drink."
+          },
+          {
+            "src": "case-04",
+            "alt": "Product slide with key numbers and a line drawing of the unit."
+          },
+          {
+            "src": "case-05",
+            "alt": "How it works slide with three steps: draw, filter, deliver."
+          },
+          {
+            "src": "case-06",
+            "alt": "Roll-out plan slide with a bar chart from 2026 to 2028."
+          },
+          {
+            "src": "case-08",
+            "alt": "The ask slide in signal orange."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "The whole deck",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "All eight Brineform slides in a grid."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Deep water, one signal colour.",
+        "colors": [
+          {
+            "name": "Deep navy",
+            "hex": "#0A1C26"
+          },
+          {
+            "name": "Ocean",
+            "hex": "#14596E"
+          },
+          {
+            "name": "Foam",
+            "hex": "#E9F2F1"
+          },
+          {
+            "name": "Sand",
+            "hex": "#D9C7A7"
+          },
+          {
+            "name": "Signal",
+            "hex": "#FF6B3D"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "nightglass",
+      "korrin"
+    ]
+  },
+  {
     "id": "fernwell",
     "slug": "fernwell-coffee-roasters",
     "title": "Fernwell Coffee Roasters",
@@ -1243,7 +1615,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 9,
+    "order": 11,
     "published": true,
     "accent": "#1F3B2D",
     "cover": {
@@ -1370,7 +1742,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 10,
+    "order": 12,
     "published": true,
     "accent": "#E8E0D2",
     "cover": {
