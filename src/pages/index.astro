@@ -14,18 +14,7 @@ const deck = profile.hero.deck
 
 // Layout pattern for selected work. Change the order of projects in projects.json
 // and they flow into these slots; extra projects repeat the pattern.
-const slots = [
-  { variant: 'wide', sizes: '(min-width: 1680px) 1580px, 94vw' },
-  { variant: 'left', sizes: '(min-width: 900px) 56vw, 94vw' },
-  { variant: 'right', sizes: '(min-width: 900px) 32vw, 94vw' },
-  { variant: 'offset', sizes: '(min-width: 900px) 80vw, 94vw' },
-  { variant: 'pair-a', sizes: '(min-width: 900px) 40vw, 94vw' },
-  { variant: 'pair-b', sizes: '(min-width: 900px) 54vw, 94vw' },
-  { variant: 'left', sizes: '(min-width: 900px) 56vw, 94vw' },
-  { variant: 'right', sizes: '(min-width: 900px) 32vw, 94vw' },
-  { variant: 'pair-a', sizes: '(min-width: 900px) 40vw, 94vw' },
-  { variant: 'pair-b', sizes: '(min-width: 900px) 54vw, 94vw' },
-];
+const slots = [{ variant: 'showcase', sizes: '(min-width: 900px) 64vw, 94vw' }];
 const portrait = image('profile/portrait');
 ---
 <Base>
@@ -61,6 +50,7 @@ const portrait = image('profile/portrait');
               class="deck__card"
               href={projectUrl(p)}
               data-deck-card
+              style={`--card-bg:${p.accent}`}
               data-pos={Math.min(i, 3)}
               data-title={p.title}
               data-meta={`${p.subtitle}`}
@@ -223,7 +213,8 @@ const portrait = image('profile/portrait');
       opacity 700ms var(--ease-out),
       filter 700ms var(--ease-out);
   }
-  .deck__card :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .deck__card { background: var(--card-bg, var(--paper-2)); }
+  .deck__card :global(img) { width: 100%; height: 100%; object-fit: contain; }
   .deck__card[data-pos='0'] { z-index: 4; transform: none; }
   .deck__card[data-pos='1'] { z-index: 3; transform: translate3d(6%, -2.5%, 0) rotate(3deg) scale(0.95); }
   .deck__card[data-pos='2'] { z-index: 2; transform: translate3d(11%, -5%, 0) rotate(6deg) scale(0.9); opacity: 0.9; }
@@ -284,10 +275,7 @@ const portrait = image('profile/portrait');
   /* ---------- Selected work ---------- */
   .work__grid {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    row-gap: var(--space-xl);
-    align-items: start;
+    row-gap: calc(var(--space-2xl) * 1.15);
   }
   .work__grid :global(.feature--wide) { grid-column: 1 / -1; }
   .work__grid :global(.feature--left) { grid-column: 1 / span 7; }

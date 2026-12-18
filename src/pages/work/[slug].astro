@@ -277,7 +277,7 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   .next__link:hover .next__arrow { transform: translateX(0.18em); }
   .next__link:hover .next__title { color: var(--ink-2); }
   .next__media { grid-column: 8 / -1; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--accent-bg); }
-  .next__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1000ms var(--ease-out); }
+  .next__media :global(img) { width: 100%; height: 100%; object-fit: contain; transition: transform 1000ms var(--ease-out); }
   .next__link:hover .next__media :global(img) { transform: scale(1.04); }
   .next__sub { margin-top: 1rem; }
   .related { margin-top: var(--space-l); display: grid; gap: 0.75rem; }
