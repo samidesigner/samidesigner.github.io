@@ -2,8 +2,8 @@
 
 This guide is written for you, Sami, as a designer, not a developer. You never need to touch code to keep the site up to date. Everything lives in two text files and a few folders.
 
-Your site: **https://samiullah-coder.github.io/samiullah.pk/**
-Your repository: **https://github.com/samiullah-coder/samiullah.pk**
+Your site: **https://samidesigner.github.io/samiullah.pk/**
+Your repository: **https://github.com/samidesigner/samiullah.pk**
 
 ---
 

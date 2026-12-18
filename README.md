@@ -1,7 +1,7 @@
 # samiullah.pk
 
 Portfolio website of **Sami Ullah**, graphic and UI/UX designer.
-Live at **https://samiullah-coder.github.io/samiullah.pk/**
+Live at **https://samidesigner.github.io/samiullah.pk/**
 
 Selected projects in brand identity, social media campaigns, print and UI design.
 
