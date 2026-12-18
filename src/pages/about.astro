@@ -18,7 +18,6 @@ const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK 
       </div>
       <figure class="about__photo media" data-reveal="mask">
         <Img img={portrait} alt="Sami Ullah, portrait" sizes="(min-width: 900px) 36vw, 90vw" eager />
-        <figcaption class="label about__cap">{profile.name} · {profile.location}</figcaption>
       </figure>
       <div class="about__bio prose">
         {profile.bio.map((para, i) => <p data-reveal style={`--d:${i}`} class={i === 0 ? 'about__first' : ''}>{para}</p>)}

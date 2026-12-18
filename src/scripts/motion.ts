@@ -195,6 +195,16 @@ function initTilt() {
   });
 }
 
+/* ---------- Sami's local time in the footer ---------- */
+function initLocalTime() {
+  const els = document.querySelectorAll<HTMLElement>('[data-local-time]');
+  if (!els.length) return;
+  const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' });
+  const tick = () => els.forEach((el) => { el.textContent = `It's ${fmt.format(new Date())} for me in Pakistan`; });
+  tick();
+  window.setInterval(tick, 30000);
+}
+
 /* ---------- Badge spins faster while scrolling ---------- */
 function initBadge() {
   const ring = document.querySelector<SVGElement>('[data-badge-ring]');
@@ -221,3 +231,4 @@ initMarquee();
 initWeight();
 initTilt();
 initBadge();
+initLocalTime();

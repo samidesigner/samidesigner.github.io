@@ -126,12 +126,12 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
       </section>
     ))}
 
-    <p class="project__count wrap label">{pieces} pieces shown · Select any image to view it full screen</p>
+    <p class="project__count wrap label">Click any image to see it full size</p>
   </article>
 
   <nav class="next wrap" aria-label="Next project">
     <a class="next__link" href={projectUrl(next)} data-cursor="Next">
-      <p class="label">Next project · {pad(((index + 1) % projects.length) + 1)}</p>
+      <p class="label">Next project</p>
       <div class="next__grid">
         <h2 class="next__title">{next.title}<span class="next__arrow" aria-hidden="true">→</span></h2>
         <div class="next__media" style={`--accent-bg:${next.accent}`}>

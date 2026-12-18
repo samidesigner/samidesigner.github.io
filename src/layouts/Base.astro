@@ -108,12 +108,12 @@ const fontCss = `
   </head>
   <body class={bodyClass} id="top">
     <div class="intro" data-intro aria-hidden="true">
-      <div class="intro__top"><span>{profile.role}</span><span>{profile.location}</span></div>
+      <div class="intro__top"></div>
       <div class="intro__inner intro__name">
         <span class="intro__word">{[...profile.firstName].map((c, i) => <span style={`--c:${i}`}>{c}</span>)}</span>
         <span class="intro__word">{[...profile.name.split(' ').slice(1).join(' ')].map((c, i) => <span style={`--c:${i + 4}`}>{c}</span>)}<span class="dot" style="--c:9">.</span></span>
       </div>
-      <div class="intro__bottom"><span>Portfolio {new Date().getFullYear()}</span><span class="intro__count" data-intro-count>000</span></div>
+      <div class="intro__bottom"><span></span><span class="intro__count" data-intro-count>000</span></div>
       <span class="intro__bar"></span>
     </div>
     <div class="progress" data-progress aria-hidden="true"></div>

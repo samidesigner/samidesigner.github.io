@@ -8,7 +8,7 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '
 <footer class="contact tone-dark" id="contact" data-tone="dark">
   <div class="wrap">
     <div class="contact__top">
-      <p class="label contact__label">Contact</p>
+      <p class="contact__label">Got a brand, a campaign or a deck in mind?</p>
       <p class="label contact__avail"><span class="dot" aria-hidden="true"></span>{profile.availability}</p>
     </div>
     <h2 class="contact__title" data-lines>
@@ -37,7 +37,7 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '
     </div>
     <div class="contact__bottom">
       <p class="label">© {year} {profile.name}</p>
-      <p class="label">{profile.role}, {profile.location}</p>
+      <p class="label contact__time" data-local-time>Based in Pakistan, GMT+5</p>
       <a class="label label--ink back-top" href="#top" data-back-top>Back to top ↑</a>
     </div>
   </div>
@@ -54,7 +54,9 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}` : '
   }
   .contact .label { color: rgba(243, 240, 232, 0.62); }
   .contact .label--ink { color: var(--on-dark); }
-  .contact__top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .contact__label { font-size: var(--step-1); letter-spacing: -0.015em; color: var(--on-dark); }
+  .contact__time { text-transform: none; letter-spacing: 0; font-family: var(--font-sans); font-size: 0.95rem; }
+  .contact__top { align-items: center; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .contact__avail { display: inline-flex; align-items: center; gap: 0.6rem; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #48d17a; box-shadow: 0 0 0 0 rgba(72, 209, 122, 0.5); animation: pulse 2.4s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(72, 209, 122, 0); } 100% { box-shadow: 0 0 0 0 rgba(72, 209, 122, 0); } }
