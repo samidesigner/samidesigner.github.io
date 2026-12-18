@@ -254,132 +254,195 @@
     ]
   },
   {
-    "id": "fernwell",
-    "slug": "fernwell-coffee-roasters",
-    "title": "Fernwell Coffee Roasters",
-    "subtitle": "Brand identity for a small-batch roastery",
+    "id": "korrin",
+    "slug": "korrin-ceramics-brand-identity",
+    "title": "Korrin",
+    "subtitle": "Brand identity for a pottery studio",
     "client": "",
     "type": "Self-initiated",
     "year": 2026,
     "categories": [
       "Brand Identity",
-      "Print & Packaging"
+      "Print & Packaging",
+      "UI/UX"
     ],
     "tags": [
       "Logo",
       "Packaging",
-      "Coffee",
-      "Typography"
+      "Stationery",
+      "Web"
     ],
-    "summary": "A calm, crafted identity for a Bristol coffee roastery, built around a fern that unfolds slowly, the way good coffee is roasted.",
-    "role": "Brand identity, packaging and art direction",
+    "summary": "A calm, warm identity for a small studio that throws stoneware by hand. One mark, a bowl seen from above, carries everything from the box to the website.",
+    "role": "Naming, logo, colour and type, packaging, stationery and web",
     "deliverables": [
-      "Logo and symbol",
+      "Name and logo",
       "Colour and type system",
+      "Stationery",
       "Packaging",
-      "Print and signage",
-      "Website and social"
+      "Website hero"
     ],
-    "tools": [],
+    "tools": [
+      "Illustrator",
+      "Figma"
+    ],
     "featured": true,
     "order": 2,
     "published": true,
-    "accent": "#1F3B2D",
+    "accent": "#B4613A",
     "cover": {
       "src": "case-01",
-      "alt": "Fernwell coffee bag on a pale studio surface."
+      "alt": "Korrin logo, a ring with an offset glaze circle, beside the korrin wordmark on kiln clay orange."
     },
     "card": "case-01",
     "sections": [
       {
         "type": "text",
-        "label": "The idea",
-        "title": "No beans, no cups, no steam.",
+        "label": "The brief",
+        "title": "Make handmade feel premium, not rustic.",
         "body": [
-          "Fernwell is a small-batch roastery concept in Bristol. Specialty shelves tend to look the same, so the brief was an identity that feels calm, crafted and confident without leaning on the usual coffee clichés.",
-          "The mark grows from the fern, a plant that opens one frond at a time. The frond sits inside an arched window, a nod to the old warehouse window the roastery looks out from."
+          "Korrin is a pottery studio I created to work through a problem I see often: small craft brands either look homemade or borrow a luxury look that hides the craft.",
+          "The goal was an identity that sells plates at a fair price and still feels like it came out of a real kiln, warm, a little imperfect and completely confident."
         ]
       },
       {
         "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Construction of the Korrin mark: a thick ring and an offset circle on a fine grid."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "System",
+        "title": "Kiln clay, ash and one cool glaze.",
+        "text": "A soft serif with real contrast for names and menus, a tight grotesk for care notes and prices, and a celadon green that only shows up where the glaze does.",
         "layout": "stack",
         "images": [
           {
             "src": "case-03",
-            "alt": "Fernwell horizontal logo in oat on deep forest green."
-          },
-          {
-            "src": "case-04",
-            "alt": "Construction of the fern symbol inside an arched window, with size variations."
+            "alt": "Korrin colour palette of kiln clay, ash and celadon, with Fraunces and Inter Tight specimens."
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "Colour and type",
-        "title": "Forest and oat do the heavy lifting.",
-        "text": "Deep forest green and warm oat carry the whole system. Apricot appears only to mark each origin. Gloock brings a little warmth to headlines, and Familjen Grotesk keeps everything else quiet and clear.",
-        "layout": "grid",
-        "cols": 2,
-        "images": [
-          {
-            "src": "case-05",
-            "alt": "Fernwell colour palette: forest, fern, oat, roast and apricot."
-          },
-          {
-            "src": "case-06",
-            "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Applications",
-        "title": "Bags, cups, cards and the street.",
+        "label": "In use",
+        "title": "From the letterhead to the shop window.",
         "layout": "stack",
         "images": [
           {
-            "src": "case-07",
-            "alt": "Fernwell Ethiopia coffee bag."
+            "src": "case-04",
+            "alt": "Korrin letterhead, business cards and a product tag on a sage background."
           },
           {
-            "src": "case-08",
-            "alt": "Fernwell takeaway cup."
+            "src": "case-05",
+            "alt": "A Korrin shipping box in clay orange with a round sticker and patterned tissue paper."
           },
           {
-            "src": "case-09",
-            "alt": "Fernwell business cards on a dark wooden surface."
-          },
-          {
-            "src": "case-10",
-            "alt": "Fernwell fern pattern on green with the stacked logo."
-          },
-          {
-            "src": "case-11",
-            "alt": "Fernwell tote bag and cup."
-          },
-          {
-            "src": "case-12",
-            "alt": "Fernwell poster in a bus shelter: Coffee worth slowing down for."
-          },
-          {
-            "src": "case-13",
-            "alt": "Fernwell social feed with product photos, roast notes and a price card."
-          },
-          {
-            "src": "case-14",
-            "alt": "Fernwell website on a phone held in two hands."
-          },
-          {
-            "src": "case-02",
-            "alt": "Fernwell project overview with scope and details."
+            "src": "case-06",
+            "alt": "Korrin website hero on a laptop-sized window over a pattern of Korrin marks."
           }
         ]
       }
     ],
     "related": [
-      "nuvar",
-      "valencia"
+      "nightglass",
+      "zaffra"
+    ]
+  },
+  {
+    "id": "nightglass",
+    "slug": "nightglass-film-festival-posters",
+    "title": "Nightglass",
+    "subtitle": "Poster series and print for a film festival",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Campaigns",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Poster",
+      "Typography",
+      "Event",
+      "Out-of-home"
+    ],
+    "summary": "Three posters for three nights of a city film festival, each with its own mood, held together by one condensed typeface and a grain you can almost feel.",
+    "role": "Art direction, posters, tickets and outdoor",
+    "deliverables": [
+      "Poster series",
+      "Tickets and wristbands",
+      "Billboard"
+    ],
+    "tools": [
+      "Illustrator",
+      "Photoshop"
+    ],
+    "featured": true,
+    "order": 3,
+    "published": true,
+    "accent": "#0B0B0F",
+    "cover": {
+      "src": "case-01",
+      "alt": "Three Nightglass posters hanging on a dark wall under a spotlight."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "One festival, three very different nights.",
+        "body": [
+          "Nightglass is a festival I invented so I could design a full poster series: an opening night, an evening of short films and an outdoor closing screening.",
+          "Each poster had to work alone on a crowded wall and still read as part of one family when the three hang together."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Posters",
+        "title": "Glass, film frames and the last sun of the week.",
+        "layout": "grid",
+        "cols": 3,
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Opening night poster: NIGHT GLASS over a blue and magenta glass orb."
+          },
+          {
+            "src": "case-03",
+            "alt": "Twenty shorts poster: a grid of black film frames with four coloured ones."
+          },
+          {
+            "src": "case-04",
+            "alt": "Last light poster: a halftone amber sun for the closing night outdoor screening."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Around the festival",
+        "title": "Tickets, wristbands and the road in.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Nightglass ticket, programme cover and a gradient wristband on a dark surface."
+          },
+          {
+            "src": "case-06",
+            "alt": "Nightglass billboard at dusk above a city skyline."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "korrin",
+      "brineform"
     ]
   },
   {
@@ -610,133 +673,194 @@
     ]
   },
   {
-    "id": "nuvar",
-    "slug": "nuvar-fintech-brand-and-app",
-    "title": "Nuvar",
-    "subtitle": "Fintech brand identity and app design",
+    "id": "brineform",
+    "slug": "brineform-investor-deck",
+    "title": "Brineform",
+    "subtitle": "Investor deck for a water technology startup",
     "client": "",
     "type": "Self-initiated",
     "year": 2026,
     "categories": [
-      "Brand Identity",
-      "UI/UX",
-      "Campaigns"
+      "Presentation",
+      "Brand Identity"
     ],
     "tags": [
-      "Fintech",
-      "App design",
-      "Logo",
-      "Out-of-home"
+      "Pitch deck",
+      "Data",
+      "Startup"
     ],
-    "summary": "A payments brand for freelancers and small studios. One continuous line runs from the moment an invoice is sent to the coral dot where the money lands.",
-    "role": "Naming, brand identity, app UI and campaign",
+    "summary": "An eight-slide seed deck that tells one story: the problem, the product, how it works and the ask, with every chart built to be read from the back of the room.",
+    "role": "Story structure, slide design and data visuals",
     "deliverables": [
-      "Name and logo",
-      "Colour and type system",
-      "Mobile app screens",
-      "Icon set",
-      "Print and out-of-home"
+      "Pitch deck",
+      "Charts and diagrams",
+      "Logo mark"
     ],
-    "tools": [],
+    "tools": [
+      "Figma",
+      "PowerPoint"
+    ],
     "featured": true,
-    "order": 3,
+    "order": 5,
     "published": true,
-    "accent": "#0F3D3A",
+    "accent": "#0A1C26",
     "cover": {
       "src": "case-01",
-      "alt": "A hand holding a phone showing a Nuvar payment received screen for 1,850 euros."
+      "alt": "Brineform investor deck slides fanned out on a deep navy surface."
     },
     "card": "case-01",
     "sections": [
       {
         "type": "text",
-        "label": "The idea",
-        "title": "Treat a one-person business like a company.",
+        "label": "The brief",
+        "title": "Eight slides, one idea per slide.",
         "body": [
-          "Nuvar helps freelancers and small studios send invoices, get paid in more than 40 currencies and receive the money without chasing anyone. Most finance brands either talk down to small businesses or hide behind blue gradients.",
-          "Nuvar speaks to them as what they are: companies, even when the company is one person. Calm, direct and a little bit warm."
+          "Brineform is a startup I made up to design the kind of deck founders send me: too much text, charts nobody can read and no clear ask.",
+          "The rebuild gives every slide one sentence to say. Dark slides carry the big moments, light slides carry the detail, and orange only appears where an investor should look."
         ]
       },
       {
         "type": "gallery",
+        "label": "Slides",
+        "title": "Big statements, small amount of text.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Brineform cover slide: Fresh water from the coast, run on sunlight."
+          },
+          {
+            "src": "case-03",
+            "alt": "Problem slide: Coastal towns live next to water they can't drink."
+          },
+          {
+            "src": "case-04",
+            "alt": "Product slide with key numbers and a line drawing of the unit."
+          },
+          {
+            "src": "case-05",
+            "alt": "How it works slide with three steps: draw, filter, deliver."
+          },
+          {
+            "src": "case-06",
+            "alt": "Roll-out plan slide with a bar chart from 2026 to 2028."
+          },
+          {
+            "src": "case-08",
+            "alt": "The ask slide in signal orange."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "The whole deck",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "All eight Brineform slides in a grid."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "nightglass",
+      "korrin"
+    ]
+  },
+  {
+    "id": "zaffra",
+    "slug": "zaffra-street-kitchen-social-campaign",
+    "title": "Zaffra",
+    "subtitle": "Social media campaign for a street kitchen",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Social Media",
+      "Campaigns",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Instagram",
+      "Carousel",
+      "Stories",
+      "Food"
+    ],
+    "summary": "A loud, hungry Instagram system for a late-night grill: posts, a carousel and stories that a small team can keep posting every week without a designer.",
+    "role": "Brand look, content system, posts, carousel and stories",
+    "deliverables": [
+      "Logo and palette",
+      "Feed posts",
+      "Carousel",
+      "Stories"
+    ],
+    "tools": [
+      "Illustrator",
+      "Figma"
+    ],
+    "featured": true,
+    "order": 6,
+    "published": true,
+    "accent": "#F4A51C",
+    "cover": {
+      "src": "case-01",
+      "alt": "Zaffra Instagram profile on a phone beside two large posts on saffron yellow."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make people hungry at midnight.",
+        "body": [
+          "Zaffra is a street kitchen I created to show how a food brand can look this bold without a single food photo.",
+          "Five colours taken from the grill, one heavy typeface and a handful of simple shapes give the owner a system they can fill with new posts every week."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Feed",
+        "title": "Every post says one thing.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Six Zaffra posts: new on the tawa, spice scale, open till 2 am, charcoal since sundown, three new rolls and order on WhatsApp."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Carousel and stories",
+        "title": "A night shift in five slides.",
         "layout": "stack",
         "images": [
           {
             "src": "case-03",
-            "alt": "Nuvar logo in mint on deep teal."
+            "alt": "Zaffra carousel in five slides: how a roll gets made."
           },
           {
             "src": "case-04",
-            "alt": "Construction of the Nuvar N: one continuous line ending in a coral dot."
+            "alt": "Three Zaffra stories on phones: Friday drop, a poll and grill's hot."
           }
         ]
       },
       {
         "type": "gallery",
         "label": "System",
-        "title": "Coral only when something good happens.",
-        "text": "Deep teal and fresh mint set a calm tone. Coral is saved for success states, the moment a payment arrives. Sora and Inter keep the interface clear at small sizes.",
-        "layout": "grid",
-        "cols": 2,
-        "images": [
-          {
-            "src": "case-05",
-            "alt": "Nuvar colour palette: deep teal, mint, coral, paper and ink."
-          },
-          {
-            "src": "case-06",
-            "alt": "Nuvar typefaces: Sora and Inter."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Product",
-        "title": "The app, the card and the street.",
         "layout": "stack",
         "images": [
           {
-            "src": "case-07",
-            "alt": "Three Nuvar app screens: balance, payment received and new invoice, on mint."
-          },
-          {
-            "src": "case-08",
-            "alt": "Nuvar app in hand, creating a new invoice."
-          },
-          {
-            "src": "case-09",
-            "alt": "A Nuvar card held between fingers."
-          },
-          {
-            "src": "case-10",
-            "alt": "Nuvar business cards and a tote bag."
-          },
-          {
-            "src": "case-11",
-            "alt": "Nuvar poster in a bus shelter and a billboard: Get paid like a company."
-          },
-          {
-            "src": "case-12",
-            "alt": "Nuvar social posts talking to freelancers like businesses."
-          },
-          {
-            "src": "case-13",
-            "alt": "Nuvar icon set drawn with the same round stroke as the mark."
-          },
-          {
-            "src": "case-14",
-            "alt": "Nuvar payment received screen on a phone held in one hand."
-          },
-          {
-            "src": "case-02",
-            "alt": "Nuvar project overview with scope and details."
+            "src": "case-05",
+            "alt": "Zaffra logo, typefaces and five colours: chilli, saffron, mint chutney, charcoal and paratha."
           }
         ]
       }
     ],
     "related": [
-      "fernwell",
-      "creaeza"
+      "korrin",
+      "nightglass"
     ]
   },
   {
@@ -769,7 +893,7 @@
     ],
     "tools": [],
     "featured": true,
-    "order": 5,
+    "order": 7,
     "published": true,
     "accent": "#151514",
     "cover": {
@@ -961,6 +1085,265 @@
     ]
   },
   {
+    "id": "nuvar",
+    "slug": "nuvar-fintech-brand-and-app",
+    "title": "Nuvar",
+    "subtitle": "Fintech brand identity and app design",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "UI/UX",
+      "Campaigns"
+    ],
+    "tags": [
+      "Fintech",
+      "App design",
+      "Logo",
+      "Out-of-home"
+    ],
+    "summary": "A payments brand for freelancers and small studios. One continuous line runs from the moment an invoice is sent to the coral dot where the money lands.",
+    "role": "Naming, brand identity, app UI and campaign",
+    "deliverables": [
+      "Name and logo",
+      "Colour and type system",
+      "Mobile app screens",
+      "Icon set",
+      "Print and out-of-home"
+    ],
+    "tools": [],
+    "featured": true,
+    "order": 8,
+    "published": true,
+    "accent": "#0F3D3A",
+    "cover": {
+      "src": "case-01",
+      "alt": "A hand holding a phone showing a Nuvar payment received screen for 1,850 euros."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "Treat a one-person business like a company.",
+        "body": [
+          "Nuvar helps freelancers and small studios send invoices, get paid in more than 40 currencies and receive the money without chasing anyone. Most finance brands either talk down to small businesses or hide behind blue gradients.",
+          "Nuvar speaks to them as what they are: companies, even when the company is one person. Calm, direct and a little bit warm."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Nuvar logo in mint on deep teal."
+          },
+          {
+            "src": "case-04",
+            "alt": "Construction of the Nuvar N: one continuous line ending in a coral dot."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "System",
+        "title": "Coral only when something good happens.",
+        "text": "Deep teal and fresh mint set a calm tone. Coral is saved for success states, the moment a payment arrives. Sora and Inter keep the interface clear at small sizes.",
+        "layout": "grid",
+        "cols": 2,
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Nuvar colour palette: deep teal, mint, coral, paper and ink."
+          },
+          {
+            "src": "case-06",
+            "alt": "Nuvar typefaces: Sora and Inter."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Product",
+        "title": "The app, the card and the street.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "Three Nuvar app screens: balance, payment received and new invoice, on mint."
+          },
+          {
+            "src": "case-08",
+            "alt": "Nuvar app in hand, creating a new invoice."
+          },
+          {
+            "src": "case-09",
+            "alt": "A Nuvar card held between fingers."
+          },
+          {
+            "src": "case-10",
+            "alt": "Nuvar business cards and a tote bag."
+          },
+          {
+            "src": "case-11",
+            "alt": "Nuvar poster in a bus shelter and a billboard: Get paid like a company."
+          },
+          {
+            "src": "case-12",
+            "alt": "Nuvar social posts talking to freelancers like businesses."
+          },
+          {
+            "src": "case-13",
+            "alt": "Nuvar icon set drawn with the same round stroke as the mark."
+          },
+          {
+            "src": "case-14",
+            "alt": "Nuvar payment received screen on a phone held in one hand."
+          },
+          {
+            "src": "case-02",
+            "alt": "Nuvar project overview with scope and details."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "fernwell",
+      "creaeza"
+    ]
+  },
+  {
+    "id": "fernwell",
+    "slug": "fernwell-coffee-roasters",
+    "title": "Fernwell Coffee Roasters",
+    "subtitle": "Brand identity for a small-batch roastery",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "Print & Packaging"
+    ],
+    "tags": [
+      "Logo",
+      "Packaging",
+      "Coffee",
+      "Typography"
+    ],
+    "summary": "A calm, crafted identity for a Bristol coffee roastery, built around a fern that unfolds slowly, the way good coffee is roasted.",
+    "role": "Brand identity, packaging and art direction",
+    "deliverables": [
+      "Logo and symbol",
+      "Colour and type system",
+      "Packaging",
+      "Print and signage",
+      "Website and social"
+    ],
+    "tools": [],
+    "featured": false,
+    "order": 9,
+    "published": true,
+    "accent": "#1F3B2D",
+    "cover": {
+      "src": "case-01",
+      "alt": "Fernwell coffee bag on a pale studio surface."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "No beans, no cups, no steam.",
+        "body": [
+          "Fernwell is a small-batch roastery concept in Bristol. Specialty shelves tend to look the same, so the brief was an identity that feels calm, crafted and confident without leaning on the usual coffee clichés.",
+          "The mark grows from the fern, a plant that opens one frond at a time. The frond sits inside an arched window, a nod to the old warehouse window the roastery looks out from."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Fernwell horizontal logo in oat on deep forest green."
+          },
+          {
+            "src": "case-04",
+            "alt": "Construction of the fern symbol inside an arched window, with size variations."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Colour and type",
+        "title": "Forest and oat do the heavy lifting.",
+        "text": "Deep forest green and warm oat carry the whole system. Apricot appears only to mark each origin. Gloock brings a little warmth to headlines, and Familjen Grotesk keeps everything else quiet and clear.",
+        "layout": "grid",
+        "cols": 2,
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Fernwell colour palette: forest, fern, oat, roast and apricot."
+          },
+          {
+            "src": "case-06",
+            "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Applications",
+        "title": "Bags, cups, cards and the street.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "Fernwell Ethiopia coffee bag."
+          },
+          {
+            "src": "case-08",
+            "alt": "Fernwell takeaway cup."
+          },
+          {
+            "src": "case-09",
+            "alt": "Fernwell business cards on a dark wooden surface."
+          },
+          {
+            "src": "case-10",
+            "alt": "Fernwell fern pattern on green with the stacked logo."
+          },
+          {
+            "src": "case-11",
+            "alt": "Fernwell tote bag and cup."
+          },
+          {
+            "src": "case-12",
+            "alt": "Fernwell poster in a bus shelter: Coffee worth slowing down for."
+          },
+          {
+            "src": "case-13",
+            "alt": "Fernwell social feed with product photos, roast notes and a price card."
+          },
+          {
+            "src": "case-14",
+            "alt": "Fernwell website on a phone held in two hands."
+          },
+          {
+            "src": "case-02",
+            "alt": "Fernwell project overview with scope and details."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "nuvar",
+      "valencia"
+    ]
+  },
+  {
     "id": "valencia",
     "slug": "valencia-instagram-concepts",
     "title": "Four Valencia brands",
@@ -986,8 +1369,8 @@
       "Stories"
     ],
     "tools": [],
-    "featured": true,
-    "order": 6,
+    "featured": false,
+    "order": 10,
     "published": true,
     "accent": "#E8E0D2",
     "cover": {

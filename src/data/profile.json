@@ -18,8 +18,20 @@
     "intro": "Currently designing healthcare technology content at Vitruvia Technologies and leading design at Creaeza, the studio I co-founded.",
     "deck": [
       {
+        "project": "nightglass",
+        "image": "poster-01"
+      },
+      {
         "project": "creaeza",
         "image": "campaign-16"
+      },
+      {
+        "project": "vitruvia",
+        "image": "singles-02"
+      },
+      {
+        "project": "nightglass",
+        "image": "poster-03"
       },
       {
         "project": "valencia",
@@ -30,24 +42,12 @@
         "image": "social-01"
       },
       {
-        "project": "vitruvia",
-        "image": "singles-02"
-      },
-      {
-        "project": "valencia",
-        "image": "brunzi-03"
+        "project": "nightglass",
+        "image": "poster-02"
       },
       {
         "project": "vitruvia",
         "image": "singles-04"
-      },
-      {
-        "project": "creaeza",
-        "image": "campaign-01"
-      },
-      {
-        "project": "e-active",
-        "image": "social-05"
       }
     ]
   },

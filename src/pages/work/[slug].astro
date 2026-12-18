@@ -13,7 +13,11 @@ const related = p.related.map(byId).filter((x): x is Project => !!x && x.id !== 
 const cover = projectImage(p, p.cover);
 const nextImg = projectImage(next, { src: next.card || next.cover.src, alt: next.cover.alt });
 const pieces = p.sections.reduce((n, s) => n + (s.images?.length || 0), 0);
-const isDark = ['#151514', '#1F3B2D', '#0F3D3A'].includes(p.accent);
+const isDark = (() => {
+  const h = p.accent.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.35;
+})();
 const canonical = new URL(projectUrl(p), Astro.site).href;
 
 const creativeWork = {
@@ -56,7 +60,7 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     <header class="project__head wrap">
       <nav class="project__crumbs label" aria-label="Breadcrumb">
         <a class="arrow-link" href={url('work/')} data-back><span aria-hidden="true">←</span> <span class="link">All work</span></a>
-        <span>{pad(index + 1)} / {pad(projects.length)}</span>
+        <span>{p.year}</span>
       </nav>
       <h1 class="h1 project__title" data-lines>
         <span class="line-mask"><span style="--i:0">{p.title}</span></span>
