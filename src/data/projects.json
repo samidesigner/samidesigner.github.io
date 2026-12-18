@@ -682,14 +682,14 @@
       "Logo",
       "Labels"
     ],
-    "summary": "Tins, boxes and a takeaway cup for a tea company with one tea for each part of the day. A rising-sun mark and three warm colours tell you which tea is which from across the shop.",
-    "role": "Name, logo, packaging system and print",
+    "summary": "A tea company where the sun tells you which tea to drink. One mark, three positions of the sun, on tins, gift boxes, posters and a shopfront.",
+    "role": "Concept, name, logo, packaging and campaign",
     "deliverables": [
-      "Logo and sun mark",
-      "Tins",
-      "Tea bag boxes",
-      "Takeaway cup",
-      "Brew card and tote"
+      "Logo and moving sun mark",
+      "Tins and gift box",
+      "Street posters",
+      "Shop sign and awning",
+      "Motion frames"
     ],
     "tools": [
       "Illustrator",
@@ -701,7 +701,7 @@
     "accent": "#1F3B2D",
     "cover": {
       "src": "case-01",
-      "alt": "Three Murro tea tins in turmeric, brick and rose standing on a cream shelf."
+      "alt": "Three Murro tea tins on a sunlit shelf, each showing the sun at a different point in its arc."
     },
     "card": "case-01",
     "related": [
@@ -714,8 +714,8 @@
         "label": "The brief",
         "title": "Tea people can pick by the time of day.",
         "body": [
-          "Murro is a tea company I made up to work on a common shelf problem: three blends in near-identical boxes, and shoppers left reading small print to tell them apart.",
-          "Each tea got its own hour and its own colour: turmeric for the morning, brick for the strong evening chai and rose for Kashmiri tea. The name, the mark and the type stay the same on all of them."
+          "Murro is a tea company I made up to work on a common shelf problem: three blends in near-identical boxes, and shoppers reading small print to tell them apart.",
+          "The answer is one idea. The mark is a sun crossing the sky over a cup, and each tea shows the sun where it sits at that hour: rising for the morning blend, setting for the evening chai, a moon for late Kashmiri tea."
         ]
       },
       {
@@ -724,13 +724,26 @@
         "images": [
           {
             "src": "case-02",
-            "alt": "Murro sun mark and wordmark on a grid, with the colour palette, two typefaces and a repeating arch pattern."
+            "alt": "Diagram of the sun's arc with Morning Gold at sunrise, Evening Doodh at sunset and Kashmiri Pink as a moon at the top."
           }
         ]
       },
       {
         "type": "statement",
-        "quote": "One sun, three hours of the day."
+        "quote": "The sun moves. Everything else stays."
+      },
+      {
+        "type": "gallery",
+        "label": "Mark",
+        "title": "Sky, cup rim and counter.",
+        "text": "The outer arc is the sky, the inner arc is the rim of a cup and the bar is the counter it sits on. Only the sun changes position.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Construction of the Murro mark on a grid with its circles, angles and horizon line, above the murro wordmark."
+          }
+        ]
       },
       {
         "type": "palette",
@@ -763,24 +776,46 @@
       {
         "type": "gallery",
         "label": "Packaging",
-        "title": "Same system, flatter shelf.",
-        "text": "The tea bag boxes keep the tin's layout so the range reads as one family, with brewing notes set where people look for them.",
+        "title": "Tins that read from across the shop.",
         "layout": "stack",
         "images": [
           {
-            "src": "case-03",
-            "alt": "Three Murro tea bag boxes for Morning Gold, Evening Doodh and Kashmiri Pink on a green surface."
+            "src": "case-04",
+            "alt": "A tall Evening Doodh tin in brick red with the sun setting on the right of its mark."
+          },
+          {
+            "src": "case-05",
+            "alt": "Murro gift box seen from above with three tin lids, each embossed with a different sun position, beside the box lid and a card."
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "Around the counter",
+        "label": "In the street",
+        "title": "Morning. Evening. Late.",
+        "text": "Three posters, one for each hour, with a single word and the sun where it belongs.",
         "layout": "stack",
         "images": [
           {
-            "src": "case-04",
-            "alt": "Murro takeaway cup, a card explaining how to make Kashmiri pink tea and a canvas tote."
+            "src": "case-07",
+            "alt": "Three Murro posters pasted on a grey wall: Morning in turmeric, Evening in brick and Late in rose."
+          },
+          {
+            "src": "case-06",
+            "alt": "Murro shopfront with a green and cream striped awning, the sun mark sign and shelves of tins in both windows."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Motion",
+        "title": "One day in five frames.",
+        "text": "In motion the sun travels along the arc from 6 am to 10 pm, so the logo itself tells the time.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-08",
+            "alt": "Five frames of the Murro mark on green, with the sun moving from sunrise to a moon at night."
           }
         ]
       }
