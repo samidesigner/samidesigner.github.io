@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import profile from './src/data/profile.json' with { type: 'json' };
 
 // When the repository is the user site (samidesigner.github.io) the site is served
-// from the root; otherwise it uses site.base from profile.json (/samiullah.pk).
+// from the root; otherwise it uses site.base from profile.json.
 const repo = process.env.GITHUB_REPOSITORY || '';
 const base = process.env.SITE_BASE || (repo.endsWith('.github.io') ? '/' : profile.site.base || '/');
 

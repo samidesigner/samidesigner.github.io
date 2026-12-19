@@ -2,8 +2,8 @@
 
 This guide is written for you, Sami, as a designer, not a developer. You never need to touch code to keep the site up to date. Everything lives in two text files and a few folders.
 
-Your site: **https://samidesigner.github.io/samiullah.pk/**
-Your repository: **https://github.com/samidesigner/samiullah.pk**
+Your site: **https://samidesigner.github.io/**
+Your repository: **https://github.com/samidesigner/samidesigner.github.io**
 
 ---
 
@@ -146,7 +146,7 @@ If you ever want to preview changes before publishing:
 
 1. Install Node.js 22 from https://nodejs.org.
 2. In the website folder, open a terminal and run `npm install` once.
-3. Run `npm run dev` and open http://localhost:4321/samiullah.pk/
+3. Run `npm run dev` and open http://localhost:4321/
 
 ---
 

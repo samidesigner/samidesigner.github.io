@@ -9,7 +9,7 @@ const repo = process.env.GITHUB_REPOSITORY || '';
 const base = process.env.SITE_BASE || (repo.endsWith('.github.io') ? '/' : profile.site.base || '/');
 if (base !== '/') process.exit(0);
 
-const old = (profile.site.base || '').replace(/^\/|\/$/g, '');
+const old = (profile.site.oldBase || '').replace(/^\/|\/$/g, '');
 if (!old) process.exit(0);
 const dist = path.resolve('dist');
 const site = profile.site.url.replace(/\/$/, '');

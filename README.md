@@ -1,7 +1,7 @@
 # samiullah.pk
 
 Portfolio website of **Sami Ullah**, graphic and UI/UX designer.
-Live at **https://samidesigner.github.io/samiullah.pk/**
+Live at **https://samidesigner.github.io/**
 
 Selected projects in brand identity, social media campaigns, print and UI design.
 
@@ -32,7 +32,7 @@ Every change pushed to the `main` branch is published automatically by GitHub Ac
 
 ```bash
 npm install        # once
-npm run dev        # local preview at http://localhost:4321/samiullah.pk/
+npm run dev        # local preview at http://localhost:4321/
 npm run check      # check projects.json for mistakes
 npm run build      # production build into dist/
 ```
