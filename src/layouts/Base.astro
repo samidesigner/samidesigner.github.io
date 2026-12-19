@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
+import ContactModal from '../components/ContactModal.astro';
 import { profile, url, projects, projectUrl } from '../lib/site';
 
 interface Props {
@@ -124,6 +125,7 @@ const fontCss = `
       <slot />
     </main>
     {!noContact && <Contact />}
+    <ContactModal />
     <div class="cursor is-hidden" aria-hidden="true" data-cursor-el><i class="cursor__ring" data-cursor-ring></i><i class="cursor__dot" data-cursor-dot></i><span data-cursor-label>View</span></div>
     <script>
       import '../scripts/main';

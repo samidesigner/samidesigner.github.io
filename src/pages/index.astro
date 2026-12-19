@@ -31,13 +31,13 @@ const portrait = image('profile/portrait');
         <p class="hero__intro" data-reveal style="--d:4">{profile.hero.intro}</p>
         <div class="hero__ctas" data-reveal style="--d:5">
           <a class="btn" href={url('work/')} data-magnetic>Explore my work <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="#contact" data-magnetic>Get in touch</a>
+          <a class="btn btn--ghost" href="#contact" aria-haspopup="dialog" data-contact-open data-magnetic>Get in touch</a>
         </div>
       </div>
 
       <div class="hero__deck deck" data-deck role="region" aria-roledescription="carousel" aria-label="Recent work">
         <div class="deck__stack">
-          <a class="badge" href="#contact" aria-label="Get in touch" data-cursor="Say hello">
+          <a class="badge" href="#contact" aria-label="Get in touch" aria-haspopup="dialog" data-contact-open data-cursor="Say hello">
             <svg class="badge__ring" data-badge-ring viewBox="0 0 100 100" aria-hidden="true">
               <defs><path id="badge-circle" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" /></defs>
               <text><textPath href="#badge-circle" textLength="250" lengthAdjust="spacing">Available for work · Let's talk ·</textPath></text>
@@ -203,10 +203,15 @@ const portrait = image('profile/portrait');
   .deck__card {
     position: absolute;
     inset: 0;
-    border-radius: var(--radius);
+    border-radius: 20px;
     overflow: hidden;
     background: var(--paper-2);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 30px 60px -30px rgba(20, 20, 19, 0.35);
+    box-shadow:
+      0 0 0 1px rgba(20, 20, 19, 0.06),
+      0 2px 4px rgba(20, 20, 19, 0.06),
+      0 14px 28px -10px rgba(20, 20, 19, 0.22),
+      0 44px 90px -30px rgba(20, 20, 19, 0.42),
+      0 60px 110px -50px color-mix(in srgb, var(--card-bg, #888) 75%, transparent);
     transform-origin: 50% 100%;
     transition:
       transform 900ms var(--ease-out),
@@ -221,7 +226,46 @@ const portrait = image('profile/portrait');
   .deck__card[data-pos='3'] { z-index: 1; transform: translate3d(14%, -7%, 0) rotate(8deg) scale(0.86); opacity: 0; }
   .deck__card[data-pos='out'] { z-index: 5; transform: translate3d(-42%, 14%, 0) rotate(-14deg) scale(0.92); opacity: 0; pointer-events: none; }
   .deck__card[data-pos='1'], .deck__card[data-pos='2'] { filter: saturate(0.85) brightness(0.97); }
-  .deck__card[data-pos='0']:hover { transform: translate3d(0, -6px, 0); }
+  .deck__card[data-pos='0']:hover { transform: translate3d(0, -8px, 0) rotate(-0.6deg); }
+  .deck__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    background: linear-gradient(118deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(0, 0, 0, 0.08));
+  }
+  .deck__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 45%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-18deg);
+    opacity: 0;
+  }
+  .deck__card[data-pos='0']:hover::before { animation: deckSheen 1100ms var(--ease-out); }
+  @keyframes deckSheen { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
+  .deck__stack { isolation: isolate; }
+  .deck__stack::after {
+    content: '';
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -9%;
+    height: 14%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(20, 20, 19, 0.28), transparent);
+    filter: blur(14px);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) { .deck__card[data-pos='0']:hover::before { animation: none; } }
 
   .deck__bar {
     display: flex;

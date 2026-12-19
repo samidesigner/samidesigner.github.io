@@ -1,0 +1,298 @@
+---
+import { profile } from '../lib/site';
+const c = profile.contact;
+const waNumber = (c.whatsapp || '').replace(/[^0-9]/g, '');
+const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App or web', 'Something else'];
+---
+<div class="cm" data-cm hidden>
+  <div class="cm__backdrop" data-cm-close></div>
+  <div class="cm__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cm-title" data-cm-panel>
+    <button class="cm__close" type="button" aria-label="Close" data-cm-close data-cursor="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    </button>
+
+    <div class="cm__side">
+      <p class="cm__avail cm__in" style="--i:0"><span class="cm__dot" aria-hidden="true"></span>{profile.availability}</p>
+      <h2 id="cm-title" class="cm__title cm__in" style="--i:1">Tell me what <em class="serif">you're building.</em></h2>
+      <p class="cm__lead cm__in" style="--i:2">A few lines is enough. Send it on WhatsApp or by email, whichever you use, and I'll reply the same day.</p>
+      <div class="cm__direct cm__in" style="--i:3">
+        <a class="cm__chip-link" href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener" data-cursor="WhatsApp">
+          <span class="cm__ico cm__ico--wa" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg></span>
+          <span>{c.whatsapp}</span>
+        </a>
+        <a class="cm__chip-link" href={`mailto:${c.email}`} data-cursor="Email">
+          <span class="cm__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span>{c.email}</span>
+        </a>
+      </div>
+      <p class="cm__time cm__in" style="--i:4" data-local-time>Based in Pakistan, GMT+5</p>
+    </div>
+
+    <form class="cm__form" data-cm-form novalidate>
+      <div class="cm__row">
+        <label class="cm__field cm__in" style="--i:2">
+          <input name="name" type="text" autocomplete="name" placeholder=" " />
+          <span>Your name</span>
+        </label>
+        <label class="cm__field cm__in" style="--i:3">
+          <input name="company" type="text" autocomplete="organization" placeholder=" " />
+          <span>Company or brand</span>
+        </label>
+      </div>
+      <fieldset class="cm__needs cm__in" style="--i:4">
+        <legend>What do you need?</legend>
+        <div class="cm__chips">
+          {needs.map((n) => (
+            <label class="cm__chip"><input type="checkbox" name="need" value={n} /><span>{n}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="cm__field cm__field--area cm__in" style="--i:5">
+        <textarea name="message" rows="4" placeholder=" "></textarea>
+        <span>A few words about the project</span>
+      </label>
+      <div class="cm__actions cm__in" style="--i:6">
+        <button class="btn cm__send cm__send--wa" type="submit" value="wa" data-magnetic data-cursor="Send">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
+          Send on WhatsApp
+        </button>
+        <button class="btn btn--ghost cm__send cm__send--mail" type="submit" value="mail" data-magnetic data-cursor="Send">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          Email me
+        </button>
+      </div>
+    </form>
+
+    <div class="cm__done" data-cm-done hidden>
+      <svg class="cm__check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 33l9 9 17-19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="cm__done-title" data-cm-done-title>Your message is ready.</p>
+      <p class="cm__done-text">Press send in the app that just opened. If nothing opened, write to me at <a href={`mailto:${c.email}`}>{c.email}</a>.</p>
+      <button class="btn btn--ghost btn--small" type="button" data-cm-back>Back to the form</button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ waNumber, email: c.email }}>
+  (function () {
+    const root = document.querySelector('[data-cm]');
+    if (!root) return;
+    const panel = root.querySelector('[data-cm-panel]');
+    const form = root.querySelector('[data-cm-form]');
+    const done = root.querySelector('[data-cm-done]');
+    const doneTitle = root.querySelector('[data-cm-done-title]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastFocus = null;
+    let submitter = 'wa';
+
+    const lenis = () => window.__lenis;
+    function open(e) {
+      if (e) e.preventDefault();
+      if (!root.hidden) return;
+      lastFocus = document.activeElement;
+      if (document.documentElement.classList.contains('menu-open')) document.querySelector('[data-menu-btn]')?.click();
+      root.hidden = false;
+      document.documentElement.classList.add('cm-open');
+      lenis()?.stop?.();
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-open')));
+      window.setTimeout(() => form.querySelector('input')?.focus({ preventScroll: true }), reduce ? 0 : 450);
+    }
+    function close() {
+      if (root.hidden) return;
+      root.classList.remove('is-open');
+      root.classList.add('is-closing');
+      document.documentElement.classList.remove('cm-open');
+      lenis()?.start?.();
+      window.setTimeout(() => {
+        root.hidden = true;
+        root.classList.remove('is-closing');
+        form.hidden = false; done.hidden = true;
+        lastFocus?.focus?.({ preventScroll: true });
+      }, reduce ? 0 : 520);
+    }
+
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href$="#contact"], [data-contact-open]');
+      if (!a || a.closest('#contact') || a.closest('[data-cm]')) return;
+      open(e);
+    });
+    root.querySelectorAll('[data-cm-close]').forEach((el) => el.addEventListener('click', close));
+    root.querySelector('[data-cm-back]').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.querySelector('textarea')?.focus(); });
+    document.addEventListener('keydown', (e) => {
+      if (root.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') {
+        const items = [...panel.querySelectorAll('a[href], button, input, textarea')].filter((x) => !x.closest('[hidden]') && x.offsetParent !== null);
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    form.querySelectorAll('button[type="submit"]').forEach((b) => b.addEventListener('click', () => { submitter = b.value; }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const company = String(fd.get('company') || '').trim();
+      const needs = fd.getAll('need').map(String);
+      const msg = String(fd.get('message') || '').trim();
+      const lines = [];
+      lines.push(name ? `Hi Sami, I'm ${name}${company ? ` from ${company}` : ''}.` : 'Hi Sami, I saw your portfolio.');
+      if (needs.length) lines.push(`I'm looking for: ${needs.join(', ')}.`);
+      lines.push(msg || "I'd like to talk about a project.");
+      const text = lines.join('\n\n');
+      let href;
+      if (submitter === 'mail') {
+        const subject = `Project enquiry${company ? `: ${company}` : name ? ` from ${name}` : ''}`;
+        href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+        doneTitle.textContent = 'Your email is ready.';
+        window.location.href = href;
+      } else {
+        href = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+        doneTitle.textContent = 'Your WhatsApp message is ready.';
+        window.open(href, '_blank', 'noopener');
+      }
+      form.hidden = true; done.hidden = false;
+      done.querySelector('button')?.focus({ preventScroll: true });
+    });
+  })();
+</script>
+
+<style>
+  .cm { position: fixed; inset: 0; z-index: 82; display: grid; place-items: center; padding: clamp(0.75rem, 3vw, 2rem); }
+  .cm[hidden] { display: none; }
+  .cm__backdrop {
+    position: absolute; inset: 0;
+    background: rgba(13, 13, 12, 0.55);
+    backdrop-filter: blur(10px) saturate(1.1);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+    opacity: 0; transition: opacity 500ms var(--ease-out);
+  }
+  .cm.is-open .cm__backdrop { opacity: 1; }
+  .cm__panel {
+    position: relative;
+    width: min(100%, 64rem);
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(1.4rem, 3.2vw, 3rem);
+    border-radius: 28px;
+    background:
+      radial-gradient(60% 70% at 0% 0%, rgba(43, 69, 255, 0.32), transparent 60%),
+      radial-gradient(50% 60% at 100% 100%, rgba(37, 211, 102, 0.12), transparent 60%),
+      #121211;
+    color: var(--on-dark);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 0 1px rgba(255, 255, 255, 0.06), 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    clip-path: inset(12% 6% 12% 6% round 40px);
+    transition: opacity 400ms var(--ease-out), transform 700ms var(--ease-out), clip-path 700ms var(--ease-out);
+  }
+  .cm.is-open .cm__panel { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 28px); }
+  .cm.is-closing .cm__panel { transition-duration: 300ms, 450ms, 450ms; }
+  .cm__in { opacity: 0; transform: translateY(14px); transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(140ms + var(--i, 0) * 55ms); }
+  .cm.is-open .cm__in { opacity: 1; transform: none; }
+  .cm.is-closing .cm__in { transition-delay: 0ms; }
+
+  .cm__close {
+    position: absolute; top: 1rem; right: 1rem; z-index: 2;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--on-dark);
+    background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transition: transform 500ms var(--ease-out), background 300ms;
+  }
+  .cm__close:hover { transform: rotate(90deg); background: var(--accent); }
+
+  .cm__side { display: flex; flex-direction: column; gap: 1.1rem; }
+  .cm__avail { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(243, 240, 232, 0.7); }
+  .cm__dot { width: 8px; height: 8px; border-radius: 50%; background: #48d17a; animation: cmPulse 2.4s infinite; }
+  @keyframes cmPulse { 0% { box-shadow: 0 0 0 0 rgba(72, 209, 122, 0.55); } 70% { box-shadow: 0 0 0 10px rgba(72, 209, 122, 0); } 100% { box-shadow: 0 0 0 0 rgba(72, 209, 122, 0); } }
+  .cm__title { font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.6rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; }
+  .cm__title .serif { font-weight: 400; letter-spacing: -0.02em; color: #8c9bff; }
+  .cm__lead { color: rgba(243, 240, 232, 0.72); max-width: 34ch; }
+  .cm__direct { display: grid; gap: 0.6rem; margin-top: auto; }
+  .cm__chip-link {
+    display: inline-flex; align-items: center; gap: 0.75rem; width: fit-content;
+    padding: 0.5rem 1rem 0.5rem 0.5rem; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem; overflow-wrap: anywhere;
+    transition: background 300ms, transform 400ms var(--ease-out);
+  }
+  .cm__chip-link:hover { background: rgba(255, 255, 255, 0.12); transform: translateX(4px); }
+  .cm__ico { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); }
+  .cm__ico--wa { background: #25d366; color: #0d0d0c; }
+  .cm__time { font-size: 0.85rem; color: rgba(243, 240, 232, 0.5); }
+
+  .cm__form { display: grid; gap: 1rem; align-content: start; }
+  .cm__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cm__field { position: relative; display: block; }
+  .cm__field input, .cm__field textarea {
+    width: 100%; padding: 1.35rem 1rem 0.55rem; border-radius: 14px; border: 0;
+    background: rgba(255, 255, 255, 0.05); color: var(--on-dark); font: inherit; font-size: 1rem;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transition: box-shadow 300ms, background 300ms;
+    resize: vertical;
+  }
+  .cm__field textarea { min-height: 8.5rem; }
+  .cm__field input:hover, .cm__field textarea:hover { background: rgba(255, 255, 255, 0.08); }
+  .cm__field input:focus, .cm__field textarea:focus { outline: none; background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1.5px #8c9bff, 0 0 0 4px rgba(43, 69, 255, 0.25); }
+  .cm__field > span {
+    position: absolute; left: 1rem; top: 1rem; pointer-events: none;
+    color: rgba(243, 240, 232, 0.55); font-size: 1rem; transform-origin: 0 0;
+    transition: transform 300ms var(--ease-out), color 300ms;
+  }
+  .cm__field input:focus + span, .cm__field input:not(:placeholder-shown) + span,
+  .cm__field textarea:focus + span, .cm__field textarea:not(:placeholder-shown) + span { transform: translateY(-0.6rem) scale(0.74); color: #8c9bff; }
+
+  .cm__needs { border: 0; padding: 0; margin: 0; }
+  .cm__needs legend { font-size: 0.85rem; color: rgba(243, 240, 232, 0.6); margin-bottom: 0.6rem; }
+  .cm__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .cm__chip { position: relative; }
+  .cm__chip input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+  .cm__chip span {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.95rem; border-radius: 999px;
+    font-size: 0.9rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    transition: background 300ms, color 300ms, box-shadow 300ms, transform 400ms var(--ease-out);
+  }
+  .cm__chip span::before { content: ''; width: 0; height: 6px; border-radius: 50%; background: currentColor; transition: width 300ms var(--ease-out); }
+  .cm__chip:hover span { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); transform: translateY(-2px); }
+  .cm__chip input:checked + span { background: var(--on-dark); color: #121211; box-shadow: none; }
+  .cm__chip input:checked + span::before { width: 6px; }
+  .cm__chip input:focus-visible + span { box-shadow: 0 0 0 3px #8c9bff; }
+
+  .cm__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+  .cm__send--wa { --bg: #25d366; --fg: #0d0d0c; }
+  .cm__send--wa::before { background: #f3f0e8; }
+  .cm__send--wa:hover { color: #0d0d0c; }
+  .cm__send--mail { --fg: var(--on-dark); box-shadow: inset 0 0 0 1px rgba(243, 240, 232, 0.35); }
+
+  .cm__done { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; min-height: 22rem; }
+  .cm__done[hidden] { display: none; }
+  .cm__check { width: 64px; height: 64px; color: #48d17a; }
+  .cm__check circle { stroke-dasharray: 190; stroke-dashoffset: 190; animation: cmDraw 700ms var(--ease-out) forwards; }
+  .cm__check path { stroke-dasharray: 50; stroke-dashoffset: 50; animation: cmDraw 500ms 450ms var(--ease-out) forwards; }
+  @keyframes cmDraw { to { stroke-dashoffset: 0; } }
+  .cm__done-title { font-size: var(--step-3); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .cm__done-text { color: rgba(243, 240, 232, 0.72); max-width: 38ch; }
+  .cm__done-text a { text-decoration: underline; }
+  .cm__done .btn { --fg: var(--on-dark); box-shadow: inset 0 0 0 1px rgba(243, 240, 232, 0.35); }
+
+  :global(html.cm-open) { overflow: hidden; }
+
+  @media (max-width: 820px) {
+    .cm { align-items: end; padding: 0; }
+    .cm__panel { grid-template-columns: 1fr; border-radius: 24px 24px 0 0; max-height: 92dvh; padding-top: 3.5rem; transform: translateY(100%); clip-path: none; }
+    .cm.is-open .cm__panel { clip-path: none; }
+    .cm__direct { margin-top: 0.25rem; }
+    .cm__done { grid-column: 1; min-height: 16rem; }
+    .cm__time, .cm__lead { display: none; }
+    .cm__title { font-size: 2rem; }
+  }
+  @media (max-width: 480px) { .cm__row { grid-template-columns: 1fr; } .cm__send { flex: 1 1 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cm__panel, .cm__in, .cm__backdrop { transition: none !important; transform: none !important; clip-path: none !important; }
+    .cm__check circle, .cm__check path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
