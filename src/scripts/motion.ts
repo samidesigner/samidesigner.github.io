@@ -23,7 +23,7 @@ function initSmoothScroll() {
   requestAnimationFrame(raf);
   // Pause while the lightbox or the mobile menu is open.
   new MutationObserver(() => {
-    const locked = root.classList.contains('lb-open') || root.classList.contains('menu-open');
+    const locked = root.classList.contains('lb-open') || root.classList.contains('menu-open') || root.classList.contains('cm-open');
     if (locked) lenis.stop(); else lenis.start();
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 }

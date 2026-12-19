@@ -113,8 +113,9 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href$="#contact"], [data-contact-open]');
       if (!a || a.closest('#contact') || a.closest('[data-cm]')) return;
+      e.stopPropagation();
       open(e);
-    });
+    }, true);
     root.querySelectorAll('[data-cm-close]').forEach((el) => el.addEventListener('click', close));
     root.querySelector('[data-cm-back]').addEventListener('click', () => { done.hidden = true; form.hidden = false; form.querySelector('textarea')?.focus(); });
     document.addEventListener('keydown', (e) => {
