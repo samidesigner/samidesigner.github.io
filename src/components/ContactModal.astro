@@ -108,7 +108,7 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
   </div>
 </div>
 
-<script define:vars={{ waNumber, email: c.email, siteName: profile.name }}>
+<script define:vars={{ waNumber, email: c.email, siteName: profile.name, formKey: c.formKey }}>
   (function () {
     const root = document.querySelector('[data-cm]');
     if (!root) return;
@@ -244,25 +244,27 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
         lastSubject = `Project enquiry${company ? `: ${company}` : name ? ` from ${name}` : ''}`;
         const ctrl = new AbortController();
         const timer = window.setTimeout(() => ctrl.abort(), 15000);
-        fetch(`https://formsubmit.co/ajax/${email}`, {
+        fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           signal: ctrl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            _subject: `New project enquiry${company ? `: ${company}` : name ? ` from ${name}` : ''}`,
-            _template: 'table',
-            _captcha: 'false',
-            Name: name || '(not given)',
+            access_key: formKey,
+            subject: `New enquiry from portfolio${company ? `: ${company}` : name ? ` (${name})` : ''}`,
+            from_name: 'Sami Ullah portfolio',
+            ...(/@/.test(contact) ? { replyto: contact } : {}),
+            botcheck: '',
+            Name: name,
             Company: company || '(not given)',
-            'Reply to': contact,
-            'Looking for': needs.join(', ') || '(not given)',
+            'Email or WhatsApp': contact,
+            'Looking for': needs.join(', '),
             Message: msg || '(no message)',
             Page: location.href,
           }),
         })
           .then((r) => r.text().then((t) => { let j = {}; try { j = JSON.parse(t); } catch (_) { j = { message: `Reply ${r.status}` }; } return { resOk: r.ok, j, status: r.status }; }))
           .then(({ resOk, j, status }) => {
-            if (!resOk || String(j.success) === 'false') throw new Error(status === 429 ? 'The form service is busy right now (too many messages in a short time).' : /activ/i.test(j.message || '') ? 'The form is waiting for activation by the site owner.' : (j.message || `Reply ${status}`));
+            if (!resOk || String(j.success) === 'false') throw new Error(status === 429 ? 'The form service is busy right now (too many messages in a short time).' : (j.message || `Reply ${status}`));
             okText.textContent = `Thanks${name ? `, ${name.split(' ')[0]}` : ''}. I'll get back to you as soon as possible at ${contact}.`;
             form.reset();
             panel.scrollTo({ top: 0 }); panel.classList.add('is-ok');
