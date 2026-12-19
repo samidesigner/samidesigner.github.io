@@ -27,7 +27,14 @@ const portrait = image('profile/portrait');
           <span class="line-mask hero__line"><span style="--i:0">Sami&nbsp;</span></span><span class="line-mask hero__line"><span style="--i:1">Ullah<span class="hero__dot" aria-hidden="true">.</span></span></span>
           <span class="sr-only">, {profile.role}</span>
         </h1>
-        <p class="hero__statement" data-reveal style="--d:3" set:html={rich(profile.hero.statement)} />
+        {profile.hero.rotate?.length ? (
+          <p class="hero__statement" data-reveal style="--d:3">
+            <span class="sr-only">{profile.hero.statement.replace(/\*/g, '')}</span>
+            <span aria-hidden="true">{profile.hero.statement.split('*')[0]}<span class="rot" data-rotator>{profile.hero.rotate.map((w, i) => <span class:list={['rot__w serif', { 'is-on': i === 0 }]}>{w}</span>)}</span></span>
+          </p>
+        ) : (
+          <p class="hero__statement" data-reveal style="--d:3" set:html={rich(profile.hero.statement)} />
+        )}
         <p class="hero__intro" data-reveal style="--d:4">{profile.hero.intro}</p>
         <div class="hero__ctas" data-reveal style="--d:5">
           <a class="btn" href={url('work/')} data-magnetic>Explore my work <span class="arrow" aria-hidden="true">→</span></a>
@@ -154,6 +161,27 @@ const portrait = image('profile/portrait');
   </section>
 </Base>
 
+<script>
+  // Rotating word in the hero statement.
+  const rot = document.querySelector<HTMLElement>('[data-rotator]');
+  if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = [...rot.querySelectorAll<HTMLElement>('.rot__w')];
+    let i = 0;
+    const fit = (el: HTMLElement) => { rot.style.width = `${el.getBoundingClientRect().width}px`; };
+    const start = () => {
+      fit(words[0]);
+      window.setInterval(() => {
+        if (document.hidden || words.length < 2) return;
+        const cur = words[i]; i = (i + 1) % words.length; const nxt = words[i];
+        cur.classList.remove('is-on'); cur.classList.add('is-out');
+        nxt.classList.add('is-on'); fit(nxt);
+        window.setTimeout(() => cur.classList.remove('is-out'), 750);
+      }, 2600);
+    };
+    document.fonts?.ready ? document.fonts.ready.then(start) : start();
+  }
+</script>
+
 <style>
   /* ---------- Hero ---------- */
   .hero { position: relative; isolation: isolate; padding-top: clamp(6.5rem, 4rem + 4vw, 8rem); overflow-x: clip; overflow-y: visible; }
@@ -188,7 +216,12 @@ const portrait = image('profile/portrait');
     max-width: 22ch;
   }
   .hero__statement :global(.serif) { font-size: 1.08em; letter-spacing: -0.015em; color: var(--accent); }
-  .hero__intro { margin-top: var(--space-s); color: var(--muted); max-width: 44ch; }
+  .hero__intro { margin-top: var(--space-s); color: var(--muted); max-width: 46ch; }
+  .rot { position: relative; display: inline-block; vertical-align: bottom; height: 1.14em; overflow: hidden; transition: width 600ms var(--ease-out); white-space: nowrap; }
+  .rot__w { position: absolute; left: 0; top: 0; font-size: 1.08em; letter-spacing: -0.015em; color: var(--accent); white-space: nowrap; opacity: 0; transform: translateY(100%); filter: blur(6px); transition: transform 700ms var(--ease-out), opacity 500ms var(--ease-out), filter 600ms var(--ease-out); }
+  .rot__w.is-on { position: relative; opacity: 1; transform: none; filter: none; }
+  .rot__w.is-out { opacity: 0; transform: translateY(-90%); filter: blur(6px); }
+  @media (prefers-reduced-motion: reduce) { .rot__w { transition: none; filter: none; } }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-m); }
 
   .deck { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 1rem; }

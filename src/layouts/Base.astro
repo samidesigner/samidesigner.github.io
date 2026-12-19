@@ -163,6 +163,10 @@ const fontCss = `
   }
   .cursor.is-on > span { transform: scale(1); }
   .cursor.is-on .cursor__ring, .cursor.is-on .cursor__dot { opacity: 0; }
+  html.cm-open .cursor__dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #f3f0e8; box-shadow: 0 0 0 2px rgba(43, 69, 255, 0.55), 0 0 14px rgba(140, 155, 255, 0.9); }
+  html.cm-open .cursor__ring { box-shadow: inset 0 0 0 1.5px rgba(243, 240, 232, 0.75); }
+  html.cm-open .cursor.is-link .cursor__ring { background: rgba(140, 155, 255, 0.18); box-shadow: inset 0 0 0 1.5px #8c9bff; }
+  html.cm-open .cursor.is-link .cursor__dot { background: #b9c2ff; }
   html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
   html.has-cursor input, html.has-cursor textarea { cursor: text; }
   @media (prefers-reduced-motion: reduce) { .cursor { display: none; } html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: auto; } }

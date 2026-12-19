@@ -13,9 +13,10 @@
   "location": "Pakistan",
   "availability": "Taking on freelance projects and remote roles",
   "hero": {
-    "eyebrow": "Based in Pakistan, working worldwide",
-    "statement": "I design brands, decks and campaigns that make growing companies *look established*.",
-    "intro": "Currently designing healthcare technology content at Vitruvia Technologies and leading design at Creaeza, the studio I co-founded.",
+    "eyebrow": "Brand designer, working worldwide from Pakistan",
+    "statement": "I help growing brands look *established.*",
+    "rotate": ["established.", "unforgettable.", "premium.", "ready to grow."],
+    "intro": "Brand identities, social campaigns, pitch decks and app screens for startups and studios in the US, UK and Australia. Right now I design for Vitruvia Technologies and lead design at Creaeza, the studio I co-founded.",
     "deck": [
       {
         "project": "pathlyn",

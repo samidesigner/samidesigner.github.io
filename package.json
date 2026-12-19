@@ -7,7 +7,7 @@
   "scripts": {
     "images": "node scripts/build-images.mjs",
     "dev": "node scripts/build-images.mjs && astro dev",
-    "build": "node scripts/check-content.mjs && node scripts/build-images.mjs && astro build",
+    "build": "node scripts/check-content.mjs && node scripts/build-images.mjs && astro build && node scripts/old-url-redirects.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-content.mjs"
   },
