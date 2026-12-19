@@ -625,7 +625,7 @@
     "id": "nightglass",
     "slug": "nightglass-film-festival-posters",
     "title": "Nightglass",
-    "subtitle": "Poster series and print for a film festival",
+    "subtitle": "Poster campaign and identity for a film festival",
     "client": "",
     "type": "Self-initiated",
     "year": 2026,
@@ -640,12 +640,15 @@
       "Event",
       "Out-of-home"
     ],
-    "summary": "Three posters for three nights of a city film festival, each with its own mood, held together by one condensed typeface and a grain you can almost feel.",
-    "role": "Art direction, posters, tickets and outdoor",
+    "summary": "A film festival campaign printed in glow ink. By day the posters are almost blank; after dark the titles light up, so the city sees the festival only when it starts.",
+    "role": "Concept, identity, poster series and city campaign",
     "deliverables": [
+      "Logo and type system",
+      "Glow-ink poster campaign",
       "Poster series",
-      "Tickets and wristbands",
-      "Billboard"
+      "Metro billboard",
+      "Opening titles",
+      "Tickets and wristbands"
     ],
     "tools": [
       "Illustrator",
@@ -656,28 +659,52 @@
     "published": true,
     "accent": "#0B0B0F",
     "cover": {
-      "src": "case-01",
-      "alt": "Three Nightglass posters hanging on a dark wall under a spotlight."
+      "src": "street-01",
+      "alt": "Nightglass posters pasted along a city wall at night, the See it after dark posters glowing blue between the festival posters."
     },
-    "card": "case-01",
+    "card": "street-01",
     "sections": [
       {
         "type": "text",
         "label": "The brief",
-        "title": "One festival, three very different nights.",
+        "title": "A festival that only happens at night.",
         "body": [
-          "Nightglass is a festival I invented so I could design a full poster series: an opening night, an evening of short films and an outdoor closing screening.",
-          "Each poster had to work alone on a crowded wall and still read as part of one family when the three hang together."
+          "Nightglass is a seven-night film festival I invented, with an opening night, an evening of short films and an outdoor closing screening.",
+          "The question was simple: how do you announce something that only happens after dark? The answer became the campaign. The posters are printed in glow ink, so they sit almost blank in daylight and light up when the sun goes down."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "The idea",
+        "title": "The same poster at 2 pm and at 9 pm.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "idea-01",
+            "alt": "The See it after dark poster twice: pale and nearly blank on a sunlit wall at 2 pm, glowing blue on a dark wall at 9 pm."
+          }
         ]
       },
       {
         "type": "statement",
-        "quote": "Every poster is a window into a dark room."
+        "quote": "You only see it when it has started."
+      },
+      {
+        "type": "gallery",
+        "label": "Identity",
+        "title": "Solid where the room is dark, open where the light comes through.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "logo-01",
+            "alt": "Nightglass wordmark with NIGHT solid and GLASS in outline, an NG monogram on a blue and pink glass orb, and the two typefaces."
+          }
+        ]
       },
       {
         "type": "gallery",
         "label": "Posters",
-        "title": "Glass, film frames and the last sun of the week.",
+        "title": "Three nights, three moods, one family.",
         "layout": "grid",
         "cols": 3,
         "images": [
@@ -697,17 +724,33 @@
       },
       {
         "type": "gallery",
-        "label": "Around the festival",
-        "title": "Tickets, wristbands and the road in.",
+        "label": "In the city",
+        "title": "Pasted in rows, so the glow repeats down the street.",
         "layout": "stack",
         "images": [
           {
-            "src": "case-05",
-            "alt": "Nightglass ticket, programme cover and a gradient wristband on a dark surface."
+            "src": "street-01",
+            "alt": "Nightglass posters pasted along a city wall at night, the See it after dark posters glowing blue between the festival posters."
           },
           {
-            "src": "case-06",
-            "alt": "Nightglass billboard at dusk above a city skyline."
+            "src": "metro-01",
+            "alt": "Wide Nightglass billboard on a tiled metro platform wall: Seven nights of film, 12 to 18 March."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Opening night",
+        "title": "The last place the title glows.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "cinema-01",
+            "alt": "Cinema screen showing the glowing Nightglass title and Opening night above rows of seats."
+          },
+          {
+            "src": "case-05",
+            "alt": "Nightglass ticket, programme cover and a gradient wristband on a dark surface."
           }
         ]
       },
@@ -721,16 +764,16 @@
             "hex": "#0B0B0F"
           },
           {
+            "name": "Glow blue",
+            "hex": "#9FD0FF"
+          },
+          {
             "name": "Neon pink",
             "hex": "#FF3D7F"
           },
           {
             "name": "Amber",
             "hex": "#FFB547"
-          },
-          {
-            "name": "Glass blue",
-            "hex": "#86B9FF"
           },
           {
             "name": "Paper",
