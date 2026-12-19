@@ -1381,13 +1381,15 @@
       "Stories",
       "Food"
     ],
-    "summary": "A loud, hungry Instagram system for a late-night grill: posts, a carousel and stories that a small team can keep posting every week without a designer.",
-    "role": "Brand look, content system, posts, carousel and stories",
+    "summary": "A late-night grill whose feed runs on the clock: bright saffron at sundown, darker with every post until the last roll at 2 am. Posts, carousel, stories, the kiosk and the takeaway pack.",
+    "role": "Concept, brand look, content system, kiosk and packaging",
     "deliverables": [
       "Logo and palette",
       "Feed posts",
       "Carousel",
-      "Stories"
+      "Stories",
+      "Kiosk signage and menu",
+      "Wrap, bag and stickers"
     ],
     "tools": [
       "Illustrator",
@@ -1398,10 +1400,10 @@
     "published": true,
     "accent": "#F4A51C",
     "cover": {
-      "src": "case-01",
-      "alt": "Zaffra Instagram profile on a phone beside two large posts on saffron yellow."
+      "src": "kiosk-01",
+      "alt": "Zaffra kiosk at night: glowing logo above a striped awning, a hot grill window, a menu board and an Open till 2 am poster."
     },
-    "card": "case-01",
+    "card": "kiosk-01",
     "sections": [
       {
         "type": "text",
@@ -1409,12 +1411,24 @@
         "title": "Make people hungry at midnight.",
         "body": [
           "Zaffra is a street kitchen I created to show how a food brand can look this bold without a single food photo.",
-          "Five colours taken from the grill, one heavy typeface and a handful of simple shapes give the owner a system they can fill with new posts every week."
+          "The idea came from when people actually order: the feed follows the night. The first post of the evening is bright saffron, and each one after it gets darker, so the grid itself tells you what time it is."
         ]
       },
       {
         "type": "statement",
-        "quote": "Loud enough to stop a thumb at midnight."
+        "quote": "The feed gets darker as the night goes on."
+      },
+      {
+        "type": "gallery",
+        "label": "The idea",
+        "title": "Saffron at 7, charcoal by 1 am.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "clock-01",
+            "alt": "Four Zaffra posts on a timeline from 7 pm to 1 am, going from saffron to chilli red, green and charcoal."
+          }
+        ]
       },
       {
         "type": "gallery",
@@ -1441,6 +1455,22 @@
           {
             "src": "case-04",
             "alt": "Three Zaffra stories on phones: Friday drop, a poll and grill's hot."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "On the street",
+        "title": "The same night, off the phone.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "kiosk-01",
+            "alt": "Zaffra kiosk at night: glowing logo above a striped awning, a hot grill window, a menu board and an Open till 2 am poster."
+          },
+          {
+            "src": "pack-01",
+            "alt": "Zaffra takeaway pack on a dark counter: patterned wrapping paper, a saffron bag, a red menu card and a round Grill's hot sticker."
           }
         ]
       },
@@ -1505,12 +1535,14 @@
       "Data",
       "Startup"
     ],
-    "summary": "An eight-slide seed deck that tells one story: the problem, the product, how it works and the ask, with every chart built to be read from the back of the room.",
-    "role": "Story structure, slide design and data visuals",
+    "summary": "A seed deck where every slide has one orange thing, and that orange thing is what an investor should remember. Built to work on a stage screen, a laptop across the table and on paper after the meeting.",
+    "role": "Story structure, slide design, data visuals and print",
     "deliverables": [
       "Pitch deck",
       "Charts and diagrams",
-      "Logo mark"
+      "Logo mark",
+      "Printed leave-behind",
+      "Business cards"
     ],
     "tools": [
       "Figma",
@@ -1521,15 +1553,15 @@
     "published": true,
     "accent": "#0A1C26",
     "cover": {
-      "src": "case-01",
-      "alt": "Brineform investor deck slides fanned out on a deep navy surface."
+      "src": "stage-01",
+      "alt": "Brineform cover slide on a large screen above a dark audience: Fresh water from the coast, run on sunlight."
     },
-    "card": "case-01",
+    "card": "stage-01",
     "sections": [
       {
         "type": "text",
         "label": "The brief",
-        "title": "Eight slides, one idea per slide.",
+        "title": "Eight slides, one orange thing on each.",
         "body": [
           "Brineform is a startup I made up to design the kind of deck founders send me: too much text, charts nobody can read and no clear ask.",
           "The rebuild gives every slide one sentence to say. Dark slides carry the big moments, light slides carry the detail, and orange only appears where an investor should look."
@@ -1537,7 +1569,19 @@
       },
       {
         "type": "statement",
-        "quote": "Eight slides, one story an investor can retell."
+        "quote": "If it is orange, remember it."
+      },
+      {
+        "type": "gallery",
+        "label": "On stage",
+        "title": "Readable from the back row.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "stage-01",
+            "alt": "Brineform cover slide on a large screen above a dark audience: Fresh water from the coast, run on sunlight."
+          }
+        ]
       },
       {
         "type": "gallery",
@@ -1579,6 +1623,22 @@
           {
             "src": "case-07",
             "alt": "All eight Brineform slides in a grid."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "After the pitch",
+        "title": "Across the table, and on paper after the meeting.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "table-01",
+            "alt": "Brineform business model slide open on a laptop on a meeting table, with two printed slides and a coffee."
+          },
+          {
+            "src": "print-01",
+            "alt": "Printed Brineform cover and ask slides with two business cards on a sand-coloured surface."
           }
         ]
       },

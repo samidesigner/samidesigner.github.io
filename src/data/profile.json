@@ -43,11 +43,11 @@
       },
       {
         "project": "zaffra",
-        "image": "case-01"
+        "image": "kiosk-01"
       },
       {
         "project": "brineform",
-        "image": "case-03"
+        "image": "stage-01"
       }
     ]
   },
