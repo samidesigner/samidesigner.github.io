@@ -85,6 +85,20 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
       </div>
     </div>
 
+    <div class="cm__ok cm__ok--fail" data-cm-fail hidden role="alert">
+      <div class="cm__ok-card">
+        <svg class="cm__ok-tick cm__ok-x" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M26 26l20 20M46 26 26 46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+        <p class="cm__ok-title">Message not sent</p>
+        <p class="cm__ok-text">Something went wrong on the way. Your message is still here, so you can send it on WhatsApp or by email in one tap.</p>
+        <p class="cm__ok-why" data-cm-fail-why></p>
+        <div class="cm__ok-row">
+          <button class="btn cm__send--wa" type="button" data-cm-fail-wa data-cursor="Send">WhatsApp</button>
+          <button class="btn btn--ghost cm__ok-ghost" type="button" data-cm-fail-mail data-cursor="Send">Email me</button>
+        </div>
+        <button class="cm__ok-link" type="button" data-cm-fail-back>Back to the form</button>
+      </div>
+    </div>
+
     <div class="cm__done" data-cm-done hidden>
       <svg class="cm__check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 33l9 9 17-19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <p class="cm__done-title" data-cm-done-title>Your message is ready.</p>
@@ -142,6 +156,20 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
       window.setTimeout(() => { ok.hidden = true; panel.classList.remove('is-ok'); }, reduce ? 0 : 280);
     }
     root.querySelector('[data-cm-ok-close]').addEventListener('click', () => { hideOk(); close(); });
+    const fail = root.querySelector('[data-cm-fail]');
+    const failWhy = root.querySelector('[data-cm-fail-why]');
+    let lastText = '', lastSubject = '';
+    function showFail(reason) {
+      failWhy.textContent = reason || '';
+      panel.scrollTo({ top: 0 }); panel.classList.add('is-ok');
+      fail.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => fail.classList.add('is-in')));
+      fail.querySelector('button')?.focus({ preventScroll: true });
+    }
+    function hideFail() { fail.classList.remove('is-in'); window.setTimeout(() => { fail.hidden = true; panel.classList.remove('is-ok'); }, reduce ? 0 : 280); }
+    root.querySelector('[data-cm-fail-back]').addEventListener('click', hideFail);
+    root.querySelector('[data-cm-fail-wa]').addEventListener('click', () => { window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(lastText)}`, '_blank', 'noopener'); });
+    root.querySelector('[data-cm-fail-mail]').addEventListener('click', () => { window.location.href = `mailto:${email}?subject=${encodeURIComponent(lastSubject)}&body=${encodeURIComponent(lastText)}`; });
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lastFocus = null;
     let submitter = 'wa';
@@ -169,6 +197,7 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
         root.classList.remove('is-closing');
         form.hidden = false; done.hidden = true; doneText.innerHTML = doneTextHTML;
         ok.hidden = true; ok.classList.remove('is-in'); panel.classList.remove('is-ok');
+        fail.hidden = true; fail.classList.remove('is-in');
         lastFocus?.focus?.({ preventScroll: true });
       }, reduce ? 0 : 520);
     }
@@ -211,8 +240,13 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
         const contact = String(fd.get('contact') || '').trim();
         if (String(fd.get('_honey') || '')) return;
         submitBtn.classList.add('is-busy'); submitBtn.disabled = true;
+        lastText = text;
+        lastSubject = `Project enquiry${company ? `: ${company}` : name ? ` from ${name}` : ''}`;
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), 15000);
         fetch(`https://formsubmit.co/ajax/${email}`, {
           method: 'POST',
+          signal: ctrl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             _subject: `New project enquiry${company ? `: ${company}` : name ? ` from ${name}` : ''}`,
@@ -226,9 +260,9 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
             Page: location.href,
           }),
         })
-          .then((r) => r.json().then((j) => ({ resOk: r.ok, j })))
-          .then(({ resOk, j }) => {
-            if (!resOk || String(j.success) === 'false') throw new Error(j.message || 'failed');
+          .then((r) => r.text().then((t) => { let j = {}; try { j = JSON.parse(t); } catch (_) { j = { message: `Reply ${r.status}` }; } return { resOk: r.ok, j, status: r.status }; }))
+          .then(({ resOk, j, status }) => {
+            if (!resOk || String(j.success) === 'false') throw new Error(status === 429 ? 'The form service is busy right now (too many messages in a short time).' : /activ/i.test(j.message || '') ? 'The form is waiting for activation by the site owner.' : (j.message || `Reply ${status}`));
             okText.textContent = `Thanks${name ? `, ${name.split(' ')[0]}` : ''}. I'll get back to you as soon as possible at ${contact}.`;
             form.reset();
             panel.scrollTo({ top: 0 }); panel.classList.add('is-ok');
@@ -236,10 +270,11 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
             requestAnimationFrame(() => requestAnimationFrame(() => ok.classList.add('is-in')));
             ok.querySelector('button')?.focus({ preventScroll: true });
           })
-          .catch(() => {
-            err.textContent = 'That didn\'t go through. Try WhatsApp or Email me instead.';
+          .catch((e) => {
+            const reason = e && e.name === 'AbortError' ? 'The form service took too long to answer.' : e && e.message && !/fetch|network/i.test(e.message) ? e.message : 'The form service could not be reached.';
+            showFail(reason);
           })
-          .finally(() => { submitBtn.classList.remove('is-busy'); submitBtn.disabled = false; });
+          .finally(() => { window.clearTimeout(timer); submitBtn.classList.remove('is-busy'); submitBtn.disabled = false; });
         return;
       }
       if (submitter === 'mail') {
@@ -407,6 +442,14 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
   .cm__ok-title { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
   .cm__ok-text { color: rgba(20, 20, 19, 0.68); max-width: 30ch; line-height: 1.5; }
   .cm__ok-btn { margin-top: 0.4rem; }
+  .cm__ok-x { color: #d4513b; background: rgba(212, 81, 59, 0.12); }
+  .cm__ok.is-in .cm__ok-x path { animation: cmDraw 420ms 560ms var(--ease-out) forwards; }
+  .cm__ok-x path { stroke-dasharray: 60; stroke-dashoffset: 60; }
+  .cm__ok-why { font-size: 0.82rem; color: rgba(20, 20, 19, 0.5); max-width: 32ch; }
+  .cm__ok-why:empty { display: none; }
+  .cm__ok-row { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.3rem; }
+  .cm__ok-ghost { --fg: #141413; box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.25); }
+  .cm__ok-link { font-size: 0.86rem; color: rgba(20, 20, 19, 0.6); text-decoration: underline; background: none; border: 0; cursor: pointer; }
   .cm__done { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; min-height: 22rem; }
   .cm__done[hidden] { display: none; }
   .cm__check { width: 64px; height: 64px; color: #48d17a; }
