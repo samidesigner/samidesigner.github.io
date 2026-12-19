@@ -194,8 +194,10 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
             form.hidden = true; done.hidden = false;
             done.querySelector('button')?.focus({ preventScroll: true });
           })
-          .catch(() => {
+          .catch((e) => {
             err.textContent = 'That didn\'t go through. Try WhatsApp or Email me instead.';
+            const why = document.createElement('span'); why.className = 'sr-only'; why.dataset.reason = '';
+            why.textContent = ` (${String((e && e.message) || e).slice(0, 200)})`; err.append(why);
           })
           .finally(() => { submitBtn.classList.remove('is-busy'); submitBtn.disabled = false; });
         return;
