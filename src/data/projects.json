@@ -301,15 +301,15 @@
       "Product",
       "Logo"
     ],
-    "summary": "A transit app that answers one question first: when should I leave? Live times, clear line badges and a day pass that works at the gate.",
-    "role": "Logo, design system and app screens",
+    "summary": "A transit app and brand where your trip is the logo. Live times first, line badges you can read at arm's length, and a route line that runs from the app to bus shelters, buses and tickets.",
+    "role": "Concept, logo, design system, app and city applications",
     "deliverables": [
-      "Logo and app icon",
-      "Design system",
-      "Home and route screens",
-      "Live trip",
-      "Day pass",
-      "Lock screen alerts"
+      "Logo and route system",
+      "App screens",
+      "Bus shelter and street ads",
+      "Bus livery",
+      "Transit cards",
+      "Stop signs and departure screens"
     ],
     "tools": [
       "Figma"
@@ -334,8 +334,22 @@
         "title": "Leave on time, change without stress.",
         "body": [
           "Pathlyn is a city transit app I invented to design for people reading their phone while walking, in sunlight, with one hand.",
-          "Every screen leads with the time that matters. Lines get short coloured badges you can read at arm's length, and the next step of a trip moves to the lock screen so the phone can stay in a pocket."
+          "The p in the logo is a route: a start, a turn and a coral stop. Every ad, ticket and screen draws a real trip the same way, so the brand changes with the city and still reads as one."
         ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "idea-01",
+            "alt": "Pathlyn idea board: the logo beside six trips drawn as route lines in blue, coral, green and yellow."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "Your trip is the logo."
       },
       {
         "type": "gallery",
@@ -349,10 +363,6 @@
             "alt": "Four Pathlyn screens side by side: home with nearby departures, three route options, live trip on a map and a day pass with a QR code."
           }
         ]
-      },
-      {
-        "type": "statement",
-        "quote": "The time you need, before anything else."
       },
       {
         "type": "gallery",
@@ -406,6 +416,39 @@
           {
             "src": "case-04",
             "alt": "Pathlyn route options next to a lock screen alert telling the rider to change lines at the next stop."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "In the city",
+        "title": "Leave at 8:42. Not 8:40.",
+        "text": "Street ads lead with the exact minute, because that is what Pathlyn gives you that a timetable doesn't.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "shelter-01",
+            "alt": "Pathlyn ad glowing in a bus shelter at night: a white route line and the line Leave at 8:42. Not 8:40."
+          },
+          {
+            "src": "stop-01",
+            "alt": "Pathlyn stop sign for Kalma Chowk with line badges beside a live departures screen."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "On the move",
+        "title": "The route runs the length of the bus.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "bus-01",
+            "alt": "Bus livery in Pathlyn blue with a white route line along its side and the Pathlyn logo."
+          },
+          {
+            "src": "cards-01",
+            "alt": "Three Pathlyn day pass cards in ink, blue and coral, each printed with a different route."
           }
         ]
       }
@@ -505,7 +548,7 @@
       {
         "type": "palette",
         "label": "Colour",
-        "title": "Kiln clay, ash and one cool glaze.",
+        "title": "Five colours, all from the kiln.",
         "colors": [
           {
             "name": "Kiln clay",
