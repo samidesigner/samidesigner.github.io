@@ -45,7 +45,7 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
         <span>Your email or WhatsApp number <i aria-hidden="true">*</i></span>
         <em class="cm__err" aria-live="polite" data-cm-err></em>
       </label>
-      <input class="cm__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input class="cm__hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <fieldset class="cm__needs cm__in" style="--i:4" data-cm-needs aria-required="true">
         <legend>What do you need? <i aria-hidden="true">*</i></legend>
         <div class="cm__chips">
@@ -59,11 +59,12 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
         <textarea name="message" rows="4" placeholder=" "></textarea>
         <span>A few words about the project</span>
       </label>
+      <p class="cm__sum" role="alert" data-cm-sum hidden></p>
       <div class="cm__actions cm__in" style="--i:6">
         <button class="btn cm__send cm__send--submit" type="submit" value="direct" data-magnetic data-cursor="Submit">
           <span class="cm__spin" aria-hidden="true"></span>
           <svg class="cm__plane" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          Submit
+          <span class="cm__lbl" data-cm-lbl>Submit</span>
         </button>
         <button class="btn cm__send cm__send--wa" type="submit" value="wa" data-magnetic data-cursor="Send">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
@@ -121,12 +122,14 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
     const err = root.querySelector('[data-cm-err]');
     const contactField = root.querySelector('[data-cm-contact]');
     const submitBtn = root.querySelector('.cm__send--submit');
+    const lbl = root.querySelector('[data-cm-lbl]');
     const nameField = root.querySelector('[data-cm-name]');
     const nameErr = root.querySelector('[data-cm-err-name]');
     const needsField = root.querySelector('[data-cm-needs]');
     const needsErr = root.querySelector('[data-cm-err-needs]');
     const ok = root.querySelector('[data-cm-ok]');
     const okText = root.querySelector('[data-cm-ok-text]');
+    const sum = root.querySelector('[data-cm-sum]');
     const shake = (el) => { el.classList.remove('is-error'); void el.offsetWidth; el.classList.add('is-error'); };
     const clearErr = (el, e) => { el.classList.remove('is-error'); e.textContent = ''; };
     function validate() {
@@ -144,12 +147,24 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
       else clearErr(contactField, err);
       if (!picked) { needsErr.textContent = 'Pick at least one.'; shake(needsField); first = first || needsField.querySelector('input'); }
       else clearErr(needsField, needsErr);
-      if (first) { first.focus({ preventScroll: false }); return false; }
+      const missing = [];
+      if (!name) missing.push('your name');
+      if (!contact || (!isEmail && !isPhone)) missing.push(!contact ? 'your email or WhatsApp number' : 'a valid email or phone number');
+      if (!picked) missing.push('what you need (tap one of the options)');
+      if (first) {
+        sum.textContent = `Almost there. Please add ${missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0]}.`;
+        sum.hidden = false; sum.classList.remove('is-in'); void sum.offsetWidth; sum.classList.add('is-in');
+        const target = first.closest('.cm__field, .cm__needs') || first;
+        target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        if (first.type !== 'checkbox') first.focus({ preventScroll: true });
+        return false;
+      }
+      sum.hidden = true;
       return true;
     }
     nameField.querySelector('input').addEventListener('input', () => clearErr(nameField, nameErr));
     contactField.querySelector('input').addEventListener('input', () => clearErr(contactField, err));
-    needsField.addEventListener('change', () => clearErr(needsField, needsErr));
+    needsField.addEventListener('change', () => { clearErr(needsField, needsErr); sum.hidden = true; });
     function hideOk() {
       if (ok.hidden) return;
       ok.classList.remove('is-in');
@@ -182,6 +197,7 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
       if (document.documentElement.classList.contains('menu-open')) document.querySelector('[data-menu-btn]')?.click();
       root.hidden = false;
       document.documentElement.classList.add('cm-open');
+      if (!document.querySelector('link[data-w3f]')) { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://api.web3forms.com'; l.crossOrigin = ''; l.dataset.w3f = '1'; document.head.appendChild(l); }
       lenis()?.stop?.();
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-open')));
       window.setTimeout(() => form.querySelector('input')?.focus({ preventScroll: true }), reduce ? 0 : 450);
@@ -238,8 +254,7 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
       let href;
       if (submitter === 'direct') {
         const contact = String(fd.get('contact') || '').trim();
-        if (String(fd.get('_honey') || '')) return;
-        submitBtn.classList.add('is-busy'); submitBtn.disabled = true;
+                submitBtn.classList.add('is-busy'); submitBtn.disabled = true; if (lbl) lbl.textContent = 'Sending';
         lastText = text;
         lastSubject = `Project enquiry${company ? `: ${company}` : name ? ` from ${name}` : ''}`;
         const ctrl = new AbortController();
@@ -253,7 +268,7 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
             subject: `New enquiry from portfolio${company ? `: ${company}` : name ? ` (${name})` : ''}`,
             from_name: 'Sami Ullah portfolio',
             ...(/@/.test(contact) ? { replyto: contact } : {}),
-            botcheck: '',
+            botcheck: fd.get('botcheck') ? true : '',
             Name: name,
             Company: company || '(not given)',
             'Email or WhatsApp': contact,
@@ -276,7 +291,7 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
             const reason = e && e.name === 'AbortError' ? 'The form service took too long to answer.' : e && e.message && !/fetch|network/i.test(e.message) ? e.message : 'The form service could not be reached.';
             showFail(reason);
           })
-          .finally(() => { window.clearTimeout(timer); submitBtn.classList.remove('is-busy'); submitBtn.disabled = false; });
+          .finally(() => { window.clearTimeout(timer); submitBtn.classList.remove('is-busy'); submitBtn.disabled = false; if (lbl) lbl.textContent = 'Submit'; });
         return;
       }
       if (submitter === 'mail') {
@@ -410,9 +425,13 @@ const needs = ['Brand identity', 'Social media', 'Pitch deck', 'Packaging', 'App
   .cm__send--submit.is-busy .cm__plane { display: none; }
   .cm__send--submit:disabled { opacity: 0.85; }
   @keyframes cmSpin { to { transform: rotate(360deg); } }
-  .cm__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .cm__hp { display: none !important; }
   .cm__err { display: block; min-height: 0; font-style: normal; font-size: 0.82rem; color: #ff8a7a; padding: 0.35rem 0 0 0.2rem; }
   .cm__err:empty { display: none; }
+  .cm__sum { margin: 0.25rem 0 0; padding: 0.7rem 0.95rem; border-radius: 14px; background: rgba(255, 112, 92, 0.14); border: 1px solid rgba(255, 138, 122, 0.45); color: #ffd2ca; font-size: 0.9rem; line-height: 1.4; }
+  .cm__sum[hidden] { display: none; }
+  .cm__sum.is-in { animation: cmShake 420ms var(--ease-out); }
+  .cm__err { font-size: 0.86rem; font-weight: 500; }
   .cm__field.is-error input { box-shadow: inset 0 0 0 1.5px #ff8a7a; }
   .cm__field.is-error { animation: cmShake 420ms var(--ease-out); }
   @keyframes cmShake { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }

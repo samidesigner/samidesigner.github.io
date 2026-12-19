@@ -33,7 +33,7 @@ function initIntro() {
   if (!root.classList.contains('intro-run')) return;
   const count = document.querySelector<HTMLElement>('[data-intro-count]');
   const start = performance.now();
-  const dur = 1400;
+  const dur = 750;
   const tick = (t: number) => {
     const k = Math.min(1, (t - start) / dur);
     const eased = 1 - Math.pow(1 - k, 3);
@@ -44,7 +44,7 @@ function initIntro() {
   window.setTimeout(() => {
     root.classList.remove('intro-run');
     document.querySelector('[data-intro]')?.remove();
-  }, 2900);
+  }, 1550);
 }
 
 /* ---------- Light / dark tone follows the section in view ---------- */

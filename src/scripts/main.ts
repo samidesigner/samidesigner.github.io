@@ -98,7 +98,7 @@ function initReveal() {
     if (list) list.push(el);
     else { owners.set(target, [el]); io.observe(target); }
   };
-  const wait = document.documentElement.classList.contains('intro-run') ? 1650 : 0;
+  const wait = document.documentElement.classList.contains('intro-run') ? 850 : 0;
   els.forEach((el) => {
     // Anything already on screen at load is shown straight away.
     const r = el.getBoundingClientRect();
