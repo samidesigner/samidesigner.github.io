@@ -74,7 +74,11 @@ Copy an existing project block in `src/data/projects.json`, paste it at the end 
 | `sections` | The story: text blocks, galleries and videos, in order |
 | `related` | IDs of up to two similar projects |
 
-Gallery layouts: `grid` (with `cols` 2, 3 or 4), `row` (slides that scroll sideways, good for carousels), `stack` (full-width images, good for presentation boards), `tall` (three tall pieces like standees).
+Gallery layouts: `grid` (with `cols` 2, 3 or 4), `row` (slides that scroll sideways, good for carousels), `stack` (full-width images, good for presentation boards), `tall` (three tall pieces like standees), `full` (boards that run edge to edge with no gap, used for the full case studies; set `"coverFull": true` on the project to run the cover edge to edge too).
+
+Films: a `video` section with `"loop": true` plays silently by itself while on screen and has a pause button. Without `loop` it shows normal controls, so use that when the sound matters.
+
+Hidden projects: set `"published": false` to take a project off the site without deleting it.
 
 **Always write a short description (`alt`) for every image.** It helps blind visitors and search engines.
 

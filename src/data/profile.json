@@ -16,40 +16,45 @@
   "hero": {
     "eyebrow": "Brand designer, working worldwide from Pakistan",
     "statement": "I help growing brands look *established.*",
-    "rotate": ["established.", "unforgettable.", "premium.", "ready to grow."],
+    "rotate": [
+      "established.",
+      "unforgettable.",
+      "premium.",
+      "ready to grow."
+    ],
     "intro": "Brand identities, social campaigns, pitch decks and app screens for startups and studios in the US, UK and Australia. Right now I design for Vitruvia Technologies and lead design at Creaeza, the studio I co-founded.",
     "deck": [
       {
-        "project": "pathlyn",
-        "image": "case-01"
-      },
-      {
-        "project": "korrin",
-        "image": "scene-01"
+        "project": "pillar",
+        "image": "card"
       },
       {
         "project": "vitruvia",
         "image": "cover"
       },
       {
-        "project": "nightglass",
-        "image": "street-01"
+        "project": "merle",
+        "image": "card"
       },
       {
-        "project": "murro",
-        "image": "case-01"
+        "project": "knuckle",
+        "image": "card"
+      },
+      {
+        "project": "inn",
+        "image": "card"
+      },
+      {
+        "project": "long-stay",
+        "image": "card"
+      },
+      {
+        "project": "korrin",
+        "image": "scene-01"
       },
       {
         "project": "nuvar",
         "image": "case-01"
-      },
-      {
-        "project": "zaffra",
-        "image": "kiosk-01"
-      },
-      {
-        "project": "brineform",
-        "image": "stage-01"
       }
     ]
   },
@@ -170,6 +175,7 @@
     "Adobe Photoshop",
     "Adobe InDesign",
     "Figma",
+    "Blender",
     "Adobe XD",
     "Canva",
     "PowerPoint",

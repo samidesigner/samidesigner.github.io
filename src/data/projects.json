@@ -1,5 +1,211 @@
 [
   {
+    "id": "pillar",
+    "slug": "pillar-rock-salt-packaging",
+    "title": "Pillar",
+    "subtitle": "Brand identity and packaging for rock salt from Khewra",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Brand Identity",
+      "Campaigns"
+    ],
+    "tags": [
+      "Packaging",
+      "Wordmark",
+      "Custom lettering",
+      "Urdu typography",
+      "Campaign"
+    ],
+    "summary": "A salt brand built on one fact about its mine. Half the salt is taken out, half is left standing, and the mountain stays up.",
+    "role": "Naming, wordmark, packaging, campaign and art direction",
+    "deliverables": [
+      "Wordmark",
+      "Boxes for three salts",
+      "Shelf tray",
+      "Billboard and posters",
+      "Stationery",
+      "Brass trade checks",
+      "Mobile shop"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 1,
+    "published": true,
+    "accent": "#BE2418",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A boulder of pink rock salt resting on three red and pink Pillar salt boxes."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Sell pink salt by telling the truth about where it is from.",
+        "body": [
+          "Pink salt is one of the most copied products on the shelf: clear jar, mountain drawing, the word Himalayan. Pillar is a brand I invented to do the opposite, and name the town.",
+          "That town is Khewra, in Punjab. Its mine has been cut by room and pillar since 1872: take half, leave half, and the mountain stays up. The whole identity follows that rule."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Statement in red on pink: For every fifty feet of salt taken out of Khewra, fifty feet is left standing."
+          },
+          {
+            "src": "slide-03",
+            "alt": "A wall of glowing orange salt bricks lit from behind."
+          },
+          {
+            "src": "slide-04",
+            "alt": "The Pillar wordmark holding up a red mountain, with pink bars standing between the letters."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Wordmark",
+        "title": "One unit of stroke, one unit of space.",
+        "text": "The letters are drawn on a strict count. The width is fixed and the height is free, so the name can hold up a business card or a building.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The Pillar wordmark at five heights on red, from very tall to short, always the same width."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "The box is a room in the mine.",
+        "text": "The base is the floor, the lid is the roof, and the wordmark is what stands between them. The ribs with no ink are the pillars that were left behind.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "A tall pink and red Pillar box of coarse rock salt on red, beside pieces of pink salt."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "Printers call thin, speckled ink salty. I asked for exactly that. The lid carries one word in Urdu: namak, salt.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "Close view of the raised ribs and speckled ink on the box, and a black salt box with the Urdu word namak on its lid."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Range",
+        "title": "Three salts, three colours of rock.",
+        "text": "Fine, coarse and black. On the shelf they line up into the inside of a mine, gaps included.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "Three Pillar boxes in a row: fine rock salt in white, coarse rock salt in pink and black salt in black."
+          },
+          {
+            "src": "slide-09",
+            "alt": "An open Pillar box filled with coarse salt, beside a hand letting salt fall."
+          },
+          {
+            "src": "slide-12",
+            "alt": "Shop shelves stacked with Pillar boxes, with dark gaps left between some of them."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "Trays leave the mine half full. The empty half is the reason the shop asks a question.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-13",
+            "alt": "A shipping tray seen from above, half its compartments filled with Pillar boxes and half left empty."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Colour and type",
+        "title": "A Clarendon, and one thing allowed to lean.",
+        "text": "Besley has the sturdy shapes of a railway board or a ledger. Gulzar sets the Urdu, and it is the only part of the system that isn't upright.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "Pillar colours: wet salt red, dry salt pink, board grey, lamp white and shaft black."
+          },
+          {
+            "src": "slide-11",
+            "alt": "The word Rock in a Clarendon typeface overlapping the Urdu word namak in red Nastaliq."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Campaign",
+        "title": "Buy half. Leave the other half alone.",
+        "text": "The campaign takes half of every billboard and poster and leaves the rest standing, the same way the mine is worked.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "A billboard with the Pillar wordmark on its left half and an empty dark right half that reads: We only paid for half of this billboard."
+          },
+          {
+            "src": "slide-15",
+            "alt": "A street poster that reads We only paid for half of this poster, beside a poster that reads It says Himalayan. It comes from Khewra."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Applications",
+        "title": "A numbered brass check for every trade customer.",
+        "text": "Miners used to carry one so that everyone who went down could be counted back up. The brand makes one for each shop that stocks it.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-16",
+            "alt": "Pillar letterhead, business cards, envelope and striped wrapping on grey."
+          },
+          {
+            "src": "slide-17",
+            "alt": "Two numbered brass checks stamped Pillar on red, beside a pile of raw pink salt."
+          },
+          {
+            "src": "slide-18",
+            "alt": "Three phone screens from the Pillar shop, with the wordmark, the mine story and a box of coarse rock salt."
+          },
+          {
+            "src": "slide-19",
+            "alt": "The Pillar wordmark on the left half of a pink field, with the line: Half of this one is left standing too."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "murro",
+      "knuckle"
+    ]
+  },
+  {
     "id": "vitruvia",
     "slug": "vitruvia-healthcare-content-system",
     "title": "Vitruvia Technologies",
@@ -29,7 +235,7 @@
     ],
     "tools": [],
     "featured": true,
-    "order": 1,
+    "order": 2,
     "published": true,
     "accent": "#DFE6F0",
     "cover": {
@@ -285,173 +491,790 @@
     ]
   },
   {
-    "id": "pathlyn",
-    "slug": "pathlyn-transit-app",
-    "title": "Pathlyn",
-    "subtitle": "App design for city buses and trains",
+    "id": "merle",
+    "slug": "merle-hearing-aid-brand",
+    "title": "Merle",
+    "subtitle": "Brand, product and campaign for a hearing aid",
     "client": "",
-    "type": "Self-initiated",
-    "year": 2025,
+    "type": "Concept",
+    "year": 2026,
     "categories": [
-      "UI/UX",
-      "Brand Identity"
+      "Brand Identity",
+      "Campaigns",
+      "Print & Packaging",
+      "Motion"
     ],
     "tags": [
-      "App",
-      "Product",
-      "Logo"
+      "Logo",
+      "Healthcare",
+      "Product design",
+      "Packaging",
+      "Posters",
+      "App"
     ],
-    "summary": "A transit app and brand where your trip is the logo. Live times first, line badges you can read at arm's length, and a route line that runs from the app to bus shelters, buses and tickets.",
-    "role": "Concept, logo, design system, app and city applications",
+    "summary": "Hearing loss takes s, f and th before anything else. So the brand takes them too, and leaves the holes for you to fill in.",
+    "role": "Naming, wordmark, product, packaging, campaign, film and art direction",
     "deliverables": [
-      "Logo and route system",
+      "Wordmark and bird",
+      "Hearing aids and egg charger",
+      "Four case designs",
+      "Poster campaign",
+      "Carton and tray",
       "App screens",
-      "Bus shelter and street ads",
-      "Bus livery",
-      "Transit cards",
-      "Stop signs and departure screens"
+      "Film"
     ],
     "tools": [
-      "Figma"
+      "Blender"
     ],
     "featured": true,
-    "order": 2,
+    "order": 3,
     "published": true,
-    "accent": "#2B4BFF",
+    "accent": "#E98B17",
     "cover": {
-      "src": "case-01",
-      "alt": "Three Pathlyn app screens on phones over a bright blue background: home, a live trip map and a day pass."
+      "src": "slide-01",
+      "alt": "Two small black hearing aids with orange bills sitting in an open speckled egg case, in a white egg cup on orange."
     },
-    "card": "case-01",
-    "related": [
-      "nuvar",
-      "brineform"
-    ],
+    "coverFull": true,
+    "card": "card",
     "sections": [
       {
         "type": "text",
         "label": "The brief",
-        "title": "Leave on time, change without stress.",
+        "title": "Stop hiding it.",
         "body": [
-          "Pathlyn is a city transit app I invented to design for people reading their phone while walking, in sunlight, with one hand.",
-          "The p in the logo is a route: a start, a turn and a coral stop. Every ad, ticket and screen draws a real trip the same way, so the brand changes with the city and still reads as one."
+          "Many hearing aids are sold on how well they hide. Merle is a brand I invented to try the opposite: show everyone else what hearing loss sounds like from the inside, then make the thing itself worth leaving out on the table.",
+          "High-pitched loss comes first for most people, and s, f and th are among the quietest and highest sounds in speech. A voice still arrives, but full of holes."
         ]
       },
       {
         "type": "gallery",
-        "layout": "stack",
+        "layout": "full",
         "images": [
           {
-            "src": "idea-01",
-            "alt": "Pathlyn idea board: the logo beside six trips drawn as route lines in blue, coral, green and yellow."
-          }
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "Your trip is the logo."
-      },
-      {
-        "type": "gallery",
-        "label": "Screens",
-        "title": "Four screens, one rhythm.",
-        "text": "Home, route choices, the live trip and the day pass share the same cards, chips and buttons, so the app feels quick to learn.",
-        "layout": "stack",
-        "images": [
+            "src": "slide-02",
+            "alt": "Hearing loss takes the softest sounds first, set with every s, f and th faded out."
+          },
           {
-            "src": "case-03",
-            "alt": "Four Pathlyn screens side by side: home with nearby departures, three route options, live trip on a map and a day pass with a QR code."
+            "src": "slide-03",
+            "alt": "A chart of speech sounds from low to high pitch, with f, th and s in orange in the corner that goes first."
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "System",
-        "layout": "stack",
+        "label": "Wordmark",
+        "title": "Open the bill inside a round letter and you have an e.",
+        "text": "Merle is French for blackbird, and a blackbird sings with its bill open. Every sound in the name is low and round, the kind that goes last.",
+        "layout": "full",
         "images": [
           {
-            "src": "case-02",
-            "alt": "Pathlyn logo, six colours, two typefaces and components: line badges, filter chips, buttons and a trip card."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "Colours that mean something.",
-        "text": "Blue is the route, coral is where you are going, green means on time and yellow is a heads-up. Nothing is there just for decoration.",
-        "colors": [
-          {
-            "name": "Route blue",
-            "hex": "#2B4BFF"
+            "src": "slide-04",
+            "alt": "The merle wordmark in black on pale green, its last letter e drawn as a blackbird with an open orange bill."
           },
           {
-            "name": "Signal coral",
-            "hex": "#FF6B4A"
-          },
-          {
-            "name": "On time",
-            "hex": "#2BC48A"
-          },
-          {
-            "name": "Heads-up",
-            "hex": "#FFC94A"
-          },
-          {
-            "name": "Night ink",
-            "hex": "#0E1116"
-          },
-          {
-            "name": "Paper",
-            "hex": "#F4F2EE"
+            "src": "slide-05",
+            "alt": "A blackbird singing with its bill open, beside the round black symbol drawn from it."
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "Detail",
-        "title": "The next step, on the lock screen.",
-        "layout": "stack",
+        "text": "One drawing, five settings. The opening of the bill is the volume, in the logo, in the app and on the product.",
+        "layout": "full",
         "images": [
           {
-            "src": "case-04",
-            "alt": "Pathlyn route options next to a lock screen alert telling the rider to change lines at the next stop."
+            "src": "slide-06",
+            "alt": "Five versions of the bird symbol, from bill shut to bill wide open."
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "In the city",
-        "title": "Leave at 8:42. Not 8:40.",
-        "text": "Street ads lead with the exact minute, because that is what Pathlyn gives you that a timetable doesn't.",
-        "layout": "stack",
+        "label": "Product",
+        "title": "The charger is an egg.",
+        "text": "Lift the lid and there are two of them in there, bills up, waiting to be fed. You charge it by putting it back in its cup.",
+        "layout": "full",
         "images": [
           {
-            "src": "shelter-01",
-            "alt": "Pathlyn ad glowing in a bus shelter at night: a white route line and the line Leave at 8:42. Not 8:40."
+            "src": "slide-07",
+            "alt": "Two round black hearing aids with orange bills on pale green."
           },
           {
-            "src": "stop-01",
-            "alt": "Pathlyn stop sign for Kalma Chowk with line badges beside a live departures screen."
+            "src": "slide-08",
+            "alt": "A hearing aid resting in a spoon, beside a close view of the speckled egg case."
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "On the move",
-        "title": "The route runs the length of the bus.",
-        "layout": "stack",
+        "text": "Four cases, each painted after a real egg: blackbird, song thrush, nightingale and wren. All four are birds you usually hear before you see.",
+        "layout": "full",
         "images": [
           {
-            "src": "bus-01",
-            "alt": "Bus livery in Pathlyn blue with a white route line along its side and the Pathlyn logo."
+            "src": "slide-09",
+            "alt": "Four egg cases in black cups, painted after blackbird, song thrush, nightingale and wren eggs."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Campaign",
+        "title": "If you had to guess, we should talk.",
+        "text": "Everyday lines, with the sounds that go first taken out. You fill in the gaps, which is the point.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "Four campaign headlines with s, f and th missing, and a fourth that is complete: Everybody mumbled."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/merle-film.mp4",
+        "poster": "film-poster",
+        "ratio": "4 / 3",
+        "layout": "full",
+        "bg": "#15171A",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "text": "On this poster the letters are not missing. They are printed in clear varnish on the same colour, so you have to tilt your head and find the light.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "A poster lying in the light, with the letters F, f and s of Fifty or sixty showing only as a gloss varnish."
           },
           {
-            "src": "cards-01",
-            "alt": "Three Pathlyn day pass cards in ink, blue and coral, each printed with a different route."
+            "src": "slide-12",
+            "alt": "An orange light box that reads Half past four with its s, f and t h sounds missing."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "Everybody mumbled is the one line that loses nothing. It has no s, no f and no th in it. It is also what people tend to say long before they think of a hearing test.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-13",
+            "alt": "A pale green poster in a corridor beside a black poster that reads Everybody mumbled."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "Handle as you would an egg.",
+        "text": "No two eggs are freckled alike. No two hearing tests are either.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "Merle packaging: an open grey pulp carton holding an egg case, and a closed one with a printed sleeve."
+          },
+          {
+            "src": "slide-15",
+            "alt": "Rows of speckled egg cases in a dark tray, one of them open with two hearing aids inside."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "App",
+        "title": "Three jobs, no menus.",
+        "text": "Set the volume by opening the bill, take a hearing test with words that are easy to mix up, and count the sounds that came back.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-16",
+            "alt": "Three Merle app screens: volume set by the bird's bill, a word test and a count of the sounds heard today."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "title": "Eyes out, ears out, light off.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-17",
+            "alt": "The egg case glowing on a bedside table at night beside a pair of round glasses."
+          },
+          {
+            "src": "slide-18",
+            "alt": "Merle colours and pairs of characters that are easy to confuse, set in Atkinson Hyperlegible."
+          },
+          {
+            "src": "slide-19",
+            "alt": "Thanks for listening, with the missing sounds left out, in black on orange."
           }
         ]
       }
+    ],
+    "related": [
+      "pillar",
+      "nuvar",
+      "inn"
+    ]
+  },
+  {
+    "id": "knuckle",
+    "slug": "knuckle-seed-packaging",
+    "title": "Knuckle",
+    "subtitle": "Packaging and identity for garden seeds",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Brand Identity",
+      "Campaigns",
+      "Motion"
+    ],
+    "tags": [
+      "Packaging",
+      "Illustration",
+      "Logo",
+      "Posters",
+      "Retail"
+    ],
+    "summary": "Nobody carries a ruler to the vegetable patch. On a Knuckle packet the soil is printed at the real sowing depth, so the packet itself is the ruler.",
+    "role": "Naming, wordmark, packaging, illustration, campaign, film and art direction",
+    "deliverables": [
+      "Wordmark",
+      "Nine seed packets",
+      "Cut paper illustrations",
+      "Posters",
+      "Sowing calendar",
+      "Film"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 4,
+    "published": true,
+    "accent": "#3B2222",
+    "cover": {
+      "src": "slide-01",
+      "alt": "Five bright Knuckle seed packets pushed into soil to five different depths, in a ploughed field."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make the small print the picture.",
+        "body": [
+          "Every packet of seeds carries one number that matters, and it is always the smallest thing on it. Knuckle is a seed company I invented to fix that.",
+          "The brown strip at the foot of each packet is as tall as the seed is deep. Push the packet in until the picture meets the ground, and that is the depth."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Nobody carries a ruler to the vegetable patch, in blue on a sky above dark soil."
+          },
+          {
+            "src": "slide-03",
+            "alt": "A finger pushed into soil with sowing depths marked along it, from radish at 1 cm to broad bean at 5 cm."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Name and wordmark",
+        "title": "Gardeners already measure with a finger.",
+        "text": "To the first joint for beetroot, to the second for beans. That is where the name comes from. Seven letters go into the ground to seven depths, and the colour changes when they go under.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "The knuckle wordmark in red, each letter pushed into the ground to a different depth and turning pink below the line."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/knuckle-film.mp4",
+        "poster": "film-poster",
+        "ratio": "4 / 3",
+        "layout": "full",
+        "bg": "#3B2222",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "Nine packets, drawn to scale.",
+        "text": "The depths are real and the seeds in the soil are drawn at the size they really are. Everything else is cut paper in eleven colours.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "Nine seed packets in a grid: tomato, lettuce, radish, carrot, sunflower, pumpkin, beetroot, pea and broad bean, with the soil strip getting deeper."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "Put them on a shelf in order and the range draws its own chart. You can see what goes deep from across the shop.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "Shop shelves of Knuckle packets in depth order, so the soil strips step down like a chart."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "The back says it in three words.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "The backs of two packets on a wooden bench with beans and peas, reading Push. Pull. Plant."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Campaign",
+        "title": "The posters go into the ground as well.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "Three posters on a wooden fence: Up to here, Push me in the mud, and Two centimetres. Not three."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Calendar and type",
+        "title": "Each bar is as thick as its seed is deep.",
+        "text": "Gasoek One does the shouting across the allotment. Schibsted Grotesk handles the small instructions.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "A sowing calendar where each vegetable's bar is as thick as its seed is deep."
+          },
+          {
+            "src": "slide-11",
+            "alt": "The Gasoek One typeface above eleven colours stepped by height."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "title": "Empty packets stay where they were pushed in and become the row labels.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "Rows of green seedlings in a field, each marked by its empty seed packet standing in the soil."
+          },
+          {
+            "src": "slide-13",
+            "alt": "Now water it, in red on pink above a green seedling."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "pillar",
+      "murro"
+    ]
+  },
+  {
+    "id": "inn",
+    "slug": "inn-sleeper-train-identity",
+    "title": "Inn",
+    "subtitle": "Identity and wayfinding for a sleeper train",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "Campaigns",
+      "Print & Packaging",
+      "Motion"
+    ],
+    "tags": [
+      "Logo",
+      "Wayfinding",
+      "Livery",
+      "Textile",
+      "Travel"
+    ],
+    "summary": "Turn the word INN on its side and it says Zz. So this night train stands up in the evening, lies down after eleven, and takes all of its lettering with it.",
+    "role": "Naming, wordmark, livery, wayfinding, print, campaign, film and art direction",
+    "deliverables": [
+      "Wordmark in two states",
+      "Train livery",
+      "Cabin wayfinding",
+      "Blanket",
+      "Ticket and door tag",
+      "Timetable",
+      "Posters",
+      "Journey screen",
+      "Film"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 5,
+    "published": true,
+    "accent": "#17362C",
+    "cover": {
+      "src": "slide-06",
+      "alt": "A dark green sleeper coach at a platform at night, with the letters INN lying on their side along it so they read as Zz."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "A name that falls asleep.",
+        "body": [
+          "Inn is a night railway I invented around one accident of lettering. Standing, the word is a place to stay. Lying down, the I is somebody flat out and the two Ns are the noise they make.",
+          "From there the rule is simple. If you read it standing, it stands. If you read it in bed, it lies down."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Split panel: In the evening it stands up, set upright, and At night it lies down, set on its side."
+          },
+          {
+            "src": "slide-03",
+            "alt": "The letters I, N and N turning step by step from upright to lying down."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/inn-film.mp4",
+        "poster": "film-poster",
+        "ratio": "4 / 3",
+        "layout": "full",
+        "bg": "#17362C",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "The wordmark INN upright with the note Seats, bar, breakfast, above the same letters lying down with the note Beds. Please whisper."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Livery",
+        "title": "The direction of the lettering is the signage.",
+        "text": "If it stands, you can sit up: seats, bar, breakfast. If it is lying down there are people asleep behind it, so whisper.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "Three coaches in side view: upright INN on the seat and bar coaches, and lying down on the sleeping coach."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Cabin",
+        "title": "Printed for a head on a pillow.",
+        "text": "From the door the wall says Zz. From the bed it says Inn. The second picture is not the wrong way up. Lie down on your side and look again.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "The same cabin wall seen from the door and from the pillow, with the sign reading correctly only from the bed."
+          },
+          {
+            "src": "slide-01",
+            "alt": "A cabin at night seen by somebody lying in bed, so the room is sideways and the sign reads upright."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "The blanket starts awake at your chin and is asleep by the time it reaches your feet.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "A green blanket on a bunk, patterned with the letter N turning gradually into Z towards the feet."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Print",
+        "title": "One ticket, folded in the middle of the night.",
+        "text": "The half you need on the platform stands up. The half you need in bed does not.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "Two Inn tickets from Trieste to Ghent, each half printed upright and half on its side."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "The door tag has two holes and one print. Hang it by the top and you are up. Hang it by the side and you are flat out.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "Two cabin doors with the same round tag, one hung upright for awake and one hung sideways for asleep."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "In the timetable, the hours you sleep through lie down.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "A timetable from Trieste to Ghent where the stops between midnight and six are set on their side."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Campaign",
+        "title": "One poster, two ways to hang it.",
+        "text": "Upright, he has a seat. On its side, he has a bed. At the shelter you can only read it properly if you try out the bench.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "One photograph of a sleeping passenger used as an upright poster for a seat and a sideways poster for a bed."
+          },
+          {
+            "src": "slide-13",
+            "alt": "A lit bus shelter poster at night, set sideways: There. Isn't that better?"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "On the phone",
+        "title": "Look at half past three and it has one piece of advice.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "A phone glowing on the blanket at 03:24 with the message: Munich. Go back to sleep."
+          },
+          {
+            "src": "slide-15",
+            "alt": "Inn colours butter and bottle green, with Special Gothic set upright and on its side."
+          },
+          {
+            "src": "slide-16",
+            "alt": "Good night, set on its side in butter on dark green."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "merle",
+      "fernwell",
+      "long-stay"
+    ]
+  },
+  {
+    "id": "long-stay",
+    "slug": "long-stay-festival-identity",
+    "title": "Long Stay",
+    "subtitle": "Identity and custom typeface for a music festival",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "Campaigns",
+      "Print & Packaging",
+      "Motion"
+    ],
+    "tags": [
+      "Festival",
+      "Custom typeface",
+      "Variable font",
+      "Posters",
+      "Wayfinding"
+    ],
+    "summary": "Seen from the street, a five storey car park is already a stave. The decks are the lines, the columns are the bar lines, and the cars that stay all weekend are the notes.",
+    "role": "Naming, typeface, identity, posters, tickets, film and art direction",
+    "deliverables": [
+      "Identity",
+      "Long Stay Road typeface",
+      "Posters and line-up",
+      "Ticket and barrier",
+      "Floor and column signage",
+      "Car cover",
+      "Film with sound"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 6,
+    "published": true,
+    "accent": "#262422",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A five storey car park at dusk, lit orange, with eight black cars parked across its decks like notes on a stave."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "Nothing was added.",
+        "body": [
+          "Long Stay is a festival I invented: three nights of music in a car park. Everything in its identity was found on site. The stave, the lettering and the colour were already there.",
+          "The picture above is eight cars and four bars. Read it from left to right and you can hum it."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Nothing was added, set in wide black letters on orange."
+          },
+          {
+            "src": "slide-03",
+            "alt": "Five decks labelled F, A, C, E and G, with one car parked on each."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "label": "Film, with sound",
+        "title": "This is what the car park sounds like.",
+        "text": "The spaces of a stave spell F, A, C, E, and the one above the top line is G. Every level is one of those notes, and together they make one chord. Every car you see is a note you hear.",
+        "src": "media/long-stay-film.mp4",
+        "poster": "film-poster",
+        "ratio": "4 / 3",
+        "layout": "full",
+        "bg": "#262422"
+      },
+      {
+        "type": "gallery",
+        "label": "On site",
+        "title": "Level three is C.",
+        "text": "It says so on every column, and the floor says the name to whoever is driving in.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "A parking deck lit orange with LONG STAY painted on the floor and the letter C on every column."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Typeface",
+        "title": "Long Stay Road has one axis: length.",
+        "text": "Letters painted on a road are stretched so that a driver can read them from a low seat. I drew a typeface that works the same way. Uprights stay thin, crossbars get fat, and every crossbar sits on one of five heights.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The Long Stay Road alphabet and numerals, the word STAY at four lengths from 100 to 600 percent, and the letters S, E, A on a stave."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Line-up",
+        "title": "The longer the letters, the longer they play.",
+        "text": "The axis is also the timetable. DJ Valet gets three and a half hours. Keith Alone gets thirty minutes.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "Four Long Stay posters on a concrete wall, one for the festival and one for each night's line-up."
+          },
+          {
+            "src": "slide-07",
+            "alt": "Three line-up posters where longer letters mean a longer set."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Ticket",
+        "title": "Take your note.",
+        "text": "The machine at the barrier tells you which level you are on and which note you are.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "An orange ticket machine that reads Take your note, printing a ticket that says You are a C."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "The last set on Sunday belongs to the audience, and the lamps conduct it.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "A lighting score for the last set, showing when the lamps on each level come on."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "One of the eight. It arrives on Friday, goes under its cover and does not move until Sunday.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "A car under an orange fabric cover printed with LONG STAY, parked on an empty deck."
+          },
+          {
+            "src": "slide-11",
+            "alt": "Long Stay colours: tarmac, concrete, road white and sodium orange, with the two typefaces."
+          },
+          {
+            "src": "slide-12",
+            "alt": "No return within one year, in orange on black."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "inn",
+      "merle"
     ]
   },
   {
@@ -487,8 +1310,8 @@
       "Illustrator",
       "Figma"
     ],
-    "featured": true,
-    "order": 3,
+    "featured": false,
+    "order": 7,
     "published": true,
     "accent": "#B4613A",
     "cover": {
@@ -617,174 +1440,8 @@
       }
     ],
     "related": [
-      "nightglass",
-      "zaffra"
-    ]
-  },
-  {
-    "id": "nightglass",
-    "slug": "nightglass-film-festival-posters",
-    "title": "Nightglass",
-    "subtitle": "Poster campaign and identity for a film festival",
-    "client": "",
-    "type": "Self-initiated",
-    "year": 2026,
-    "categories": [
-      "Print & Packaging",
-      "Campaigns",
-      "Brand Identity"
-    ],
-    "tags": [
-      "Poster",
-      "Typography",
-      "Event",
-      "Out-of-home"
-    ],
-    "summary": "A film festival campaign printed in glow ink. By day the posters are almost blank; after dark the titles light up, so the city sees the festival only when it starts.",
-    "role": "Concept, identity, poster series and city campaign",
-    "deliverables": [
-      "Logo and type system",
-      "Glow-ink poster campaign",
-      "Poster series",
-      "Metro billboard",
-      "Opening titles",
-      "Tickets and wristbands"
-    ],
-    "tools": [
-      "Illustrator",
-      "Photoshop"
-    ],
-    "featured": true,
-    "order": 4,
-    "published": true,
-    "accent": "#0B0B0F",
-    "cover": {
-      "src": "street-01",
-      "alt": "Nightglass posters pasted along a city wall at night, the See it after dark posters glowing blue between the festival posters."
-    },
-    "card": "street-01",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The brief",
-        "title": "A festival that only happens at night.",
-        "body": [
-          "Nightglass is a seven-night film festival I invented, with an opening night, an evening of short films and an outdoor closing screening.",
-          "The question was simple: how do you announce something that only happens after dark? The answer became the campaign. The posters are printed in glow ink, so they sit almost blank in daylight and light up when the sun goes down."
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "The idea",
-        "title": "The same poster at 2 pm and at 9 pm.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "idea-01",
-            "alt": "The See it after dark poster twice: pale and nearly blank on a sunlit wall at 2 pm, glowing blue on a dark wall at 9 pm."
-          }
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "You only see it when it has started."
-      },
-      {
-        "type": "gallery",
-        "label": "Identity",
-        "title": "Solid where the room is dark, open where the light comes through.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "logo-01",
-            "alt": "Nightglass wordmark with NIGHT solid and GLASS in outline, an NG monogram on a blue and pink glass orb, and the two typefaces."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Posters",
-        "title": "Three nights, three moods, one family.",
-        "layout": "grid",
-        "cols": 3,
-        "images": [
-          {
-            "src": "case-02",
-            "alt": "Opening night poster: NIGHT GLASS over a blue and magenta glass orb."
-          },
-          {
-            "src": "case-03",
-            "alt": "Twenty shorts poster: a grid of black film frames with four coloured ones."
-          },
-          {
-            "src": "case-04",
-            "alt": "Last light poster: a halftone amber sun for the closing night outdoor screening."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "In the city",
-        "title": "Pasted in rows, so the glow repeats down the street.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "street-01",
-            "alt": "Nightglass posters pasted along a city wall at night, the See it after dark posters glowing blue between the festival posters."
-          },
-          {
-            "src": "metro-01",
-            "alt": "Wide Nightglass billboard on a tiled metro platform wall: Seven nights of film, 12 to 18 March."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Opening night",
-        "title": "The last place the title glows.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "cinema-01",
-            "alt": "Cinema screen showing the glowing Nightglass title and Opening night above rows of seats."
-          },
-          {
-            "src": "case-05",
-            "alt": "Nightglass ticket, programme cover and a gradient wristband on a dark surface."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "Night, neon and the glow of a screen.",
-        "colors": [
-          {
-            "name": "Night",
-            "hex": "#0B0B0F"
-          },
-          {
-            "name": "Glow blue",
-            "hex": "#9FD0FF"
-          },
-          {
-            "name": "Neon pink",
-            "hex": "#FF3D7F"
-          },
-          {
-            "name": "Amber",
-            "hex": "#FFB547"
-          },
-          {
-            "name": "Paper",
-            "hex": "#EFE9DD"
-          }
-        ]
-      }
-    ],
-    "related": [
-      "korrin",
-      "brineform"
+      "murro",
+      "fernwell"
     ]
   },
   {
@@ -817,8 +1474,8 @@
       "Illustrator",
       "Photoshop"
     ],
-    "featured": true,
-    "order": 5,
+    "featured": false,
+    "order": 8,
     "published": true,
     "accent": "#1F3B2D",
     "cover": {
@@ -827,8 +1484,8 @@
     },
     "card": "case-01",
     "related": [
-      "korrin",
-      "zaffra"
+      "pillar",
+      "knuckle"
     ],
     "sections": [
       {
@@ -972,8 +1629,8 @@
       "Print and out-of-home"
     ],
     "tools": [],
-    "featured": true,
-    "order": 6,
+    "featured": false,
+    "order": 9,
     "published": true,
     "accent": "#0F3D3A",
     "cover": {
@@ -1135,7 +1792,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 7,
+    "order": 10,
     "published": true,
     "accent": "#CFE3EC",
     "cover": {
@@ -1363,316 +2020,163 @@
     ]
   },
   {
-    "id": "zaffra",
-    "slug": "zaffra-street-kitchen-social-campaign",
-    "title": "Zaffra",
-    "subtitle": "Social media campaign for a street kitchen",
+    "id": "fernwell",
+    "slug": "fernwell-coffee-roasters",
+    "title": "Fernwell Coffee Roasters",
+    "subtitle": "Brand identity for a small-batch roastery",
     "client": "",
     "type": "Self-initiated",
-    "year": 2024,
+    "year": 2026,
     "categories": [
-      "Social Media",
-      "Campaigns",
-      "Brand Identity"
+      "Brand Identity",
+      "Print & Packaging"
     ],
     "tags": [
-      "Instagram",
-      "Carousel",
-      "Stories",
-      "Food"
+      "Logo",
+      "Packaging",
+      "Coffee",
+      "Typography"
     ],
-    "summary": "A late-night grill whose feed runs on the clock: bright saffron at sundown, darker with every post until the last roll at 2 am. Posts, carousel, stories, the kiosk and the takeaway pack.",
-    "role": "Concept, brand look, content system, kiosk and packaging",
+    "summary": "A calm, crafted identity for a Bristol coffee roastery, built around a fern that unfolds slowly, the way good coffee is roasted.",
+    "role": "Brand identity, packaging and art direction",
     "deliverables": [
-      "Logo and palette",
-      "Feed posts",
-      "Carousel",
-      "Stories",
-      "Kiosk signage and menu",
-      "Wrap, bag and stickers"
+      "Logo and symbol",
+      "Colour and type system",
+      "Packaging",
+      "Print and signage",
+      "Website and social"
     ],
-    "tools": [
-      "Illustrator",
-      "Figma"
-    ],
+    "tools": [],
     "featured": false,
-    "order": 8,
+    "order": 11,
     "published": true,
-    "accent": "#F4A51C",
+    "accent": "#1F3B2D",
     "cover": {
-      "src": "kiosk-01",
-      "alt": "Zaffra kiosk at night: glowing logo above a striped awning, a hot grill window, a menu board and an Open till 2 am poster."
+      "src": "case-01",
+      "alt": "Fernwell coffee bag on a pale studio surface."
     },
-    "card": "kiosk-01",
+    "card": "case-01",
     "sections": [
       {
         "type": "text",
-        "label": "The brief",
-        "title": "Make people hungry at midnight.",
+        "label": "The idea",
+        "title": "No beans, no cups, no steam.",
         "body": [
-          "Zaffra is a street kitchen I created to show how a food brand can look this bold without a single food photo.",
-          "The idea came from when people actually order: the feed follows the night. The first post of the evening is bright saffron, and each one after it gets darker, so the grid itself tells you what time it is."
+          "Fernwell is a small-batch roastery concept in Bristol. Specialty shelves tend to look the same, so the brief was an identity that feels calm, crafted and confident without leaning on the usual coffee clichés.",
+          "The mark grows from the fern, a plant that opens one frond at a time. The frond sits inside an arched window, a nod to the old warehouse window the roastery looks out from."
         ]
       },
       {
         "type": "statement",
-        "quote": "The feed gets darker as the night goes on."
+        "quote": "A fern that opens one frond at a time."
       },
       {
         "type": "gallery",
-        "label": "The idea",
-        "title": "Saffron at 7, charcoal by 1 am.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "clock-01",
-            "alt": "Four Zaffra posts on a timeline from 7 pm to 1 am, going from saffron to chilli red, green and charcoal."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Feed",
-        "title": "Every post says one thing.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-02",
-            "alt": "Six Zaffra posts: new on the tawa, spice scale, open till 2 am, charcoal since sundown, three new rolls and order on WhatsApp."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Carousel and stories",
-        "title": "A night shift in five slides.",
         "layout": "stack",
         "images": [
           {
             "src": "case-03",
-            "alt": "Zaffra carousel in five slides: how a roll gets made."
+            "alt": "Fernwell horizontal logo in oat on deep forest green."
           },
           {
             "src": "case-04",
-            "alt": "Three Zaffra stories on phones: Friday drop, a poll and grill's hot."
+            "alt": "Construction of the fern symbol inside an arched window, with size variations."
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "On the street",
-        "title": "The same night, off the phone.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "kiosk-01",
-            "alt": "Zaffra kiosk at night: glowing logo above a striped awning, a hot grill window, a menu board and an Open till 2 am poster."
-          },
-          {
-            "src": "pack-01",
-            "alt": "Zaffra takeaway pack on a dark counter: patterned wrapping paper, a saffron bag, a red menu card and a round Grill's hot sticker."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "System",
-        "layout": "stack",
+        "label": "Colour and type",
+        "title": "Forest and oat do the heavy lifting.",
+        "text": "Deep forest green and warm oat carry the whole system. Apricot appears only to mark each origin. Gloock brings a little warmth to headlines, and Familjen Grotesk keeps everything else quiet and clear.",
+        "layout": "grid",
+        "cols": 2,
         "images": [
           {
             "src": "case-05",
-            "alt": "Zaffra logo, typefaces and five colours: chilli, saffron, mint chutney, charcoal and paratha."
+            "alt": "Fernwell colour palette: forest, fern, oat, roast and apricot."
+          },
+          {
+            "src": "case-06",
+            "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
           }
         ]
       },
       {
         "type": "palette",
         "label": "Colour",
-        "title": "Five colours taken from the grill.",
+        "title": "The palette in full.",
         "colors": [
           {
-            "name": "Saffron",
-            "hex": "#F4A51C"
+            "name": "Forest",
+            "hex": "#2D4537"
           },
           {
-            "name": "Chilli",
-            "hex": "#D2361F"
+            "name": "Oat",
+            "hex": "#EEE8D8"
           },
           {
-            "name": "Paratha",
-            "hex": "#FFF2DA"
+            "name": "Apricot",
+            "hex": "#E19A63"
           },
           {
-            "name": "Mint chutney",
-            "hex": "#17392B"
+            "name": "Fern",
+            "hex": "#96A978"
           },
           {
-            "name": "Charcoal",
-            "hex": "#1A1410"
-          }
-        ]
-      }
-    ],
-    "related": [
-      "korrin",
-      "nightglass"
-    ]
-  },
-  {
-    "id": "brineform",
-    "slug": "brineform-investor-deck",
-    "title": "Brineform",
-    "subtitle": "Investor deck for a water technology startup",
-    "client": "",
-    "type": "Self-initiated",
-    "year": 2024,
-    "categories": [
-      "Presentation",
-      "Brand Identity"
-    ],
-    "tags": [
-      "Pitch deck",
-      "Data",
-      "Startup"
-    ],
-    "summary": "A seed deck where every slide has one orange thing, and that orange thing is what an investor should remember. Built to work on a stage screen, a laptop across the table and on paper after the meeting.",
-    "role": "Story structure, slide design, data visuals and print",
-    "deliverables": [
-      "Pitch deck",
-      "Charts and diagrams",
-      "Logo mark",
-      "Printed leave-behind",
-      "Business cards"
-    ],
-    "tools": [
-      "Figma",
-      "PowerPoint"
-    ],
-    "featured": false,
-    "order": 9,
-    "published": true,
-    "accent": "#0A1C26",
-    "cover": {
-      "src": "stage-01",
-      "alt": "Brineform cover slide on a large screen above a dark audience: Fresh water from the coast, run on sunlight."
-    },
-    "card": "stage-01",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The brief",
-        "title": "Eight slides, one orange thing on each.",
-        "body": [
-          "Brineform is a startup I made up to design the kind of deck founders send me: too much text, charts nobody can read and no clear ask.",
-          "The rebuild gives every slide one sentence to say. Dark slides carry the big moments, light slides carry the detail, and orange only appears where an investor should look."
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "If it is orange, remember it."
-      },
-      {
-        "type": "gallery",
-        "label": "On stage",
-        "title": "Readable from the back row.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "stage-01",
-            "alt": "Brineform cover slide on a large screen above a dark audience: Fresh water from the coast, run on sunlight."
+            "name": "Roast",
+            "hex": "#241912"
           }
         ]
       },
       {
         "type": "gallery",
-        "label": "Slides",
-        "title": "Big statements, small amount of text.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-02",
-            "alt": "Brineform cover slide: Fresh water from the coast, run on sunlight."
-          },
-          {
-            "src": "case-03",
-            "alt": "Problem slide: Coastal towns live next to water they can't drink."
-          },
-          {
-            "src": "case-04",
-            "alt": "Product slide with key numbers and a line drawing of the unit."
-          },
-          {
-            "src": "case-05",
-            "alt": "How it works slide with three steps: draw, filter, deliver."
-          },
-          {
-            "src": "case-06",
-            "alt": "Roll-out plan slide with a bar chart from 2026 to 2028."
-          },
-          {
-            "src": "case-08",
-            "alt": "The ask slide in signal orange."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "The whole deck",
+        "label": "Applications",
+        "title": "Bags, cups, cards and the street.",
         "layout": "stack",
         "images": [
           {
             "src": "case-07",
-            "alt": "All eight Brineform slides in a grid."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "After the pitch",
-        "title": "Across the table, and on paper after the meeting.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "table-01",
-            "alt": "Brineform business model slide open on a laptop on a meeting table, with two printed slides and a coffee."
+            "alt": "Fernwell Ethiopia coffee bag."
           },
           {
-            "src": "print-01",
-            "alt": "Printed Brineform cover and ask slides with two business cards on a sand-coloured surface."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "Deep water, one signal colour.",
-        "colors": [
-          {
-            "name": "Deep navy",
-            "hex": "#0A1C26"
+            "src": "case-08",
+            "alt": "Fernwell takeaway cup."
           },
           {
-            "name": "Ocean",
-            "hex": "#14596E"
+            "src": "case-09",
+            "alt": "Fernwell business cards on a dark wooden surface."
           },
           {
-            "name": "Foam",
-            "hex": "#E9F2F1"
+            "src": "case-10",
+            "alt": "Fernwell fern pattern on green with the stacked logo."
           },
           {
-            "name": "Sand",
-            "hex": "#D9C7A7"
+            "src": "case-11",
+            "alt": "Fernwell tote bag and cup."
           },
           {
-            "name": "Signal",
-            "hex": "#FF6B3D"
+            "src": "case-12",
+            "alt": "Fernwell poster in a bus shelter: Coffee worth slowing down for."
+          },
+          {
+            "src": "case-13",
+            "alt": "Fernwell social feed with product photos, roast notes and a price card."
+          },
+          {
+            "src": "case-14",
+            "alt": "Fernwell website on a phone held in two hands."
+          },
+          {
+            "src": "case-02",
+            "alt": "Fernwell project overview with scope and details."
           }
         ]
       }
     ],
     "related": [
-      "nightglass",
-      "korrin"
+      "nuvar",
+      "valencia"
     ]
   },
   {
@@ -1705,7 +2209,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 10,
+    "order": 12,
     "published": true,
     "accent": "#151514",
     "cover": {
@@ -1901,166 +2405,6 @@
     ]
   },
   {
-    "id": "fernwell",
-    "slug": "fernwell-coffee-roasters",
-    "title": "Fernwell Coffee Roasters",
-    "subtitle": "Brand identity for a small-batch roastery",
-    "client": "",
-    "type": "Self-initiated",
-    "year": 2026,
-    "categories": [
-      "Brand Identity",
-      "Print & Packaging"
-    ],
-    "tags": [
-      "Logo",
-      "Packaging",
-      "Coffee",
-      "Typography"
-    ],
-    "summary": "A calm, crafted identity for a Bristol coffee roastery, built around a fern that unfolds slowly, the way good coffee is roasted.",
-    "role": "Brand identity, packaging and art direction",
-    "deliverables": [
-      "Logo and symbol",
-      "Colour and type system",
-      "Packaging",
-      "Print and signage",
-      "Website and social"
-    ],
-    "tools": [],
-    "featured": false,
-    "order": 11,
-    "published": true,
-    "accent": "#1F3B2D",
-    "cover": {
-      "src": "case-01",
-      "alt": "Fernwell coffee bag on a pale studio surface."
-    },
-    "card": "case-01",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The idea",
-        "title": "No beans, no cups, no steam.",
-        "body": [
-          "Fernwell is a small-batch roastery concept in Bristol. Specialty shelves tend to look the same, so the brief was an identity that feels calm, crafted and confident without leaning on the usual coffee clichés.",
-          "The mark grows from the fern, a plant that opens one frond at a time. The frond sits inside an arched window, a nod to the old warehouse window the roastery looks out from."
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "A fern that opens one frond at a time."
-      },
-      {
-        "type": "gallery",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-03",
-            "alt": "Fernwell horizontal logo in oat on deep forest green."
-          },
-          {
-            "src": "case-04",
-            "alt": "Construction of the fern symbol inside an arched window, with size variations."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Colour and type",
-        "title": "Forest and oat do the heavy lifting.",
-        "text": "Deep forest green and warm oat carry the whole system. Apricot appears only to mark each origin. Gloock brings a little warmth to headlines, and Familjen Grotesk keeps everything else quiet and clear.",
-        "layout": "grid",
-        "cols": 2,
-        "images": [
-          {
-            "src": "case-05",
-            "alt": "Fernwell colour palette: forest, fern, oat, roast and apricot."
-          },
-          {
-            "src": "case-06",
-            "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "The palette in full.",
-        "colors": [
-          {
-            "name": "Forest",
-            "hex": "#2D4537"
-          },
-          {
-            "name": "Oat",
-            "hex": "#EEE8D8"
-          },
-          {
-            "name": "Apricot",
-            "hex": "#E19A63"
-          },
-          {
-            "name": "Fern",
-            "hex": "#96A978"
-          },
-          {
-            "name": "Roast",
-            "hex": "#241912"
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Applications",
-        "title": "Bags, cups, cards and the street.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-07",
-            "alt": "Fernwell Ethiopia coffee bag."
-          },
-          {
-            "src": "case-08",
-            "alt": "Fernwell takeaway cup."
-          },
-          {
-            "src": "case-09",
-            "alt": "Fernwell business cards on a dark wooden surface."
-          },
-          {
-            "src": "case-10",
-            "alt": "Fernwell fern pattern on green with the stacked logo."
-          },
-          {
-            "src": "case-11",
-            "alt": "Fernwell tote bag and cup."
-          },
-          {
-            "src": "case-12",
-            "alt": "Fernwell poster in a bus shelter: Coffee worth slowing down for."
-          },
-          {
-            "src": "case-13",
-            "alt": "Fernwell social feed with product photos, roast notes and a price card."
-          },
-          {
-            "src": "case-14",
-            "alt": "Fernwell website on a phone held in two hands."
-          },
-          {
-            "src": "case-02",
-            "alt": "Fernwell project overview with scope and details."
-          }
-        ]
-      }
-    ],
-    "related": [
-      "nuvar",
-      "valencia"
-    ]
-  },
-  {
     "id": "valencia",
     "slug": "valencia-instagram-concepts",
     "title": "Four Valencia brands",
@@ -2087,7 +2431,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 12,
+    "order": 13,
     "published": true,
     "accent": "#E8E0D2",
     "cover": {
@@ -2282,6 +2626,655 @@
     "related": [
       "creaeza",
       "fernwell"
+    ]
+  },
+  {
+    "id": "pathlyn",
+    "slug": "pathlyn-transit-app",
+    "title": "Pathlyn",
+    "subtitle": "App design for city buses and trains",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2025,
+    "categories": [
+      "UI/UX",
+      "Brand Identity"
+    ],
+    "tags": [
+      "App",
+      "Product",
+      "Logo"
+    ],
+    "summary": "A transit app and brand where your trip is the logo. Live times first, line badges you can read at arm's length, and a route line that runs from the app to bus shelters, buses and tickets.",
+    "role": "Concept, logo, design system, app and city applications",
+    "deliverables": [
+      "Logo and route system",
+      "App screens",
+      "Bus shelter and street ads",
+      "Bus livery",
+      "Transit cards",
+      "Stop signs and departure screens"
+    ],
+    "tools": [
+      "Figma"
+    ],
+    "featured": false,
+    "order": 14,
+    "published": false,
+    "accent": "#2B4BFF",
+    "cover": {
+      "src": "case-01",
+      "alt": "Three Pathlyn app screens on phones over a bright blue background: home, a live trip map and a day pass."
+    },
+    "card": "case-01",
+    "related": [
+      "nuvar",
+      "brineform"
+    ],
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Leave on time, change without stress.",
+        "body": [
+          "Pathlyn is a city transit app I invented to design for people reading their phone while walking, in sunlight, with one hand.",
+          "The p in the logo is a route: a start, a turn and a coral stop. Every ad, ticket and screen draws a real trip the same way, so the brand changes with the city and still reads as one."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "idea-01",
+            "alt": "Pathlyn idea board: the logo beside six trips drawn as route lines in blue, coral, green and yellow."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "Your trip is the logo."
+      },
+      {
+        "type": "gallery",
+        "label": "Screens",
+        "title": "Four screens, one rhythm.",
+        "text": "Home, route choices, the live trip and the day pass share the same cards, chips and buttons, so the app feels quick to learn.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Four Pathlyn screens side by side: home with nearby departures, three route options, live trip on a map and a day pass with a QR code."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "System",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Pathlyn logo, six colours, two typefaces and components: line badges, filter chips, buttons and a trip card."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Colours that mean something.",
+        "text": "Blue is the route, coral is where you are going, green means on time and yellow is a heads-up. Nothing is there just for decoration.",
+        "colors": [
+          {
+            "name": "Route blue",
+            "hex": "#2B4BFF"
+          },
+          {
+            "name": "Signal coral",
+            "hex": "#FF6B4A"
+          },
+          {
+            "name": "On time",
+            "hex": "#2BC48A"
+          },
+          {
+            "name": "Heads-up",
+            "hex": "#FFC94A"
+          },
+          {
+            "name": "Night ink",
+            "hex": "#0E1116"
+          },
+          {
+            "name": "Paper",
+            "hex": "#F4F2EE"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Detail",
+        "title": "The next step, on the lock screen.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-04",
+            "alt": "Pathlyn route options next to a lock screen alert telling the rider to change lines at the next stop."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "In the city",
+        "title": "Leave at 8:42. Not 8:40.",
+        "text": "Street ads lead with the exact minute, because that is what Pathlyn gives you that a timetable doesn't.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "shelter-01",
+            "alt": "Pathlyn ad glowing in a bus shelter at night: a white route line and the line Leave at 8:42. Not 8:40."
+          },
+          {
+            "src": "stop-01",
+            "alt": "Pathlyn stop sign for Kalma Chowk with line badges beside a live departures screen."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "On the move",
+        "title": "The route runs the length of the bus.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "bus-01",
+            "alt": "Bus livery in Pathlyn blue with a white route line along its side and the Pathlyn logo."
+          },
+          {
+            "src": "cards-01",
+            "alt": "Three Pathlyn day pass cards in ink, blue and coral, each printed with a different route."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nightglass",
+    "slug": "nightglass-film-festival-posters",
+    "title": "Nightglass",
+    "subtitle": "Poster campaign and identity for a film festival",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Campaigns",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Poster",
+      "Typography",
+      "Event",
+      "Out-of-home"
+    ],
+    "summary": "A film festival campaign printed in glow ink. By day the posters are almost blank; after dark the titles light up, so the city sees the festival only when it starts.",
+    "role": "Concept, identity, poster series and city campaign",
+    "deliverables": [
+      "Logo and type system",
+      "Glow-ink poster campaign",
+      "Poster series",
+      "Metro billboard",
+      "Opening titles",
+      "Tickets and wristbands"
+    ],
+    "tools": [
+      "Illustrator",
+      "Photoshop"
+    ],
+    "featured": false,
+    "order": 15,
+    "published": false,
+    "accent": "#0B0B0F",
+    "cover": {
+      "src": "street-01",
+      "alt": "Nightglass posters pasted along a city wall at night, the See it after dark posters glowing blue between the festival posters."
+    },
+    "card": "street-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "A festival that only happens at night.",
+        "body": [
+          "Nightglass is a seven-night film festival I invented, with an opening night, an evening of short films and an outdoor closing screening.",
+          "The question was simple: how do you announce something that only happens after dark? The answer became the campaign. The posters are printed in glow ink, so they sit almost blank in daylight and light up when the sun goes down."
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "The idea",
+        "title": "The same poster at 2 pm and at 9 pm.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "idea-01",
+            "alt": "The See it after dark poster twice: pale and nearly blank on a sunlit wall at 2 pm, glowing blue on a dark wall at 9 pm."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "You only see it when it has started."
+      },
+      {
+        "type": "gallery",
+        "label": "Identity",
+        "title": "Solid where the room is dark, open where the light comes through.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "logo-01",
+            "alt": "Nightglass wordmark with NIGHT solid and GLASS in outline, an NG monogram on a blue and pink glass orb, and the two typefaces."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Posters",
+        "title": "Three nights, three moods, one family.",
+        "layout": "grid",
+        "cols": 3,
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Opening night poster: NIGHT GLASS over a blue and magenta glass orb."
+          },
+          {
+            "src": "case-03",
+            "alt": "Twenty shorts poster: a grid of black film frames with four coloured ones."
+          },
+          {
+            "src": "case-04",
+            "alt": "Last light poster: a halftone amber sun for the closing night outdoor screening."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "In the city",
+        "title": "Pasted in rows, so the glow repeats down the street.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "street-01",
+            "alt": "Nightglass posters pasted along a city wall at night, the See it after dark posters glowing blue between the festival posters."
+          },
+          {
+            "src": "metro-01",
+            "alt": "Wide Nightglass billboard on a tiled metro platform wall: Seven nights of film, 12 to 18 March."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Opening night",
+        "title": "The last place the title glows.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "cinema-01",
+            "alt": "Cinema screen showing the glowing Nightglass title and Opening night above rows of seats."
+          },
+          {
+            "src": "case-05",
+            "alt": "Nightglass ticket, programme cover and a gradient wristband on a dark surface."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Night, neon and the glow of a screen.",
+        "colors": [
+          {
+            "name": "Night",
+            "hex": "#0B0B0F"
+          },
+          {
+            "name": "Glow blue",
+            "hex": "#9FD0FF"
+          },
+          {
+            "name": "Neon pink",
+            "hex": "#FF3D7F"
+          },
+          {
+            "name": "Amber",
+            "hex": "#FFB547"
+          },
+          {
+            "name": "Paper",
+            "hex": "#EFE9DD"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "korrin",
+      "brineform"
+    ]
+  },
+  {
+    "id": "brineform",
+    "slug": "brineform-investor-deck",
+    "title": "Brineform",
+    "subtitle": "Investor deck for a water technology startup",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2024,
+    "categories": [
+      "Presentation",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Pitch deck",
+      "Data",
+      "Startup"
+    ],
+    "summary": "A seed deck where every slide has one orange thing, and that orange thing is what an investor should remember. Built to work on a stage screen, a laptop across the table and on paper after the meeting.",
+    "role": "Story structure, slide design, data visuals and print",
+    "deliverables": [
+      "Pitch deck",
+      "Charts and diagrams",
+      "Logo mark",
+      "Printed leave-behind",
+      "Business cards"
+    ],
+    "tools": [
+      "Figma",
+      "PowerPoint"
+    ],
+    "featured": false,
+    "order": 16,
+    "published": false,
+    "accent": "#0A1C26",
+    "cover": {
+      "src": "stage-01",
+      "alt": "Brineform cover slide on a large screen above a dark audience: Fresh water from the coast, run on sunlight."
+    },
+    "card": "stage-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Eight slides, one orange thing on each.",
+        "body": [
+          "Brineform is a startup I made up to design the kind of deck founders send me: too much text, charts nobody can read and no clear ask.",
+          "The rebuild gives every slide one sentence to say. Dark slides carry the big moments, light slides carry the detail, and orange only appears where an investor should look."
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "If it is orange, remember it."
+      },
+      {
+        "type": "gallery",
+        "label": "On stage",
+        "title": "Readable from the back row.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "stage-01",
+            "alt": "Brineform cover slide on a large screen above a dark audience: Fresh water from the coast, run on sunlight."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Slides",
+        "title": "Big statements, small amount of text.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Brineform cover slide: Fresh water from the coast, run on sunlight."
+          },
+          {
+            "src": "case-03",
+            "alt": "Problem slide: Coastal towns live next to water they can't drink."
+          },
+          {
+            "src": "case-04",
+            "alt": "Product slide with key numbers and a line drawing of the unit."
+          },
+          {
+            "src": "case-05",
+            "alt": "How it works slide with three steps: draw, filter, deliver."
+          },
+          {
+            "src": "case-06",
+            "alt": "Roll-out plan slide with a bar chart from 2026 to 2028."
+          },
+          {
+            "src": "case-08",
+            "alt": "The ask slide in signal orange."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "The whole deck",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "All eight Brineform slides in a grid."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "After the pitch",
+        "title": "Across the table, and on paper after the meeting.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "table-01",
+            "alt": "Brineform business model slide open on a laptop on a meeting table, with two printed slides and a coffee."
+          },
+          {
+            "src": "print-01",
+            "alt": "Printed Brineform cover and ask slides with two business cards on a sand-coloured surface."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Deep water, one signal colour.",
+        "colors": [
+          {
+            "name": "Deep navy",
+            "hex": "#0A1C26"
+          },
+          {
+            "name": "Ocean",
+            "hex": "#14596E"
+          },
+          {
+            "name": "Foam",
+            "hex": "#E9F2F1"
+          },
+          {
+            "name": "Sand",
+            "hex": "#D9C7A7"
+          },
+          {
+            "name": "Signal",
+            "hex": "#FF6B3D"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "nightglass",
+      "korrin"
+    ]
+  },
+  {
+    "id": "zaffra",
+    "slug": "zaffra-street-kitchen-social-campaign",
+    "title": "Zaffra",
+    "subtitle": "Social media campaign for a street kitchen",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2024,
+    "categories": [
+      "Social Media",
+      "Campaigns",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Instagram",
+      "Carousel",
+      "Stories",
+      "Food"
+    ],
+    "summary": "A late-night grill whose feed runs on the clock: bright saffron at sundown, darker with every post until the last roll at 2 am. Posts, carousel, stories, the kiosk and the takeaway pack.",
+    "role": "Concept, brand look, content system, kiosk and packaging",
+    "deliverables": [
+      "Logo and palette",
+      "Feed posts",
+      "Carousel",
+      "Stories",
+      "Kiosk signage and menu",
+      "Wrap, bag and stickers"
+    ],
+    "tools": [
+      "Illustrator",
+      "Figma"
+    ],
+    "featured": false,
+    "order": 17,
+    "published": false,
+    "accent": "#F4A51C",
+    "cover": {
+      "src": "kiosk-01",
+      "alt": "Zaffra kiosk at night: glowing logo above a striped awning, a hot grill window, a menu board and an Open till 2 am poster."
+    },
+    "card": "kiosk-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make people hungry at midnight.",
+        "body": [
+          "Zaffra is a street kitchen I created to show how a food brand can look this bold without a single food photo.",
+          "The idea came from when people actually order: the feed follows the night. The first post of the evening is bright saffron, and each one after it gets darker, so the grid itself tells you what time it is."
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "The feed gets darker as the night goes on."
+      },
+      {
+        "type": "gallery",
+        "label": "The idea",
+        "title": "Saffron at 7, charcoal by 1 am.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "clock-01",
+            "alt": "Four Zaffra posts on a timeline from 7 pm to 1 am, going from saffron to chilli red, green and charcoal."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Feed",
+        "title": "Every post says one thing.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Six Zaffra posts: new on the tawa, spice scale, open till 2 am, charcoal since sundown, three new rolls and order on WhatsApp."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Carousel and stories",
+        "title": "A night shift in five slides.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Zaffra carousel in five slides: how a roll gets made."
+          },
+          {
+            "src": "case-04",
+            "alt": "Three Zaffra stories on phones: Friday drop, a poll and grill's hot."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "On the street",
+        "title": "The same night, off the phone.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "kiosk-01",
+            "alt": "Zaffra kiosk at night: glowing logo above a striped awning, a hot grill window, a menu board and an Open till 2 am poster."
+          },
+          {
+            "src": "pack-01",
+            "alt": "Zaffra takeaway pack on a dark counter: patterned wrapping paper, a saffron bag, a red menu card and a round Grill's hot sticker."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "System",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Zaffra logo, typefaces and five colours: chilli, saffron, mint chutney, charcoal and paratha."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Five colours taken from the grill.",
+        "colors": [
+          {
+            "name": "Saffron",
+            "hex": "#F4A51C"
+          },
+          {
+            "name": "Chilli",
+            "hex": "#D2361F"
+          },
+          {
+            "name": "Paratha",
+            "hex": "#FFF2DA"
+          },
+          {
+            "name": "Mint chutney",
+            "hex": "#17392B"
+          },
+          {
+            "name": "Charcoal",
+            "hex": "#1A1410"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "korrin",
+      "nightglass"
     ]
   }
 ]

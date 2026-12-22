@@ -43,7 +43,8 @@ const crumbs = {
   ],
 };
 const sizesFor = (layout: string | undefined, cols = 3) =>
-  layout === 'stack' ? '(min-width: 1680px) 1580px, 94vw'
+  layout === 'full' ? '100vw'
+  : layout === 'stack' ? '(min-width: 1680px) 1580px, 94vw'
   : layout === 'row' ? '(min-width: 900px) 30vw, 70vw'
   : layout === 'tall' ? '(min-width: 900px) 30vw, 46vw'
   : `(min-width: 900px) ${Math.round(94 / cols)}vw, ${cols > 2 ? 46 : 94}vw`;
@@ -68,9 +69,9 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
       <p class="project__subtitle" data-reveal style="--d:2">{p.subtitle}</p>
     </header>
 
-    <figure class:list={['project__hero', 'wrap']}>
+    <figure class:list={['project__hero', p.coverFull ? 'project__hero--full' : 'wrap']}>
       <div class:list={['project__hero-media', { 'is-dark': isDark }]}>
-        <Img img={cover} alt={cover.alt} sizes="(min-width: 1680px) 1580px, 94vw" eager vt={`vt-${p.id}`} />
+        <Img img={cover} alt={cover.alt} sizes={p.coverFull ? '100vw' : '(min-width: 1680px) 1580px, 94vw'} eager vt={`vt-${p.id}`} />
       </div>
     </figure>
 
@@ -87,9 +88,9 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     </section>
 
     {p.sections.map((s, si) => (
-      <section class:list={['block', `block--${s.type}`, s.layout && `block--${s.layout}`, 'wrap']}>
+      <section class:list={['block', `block--${s.type}`, s.layout && `block--${s.layout}`, { wrap: s.layout !== 'full', 'block--bare': !(s.label || s.title || s.text || s.body) }]}>
         {(s.label || s.title || s.text || s.body) && (
-          <header class="block__head">
+          <header class:list={['block__head', { wrap: s.layout === 'full' }]}>
             {s.label && <p class="label block__label">{s.label}</p>}
             <div class="block__copy">
               {s.title && <h2 class="h3 block__title" data-reveal>{s.title}</h2>}
@@ -104,7 +105,7 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
             {s.images.map((ref, i) => {
               const im = projectImage(p, ref);
               return (
-                <li class="gallery__item" data-reveal style={`--d:${i % 4}`}>
+                <li class="gallery__item" data-reveal={s.layout === 'full' ? undefined : ''} style={`--d:${i % 4}`}>
                   <a class="gallery__link" href={largest(im.key)} data-lightbox data-cursor="Zoom">
                     <Img img={im} alt={im.alt} sizes={sizesFor(s.layout, s.cols)} />
                   </a>
@@ -133,7 +134,39 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
           </blockquote>
         )}
 
-        {s.type === 'video' && s.src && (
+        {s.type === 'video' && s.src && s.loop && (
+          <figure class="film" style={s.bg && `--film-bg:${s.bg}`}>
+            <div class="film__frame" style={`--ratio:${s.ratio || '16 / 9'}`} data-film>
+              <video
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label={`${p.title}, short film without sound`}
+                poster={s.poster ? largest(`projects/${p.id}/${s.poster}`) : undefined}
+              >
+                <source src={url(s.src)} type="video/mp4" />
+              </video>
+              <button type="button" class="film__toggle" data-film-toggle hidden aria-label="Pause film">
+                <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5v9M9.5 2.5v9" stroke="currentColor" stroke-width="1.6"/></svg>
+                <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7-4.5z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </figure>
+        )}
+
+        {s.type === 'video' && s.src && !s.loop && s.layout === 'full' && (
+          <figure class="film" style={s.bg && `--film-bg:${s.bg}`}>
+            <div class="film__frame" style={`--ratio:${s.ratio || '16 / 9'}`}>
+              <video controls playsinline preload="none" aria-label={`${p.title}, film with sound`} poster={s.poster ? largest(`projects/${p.id}/${s.poster}`) : undefined}>
+                <source src={url(s.src)} type="video/mp4" />
+              </video>
+            </div>
+          </figure>
+        )}
+
+        {s.type === 'video' && s.src && !s.loop && s.layout !== 'full' && (
           <figure class="video" data-reveal>
             <video
               controls
@@ -176,6 +209,36 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   </nav>
 </Base>
 
+<script>
+  // Short silent films play by themselves while they are on screen, with a pause button.
+  // Without JavaScript, or with reduced motion, they keep the normal video controls.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-film]').forEach((frame) => {
+      const video = frame.querySelector('video')!;
+      const btn = frame.querySelector<HTMLButtonElement>('[data-film-toggle]')!;
+      let paused = false; // paused by the visitor, so scrolling must not restart it
+      video.controls = false;
+      video.muted = true;
+      btn.hidden = false;
+      const paint = () => {
+        btn.dataset.state = video.paused ? 'paused' : 'playing';
+        btn.setAttribute('aria-label', video.paused ? 'Play film' : 'Pause film');
+      };
+      video.addEventListener('play', paint);
+      video.addEventListener('pause', paint);
+      paint();
+      btn.addEventListener('click', () => {
+        paused = !video.paused;
+        if (paused) video.pause(); else video.play().catch(() => {});
+      });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !paused) video.play().catch(() => {});
+        else if (!e.isIntersecting) video.pause();
+      }, { threshold: 0.35 }).observe(frame);
+    });
+  }
+</script>
+
 <style>
   .project__head { padding-top: clamp(7rem, 5rem + 5vw, 10rem); }
   .project__crumbs { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: var(--space-l); }
@@ -190,6 +253,31 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     background: var(--accent-bg);
   }
   .project__hero-media :global(img) { width: 100%; height: auto; }
+
+  /* Full-width case studies: boards run edge to edge with no gaps between them. */
+  .project__hero--full .project__hero-media { border-radius: 0; }
+  .block--full .gallery { gap: 0; }
+  .block--full .gallery__link { border-radius: 0; }
+  .block--full .gallery__link::after { display: none; }
+  .block--full .gallery__link:hover :global(img) { transform: none; }
+  .block--full .gallery__link:focus-visible { outline-offset: -6px; }
+  .block--full.block--bare { padding-top: 0; }
+  .block--text + .block--full.block--bare { padding-top: var(--space-xl); }
+  .film { margin: 0; background: var(--film-bg, #0d0d0c); padding-block: clamp(0px, 5vw, 6rem); }
+  .film__frame { position: relative; width: min(100%, calc(80svh * (var(--ratio)))); margin-inline: auto; }
+  .film__frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); background: var(--film-bg, #0d0d0c); }
+  .film__toggle {
+    position: absolute; right: 1rem; bottom: 1rem;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(20, 20, 19, 0.72); color: #fff;
+    transition: background-color var(--t-micro);
+  }
+  .film__toggle[hidden] { display: none; }
+  .film__toggle:hover { background: var(--ink); }
+  .film__toggle .i-play { display: none; }
+  .film__toggle[data-state='paused'] .i-play { display: block; }
+  .film__toggle[data-state='paused'] .i-pause { display: none; }
 
   .project__intro {
     display: grid;

@@ -6,17 +6,21 @@ export const profile = profileData;
 
 export type ImageRef = string | { src: string; alt?: string; caption?: string };
 export interface Section {
-  type: 'text' | 'gallery' | 'video';
+  type: 'text' | 'gallery' | 'video' | 'statement' | 'palette';
   label?: string;
   title?: string;
   text?: string;
   body?: string[];
-  layout?: 'grid' | 'row' | 'stack' | 'tall';
+  layout?: 'grid' | 'row' | 'stack' | 'tall' | 'full';
   cols?: number;
   images?: ImageRef[];
   src?: string;
   poster?: string;
   ratio?: string;
+  loop?: boolean; // short silent film that plays by itself while on screen
+  bg?: string; // colour behind a full-width film
+  quote?: string;
+  colors?: { name: string; hex: string; note?: string }[];
 }
 export interface Project {
   id: string;
@@ -37,6 +41,7 @@ export interface Project {
   published: boolean;
   accent: string;
   cover: { src: string; alt: string };
+  coverFull?: boolean; // cover runs edge to edge on the project page
   card?: string;
   hero?: string[];
   sections: Section[];

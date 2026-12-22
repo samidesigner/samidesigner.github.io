@@ -215,7 +215,7 @@ function sectionEditor(p, s, i) {
       ${s.type === 'text' ? `<label class="full">Paragraphs (blank line between paragraphs)<textarea data-s="body">${esc((s.body || []).join('\n\n'))}</textarea></label>` : ''}
       ${s.type !== 'text' ? `<label class="full">Short text<textarea data-s="text">${esc(s.text)}</textarea></label>` : ''}
       ${s.type === 'gallery' ? `
-        <label>Layout<select data-s="layout">${['grid','row','stack','tall'].map((l) => `<option ${l === (s.layout||'grid') ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Layout<select data-s="layout">${['grid','row','stack','tall','full'].map((l) => `<option ${l === (s.layout||'grid') ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label>Columns (grid only)<select data-s="cols">${[2,3,4].map((c) => `<option ${c === (s.cols||3) ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
         <label class="full">Images<textarea class="code" style="min-height:140px" data-s="images">${esc((s.images || []).map((r) => typeof r === 'string' ? r : `${r.src} | ${r.alt || ''}`).join('\n'))}</textarea></label>
         <div class="thumbs" style="grid-column:1/-1">${thumbs}</div>` : ''}
