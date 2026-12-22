@@ -7,7 +7,6 @@ const rel = path.startsWith(base) ? path.slice(base.length) : path;
 const links = [
   { href: 'work/', label: 'Work', active: rel.startsWith('/work') },
   { href: 'about/', label: 'About', active: rel.startsWith('/about') },
-  { href: 'about/#expertise', label: 'Expertise', active: false },
   { href: '#contact', label: 'Contact', active: false },
 ];
 ---
@@ -72,8 +71,10 @@ const links = [
     box-shadow: 0 1px 0 var(--line);
   }
   /* Over a dark opening scene the header turns light until the page is scrolled. */
-  :global(html[data-hero='dark']:not(.menu-open)) .site-header:not(.is-scrolled) { --ink: #f3f0e8; --paper: #141413; --line-strong: rgba(243, 240, 232, 0.5); --accent-ink: #fff; color: var(--ink); }
-  :global(html[data-hero='dark']:not(.menu-open)) .site-header:not(.is-scrolled) .nav__link.is-active::before { background: currentColor; }
+  :global(html[data-hero='dark']:not(.menu-open)) .site-header { --ink: #ffffff; --paper: #0b0b0b; --line-strong: rgba(255, 255, 255, 0.5); --accent-ink: #fff; color: var(--ink); }
+  :global(html[data-hero='dark']:not(.menu-open)) .site-header .nav__link.is-active::before { background: currentColor; }
+  /* Over the opening flight the header has no bar of its own. */
+  :global(html[data-hero]) .site-header.is-scrolled { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   .site-header.is-hidden { transform: translateY(-100%); }
   .site-header__inner {
     display: flex;

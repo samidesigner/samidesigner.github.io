@@ -28,6 +28,7 @@ export function initArchive() {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
     viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.viewBtn === view)));
     root.dataset.view = view;
+    root.dataset.pick = filter;
     const label = buttons.find((b) => b.dataset.filter === filter)?.dataset.label || 'All work';
     if (count) count.textContent = String(shown).padStart(2, '0');
     if (status) status.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'} in ${label}`;

@@ -23,7 +23,7 @@ Every change pushed to the `main` branch is published automatically by GitHub Ac
 
 - [Astro](https://astro.build) static site, no client framework
 - Hand-written CSS with a token-based design system
-- Small vanilla TypeScript for interactions (lightbox, filters, opening screen, cursor)
+- Small vanilla TypeScript for interactions (lightbox, filters, opening flight, pointer label)
 - Native View Transitions for page and image transitions, with reduced-motion support
 - `sharp` to generate responsive WebP images at build time
 - GitHub Pages + GitHub Actions for free hosting and automatic deploys
@@ -41,7 +41,6 @@ npm run build      # production build into dist/
 
 ```
 assets/
-  profile/portrait.webp
   projects/<project-id>/      one folder of images per project
 src/data/projects.json        all projects
 src/data/profile.json         personal info, contact, SEO

@@ -48,20 +48,6 @@ function initTone() {
   update();
 }
 
-/* ---------- Scroll progress ---------- */
-function initProgress() {
-  const bar = document.querySelector<HTMLElement>('[data-progress]');
-  if (!bar) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.setProperty('--p', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
-}
-
 /* ---------- Rolling labels: the text slides up and a copy slides in ---------- */
 function initRoll() {
   if (reduceMotion) return;
@@ -125,7 +111,6 @@ function initLocalTime() {
 
 initSmoothScroll();
 initTone();
-initProgress();
 initRoll();
 initTilt();
 initLocalTime();

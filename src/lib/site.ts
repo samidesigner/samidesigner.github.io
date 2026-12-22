@@ -109,12 +109,6 @@ export function pad(n: number) {
   return String(n).padStart(2, '0');
 }
 
-/** Turns *words* into italic serif accents. Escapes everything else. */
-export function rich(s: string): string {
-  const esc = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc.replace(/\*(.+?)\*/g, '<em class="serif">$1</em>');
-}
-
 export function byId(id: string) {
   return projects.find((p) => p.id === id);
 }

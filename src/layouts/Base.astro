@@ -42,7 +42,6 @@ const person = {
   jobTitle: profile.role,
   description: profile.site.description,
   url: home,
-  image: new URL(url('img/profile/portrait-960.webp'), Astro.site).href,
   email: `mailto:${profile.contact.email}`,
   address: { '@type': 'PostalAddress', addressCountry: 'PK' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Modern Languages (NUML)' },
@@ -61,10 +60,8 @@ const website = {
 const schemas = [person, website, ...jsonld];
 
 const fontCss = `
-@font-face{font-family:'Bricolage';src:url('${url('fonts/bricolage.woff2')}') format('woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url('${url('fonts/instrument-serif-italic.woff2')}') format('woff2');font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:'Geist Mono';src:url('${url('fonts/geist-mono.woff2')}') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Bricolage Fallback';src:local('Arial');size-adjust:104%;ascent-override:92%;descent-override:24%}
+@font-face{font-family:'Mona';src:url('${url('fonts/mona-sans.woff2')}') format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:'Mona Fallback';src:local('Arial');size-adjust:102%;ascent-override:95%;descent-override:22%}
 `;
 ---
 <!doctype html>
@@ -101,15 +98,13 @@ const fontCss = `
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preload" href={url('fonts/bricolage.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('fonts/mona-sans.woff2')} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss}></style>
     <script is:inline>(function(){var d=document.documentElement;d.classList.replace('no-js','js')})();</script>
     <slot name="head" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class={bodyClass} id="top">
-    <div class="progress" data-progress aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">
@@ -117,7 +112,7 @@ const fontCss = `
     </main>
     {!noContact && <Contact />}
     <ContactModal />
-    <div class="cursor is-hidden" aria-hidden="true" data-cursor-el><i class="cursor__ring" data-cursor-ring></i><i class="cursor__dot" data-cursor-dot></i><span data-cursor-label>View</span></div>
+    <div class="cursor" aria-hidden="true" data-cursor-el><span data-cursor-label>View</span></div>
     <script>
       import '../scripts/main';
       import '../scripts/motion';
@@ -126,40 +121,14 @@ const fontCss = `
 </html>
 
 <style is:global>
-  body { font-family: 'Bricolage', 'Bricolage Fallback', ui-sans-serif, system-ui, sans-serif; }
   main:focus { outline: none; }
-  .cursor { position: fixed; left: 0; top: 0; z-index: 85; width: 0; height: 0; pointer-events: none; }
-  .cursor__dot, .cursor__ring, .cursor > span { position: absolute; left: 0; top: 0; will-change: transform; }
-  .cursor__dot {
-    width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
-    background: var(--ink);
-    transition: opacity 200ms, background-color 300ms;
-  }
-  .cursor__ring {
-    width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
-    box-shadow: inset 0 0 0 1px var(--line-strong);
-    transition: width 420ms var(--ease-out), height 420ms var(--ease-out), margin 420ms var(--ease-out), background-color 300ms, box-shadow 300ms, opacity 300ms;
-  }
-  .cursor.is-link .cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .cursor.is-link .cursor__dot { background: var(--accent); }
-  .cursor.is-down .cursor__ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
-  .cursor.is-hidden .cursor__dot, .cursor.is-hidden .cursor__ring { opacity: 0; }
+  .cursor { position: fixed; left: 0; top: 0; z-index: 85; pointer-events: none; }
   .cursor > span {
-    width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
-    background: var(--accent); color: var(--accent-ink);
-    display: grid; place-items: center; text-align: center; line-height: 1.15; padding: 0.6rem;
-    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase;
-    transform: scale(0);
-    transition: transform 460ms var(--ease-out);
+    position: absolute; left: 0.9rem; top: 0.9rem; padding: 0.5rem 0.85rem; white-space: nowrap;
+    background: #fff; color: #0b0b0b; font-size: 0.95rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.1;
+    clip-path: inset(0 100% 0 0); transition: clip-path 380ms var(--ease-out);
   }
-  .cursor.is-on > span { transform: scale(1); }
-  .cursor.is-on .cursor__ring, .cursor.is-on .cursor__dot { opacity: 0; }
-  html.cm-open .cursor__dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #f3f0e8; box-shadow: 0 0 0 2px rgba(43, 69, 255, 0.55), 0 0 14px rgba(140, 155, 255, 0.9); }
-  html.cm-open .cursor__ring { box-shadow: inset 0 0 0 1.5px rgba(243, 240, 232, 0.75); }
-  html.cm-open .cursor.is-link .cursor__ring { background: rgba(140, 155, 255, 0.18); box-shadow: inset 0 0 0 1.5px #8c9bff; }
-  html.cm-open .cursor.is-link .cursor__dot { background: #b9c2ff; }
-  html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
-  html.has-cursor input, html.has-cursor textarea { cursor: text; }
-  @media (prefers-reduced-motion: reduce) { .cursor { display: none; } html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: auto; } }
+  .cursor.is-on > span { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .cursor { display: none; } }
   @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 </style>

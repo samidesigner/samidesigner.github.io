@@ -1,25 +1,24 @@
 /* ==========================================================================
-   Motion layer: page curtain, tone shift, rolling buttons, grain, scroll progress and card tilt.
+   Motion layer: page curtain, tone shift, rolling buttons, scroll progress and card tilt.
    Everything here switches off for people who prefer reduced motion.
    ========================================================================== */
 
 /* ---------- Colour tokens that can animate ----------
    Registering the tokens lets the whole page fade between the light paper
    theme and the dark ink theme as you scroll into a dark section. */
-@property --paper { syntax: '<color>'; inherits: true; initial-value: #f2efe8; }
-@property --paper-2 { syntax: '<color>'; inherits: true; initial-value: #e8e4da; }
-@property --paper-3 { syntax: '<color>'; inherits: true; initial-value: #dcd7cb; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #141413; }
-@property --ink-2 { syntax: '<color>'; inherits: true; initial-value: #33322e; }
-@property --muted { syntax: '<color>'; inherits: true; initial-value: #64625b; }
-@property --line { syntax: '<color>'; inherits: true; initial-value: rgba(20, 20, 19, 0.14); }
-@property --line-strong { syntax: '<color>'; inherits: true; initial-value: rgba(20, 20, 19, 0.32); }
-@property --accent { syntax: '<color>'; inherits: true; initial-value: #2b45ff; }
+@property --paper { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --paper-2 { syntax: '<color>'; inherits: true; initial-value: #f1f1ef; }
+@property --paper-3 { syntax: '<color>'; inherits: true; initial-value: #e2e2df; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #0b0b0b; }
+@property --ink-2 { syntax: '<color>'; inherits: true; initial-value: #2b2b2a; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #686866; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: rgba(11, 11, 11, 0.14); }
+@property --line-strong { syntax: '<color>'; inherits: true; initial-value: rgba(11, 11, 11, 0.34); }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #d8320c; }
 @property --accent-ink { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 
 :root {
-  --night: #0d0d0c;
-  --lime: #c8ff2e;
+  --night: #0b0b0b;
   transition:
     --paper 800ms var(--ease-in-out),
     --paper-2 800ms var(--ease-in-out),
@@ -34,49 +33,18 @@
 }
 :root[data-tone='dark'],
 .tone-dark {
-  --paper: #0d0d0c;
-  --paper-2: #191917;
-  --paper-3: #252420;
-  --ink: #f2efe8;
-  --ink-2: #d8d4ca;
-  --muted: #a19e94;
-  --line: rgba(242, 239, 232, 0.14);
-  --line-strong: rgba(242, 239, 232, 0.34);
-  --accent: #c8ff2e;
-  --accent-ink: #0d0d0c;
+  --paper: #0b0b0b;
+  --paper-2: #191919;
+  --paper-3: #262626;
+  --ink: #ffffff;
+  --ink-2: #dcdcdc;
+  --muted: #a3a3a3;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.34);
+  --accent: #ff6a3d;
+  --accent-ink: #0b0b0b;
 }
 :root[data-tone='dark'] { color-scheme: dark; }
-
-/* ---------- Grain ---------- */
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 80;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 900ms steps(6) infinite;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-
-/* ---------- Scroll progress ---------- */
-.progress {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 2px;
-  z-index: 60;
-  background: var(--accent);
-  transform-origin: 0 50%;
-  transform: scaleX(var(--p, 0));
-  pointer-events: none;
-}
 
 /* ---------- Page transitions: a curtain wipes the new page in ---------- */
 ::view-transition-old(root) {
@@ -189,7 +157,6 @@ html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain { animation: none; }
   .sd-rise,
   .sd-zoom { animation: none !important; }
   .tilt { transform: none !important; }

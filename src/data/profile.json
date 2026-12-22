@@ -6,7 +6,7 @@
     "title": "Sami Ullah | Graphic Designer & UI/UX Designer",
     "description": "Sami Ullah is a graphic and UI/UX designer in Pakistan. Brand identities, social campaigns, print and digital design for healthcare, tech and hospitality brands.",
     "language": "en",
-    "themeColor": "#F2EFE8"
+    "themeColor": "#10263D"
   },
   "name": "Sami Ullah",
   "firstName": "Sami",
@@ -14,7 +14,7 @@
   "location": "Pakistan",
   "availability": "Taking on freelance projects and remote roles",
   "hero": {
-    "statement": "I help growing brands look *established.*",
+    "statement": "I help growing brands look established.",
     "intro": "Brand identities, social campaigns, pitch decks and app screens for startups and studios in the US, UK and Australia. Right now I design for Vitruvia Technologies and lead design at Creaeza, the studio I co-founded."
   },
   "bio": [
@@ -138,10 +138,7 @@
     "Adobe XD",
     "Canva",
     "PowerPoint",
-    "HTML & CSS",
-    "Midjourney",
-    "Adobe Firefly",
-    "Higgsfield"
+    "HTML & CSS"
   ],
   "facts": [
     {

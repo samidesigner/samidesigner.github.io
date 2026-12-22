@@ -1,156 +1,155 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
-import FeatureCard from '../components/FeatureCard.astro';
-import HeroStage from '../components/HeroStage.astro';
-import { profile, featured, url, image, pad } from '../lib/site';
+import Fly from '../components/Fly.astro';
+import { profile, projects, byId, projectImage, projectUrl, url, image } from '../lib/site';
 
-// Rhythm for selected work: one full-width piece, then a pair, and repeat.
-// Change the order of projects in projects.json and they flow into these slots.
-const slots = [
-  { variant: 'wide', sizes: '94vw', ratio: '16 / 9.6' },
-  { variant: 'half', sizes: '(min-width: 900px) 46vw, 94vw', ratio: '4 / 3' },
-  { variant: 'half', sizes: '(min-width: 900px) 46vw, 94vw', ratio: '4 / 3' },
-];
-const portrait = image('profile/portrait');
+const client = byId('vitruvia');
+const post = (n: number) => image(`projects/vitruvia/singles-${String(n).padStart(2, '0')}`);
+const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r) => r.map(post));
 ---
 <Base>
-  <HeroStage />
+  <Fly />
 
-  <section class="lede wrap" aria-label="Introduction" data-tone="light">
-    <p class="lede__text" data-reveal>{profile.hero.intro}</p>
-    <dl class="facts" data-reveal style="--d:1">
-      {profile.facts.map((f) => (
-        <div class="facts__item"><dt class="label">{f.label}</dt><dd>{f.value}</dd></div>
-      ))}
-    </dl>
+  <section class="say wrap" aria-label="Introduction">
+    <p class="say__text" data-words>{profile.hero.intro}</p>
   </section>
 
-  <section class="work wrap" id="work" aria-labelledby="work-title" data-tone="dark">
-    <header class="section-head">
-      <p class="label">Selected work</p>
-      <h2 id="work-title" class="h2 section-head__title" data-lines="flow">
-        <span class="line-mask"><span style="--i:0">Work that holds up</span></span>{" "}
-        <span class="line-mask"><span style="--i:1">in the feed, on the shelf</span></span>{" "}
-        <span class="line-mask"><span style="--i:2">and <em class="serif">on the wall.</em></span></span>
-      </h2>
-    </header>
-    <div class="work__grid">
-      {featured.map((p, i) => {
-        const s = slots[i % slots.length];
-        return <FeatureCard project={p} index={i + 1} variant={s.variant} sizes={s.sizes} ratio={s.ratio} home />;
-      })}
-    </div>
-    <div class="work__more" data-reveal>
-      <p class="label">That's the selection. The archive has every piece, filterable by discipline.</p>
-      <a class="btn" href={url('work/')} data-magnetic>Browse all work <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  {client && (
+    <section class="wall" aria-labelledby="wall-title">
+      <a class="wall__link" href={projectUrl(client)} data-cursor="Open project">
+        <div class="wall__rows" aria-hidden="true">
+          {rows.map((r, i) => (
+            <div class="wall__row" data-shift={i ? '1' : '-1'}>
+              {r.map((im) => <div class="wall__post"><Img img={im} alt="" sizes="(min-width: 900px) 22vw, 52vw" /></div>)}
+            </div>
+          ))}
+        </div>
+        <div class="wall__foot wrap">
+          <h2 id="wall-title" class="wall__title">{client.title}</h2>
+          <p class="wall__text">{client.subtitle}. All of it real client work.</p>
+        </div>
+      </a>
+    </section>
+  )}
 
-  <section class="services" aria-labelledby="services-title" data-tone="light">
-    <div class="wrap services__grid">
-      <div class="services__intro">
-        <p class="label">What I do</p>
-        <h2 id="services-title" class="h3" data-reveal>One clear idea, <em class="serif">carried through</em> every format.</h2>
-        <a class="btn btn--ghost btn--small" href={url('about/#expertise')}>Expertise and tools <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <ol class="services__list" role="list">
-        {profile.expertise.map((e, i) => (
-          <li class="services__item" data-reveal style={`--d:${i % 3}`}>
-            <span class="label">{pad(i + 1)}</span>
-            <h3 class="services__title">{e.title}</h3>
-            <p class="services__text">{e.text}</p>
+  <section class="index" id="work" aria-labelledby="index-title">
+    <div class="wrap">
+      <h2 id="index-title" class="h2 index__head">All work</h2>
+    </div>
+    <ul class="index__list" role="list">
+      {projects.map((p) => {
+        const im = projectImage(p, { src: p.homeImage || p.card || p.cover.src, alt: '' });
+        return (
+          <li class="index__item">
+            <a class="index__link wrap" href={projectUrl(p)}>
+              <h3 class="index__title">{p.title}</h3>
+              <p class="index__sub">{p.subtitle}</p>
+              <span class="index__pic" style={`background:${p.homeFill || p.accent}`}><Img img={im} alt="" sizes="(min-width: 900px) 34vw, 40vw" /></span>
+            </a>
           </li>
-        ))}
-      </ol>
-    </div>
+        );
+      })}
+    </ul>
   </section>
 
-  <section class="intro wrap" aria-labelledby="intro-title" data-tone="light">
-    <div class="intro__grid">
-      <figure class="intro__photo media" data-reveal="mask">
-        <div data-parallax="0.05" class="intro__photo-inner">
-          <Img img={portrait} alt="Sami Ullah, portrait" sizes="(min-width: 900px) 34vw, 90vw" />
-        </div>
-      </figure>
-      <div class="intro__copy">
-        <p class="label">About</p>
-        <h2 id="intro-title" class="h3" data-reveal>Computer science taught me to <em class="serif">think in systems.</em> Design is where I use it.</h2>
-        <p class="lead" data-reveal style="--d:1">{profile.bio[0]}</p>
-        <div class="intro__links" data-reveal style="--d:2">
-          <a class="btn" href={url('about/')} data-magnetic>More about me <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="arrow-link" href={url(profile.resume.file)} download><span class="link">{profile.resume.label}</span> ↓</a>
-        </div>
-      </div>
+  <section class="do" aria-labelledby="do-title">
+    <div class="wrap do__grid">
+      <h2 id="do-title" class="h2 do__head">What I can take off your desk</h2>
+      <dl class="do__list">
+        {profile.expertise.map((e) => <div class="do__item" data-reveal><dt>{e.title}</dt><dd>{e.text}</dd></div>)}
+      </dl>
+      <p class="do__more">{profile.bio[2].split('. ').slice(0, 2).join('. ')}. <a class="link" href={url('about/')}>More about me</a></p>
     </div>
   </section>
 </Base>
 
+<script>
+  // The introduction darkens word by word as it is read; the client posts slide with the scroll.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const text = document.querySelector<HTMLElement>('[data-words]');
+    if (text) {
+      const words = text.textContent!.trim().split(/\s+/);
+      text.setAttribute('aria-label', text.textContent!.trim());
+      text.setAttribute('role', 'text');
+      text.innerHTML = words.map((w) => `<span aria-hidden="true">${w}</span>`).join(' ');
+    }
+    const spans = text ? [...text.children] as HTMLElement[] : [];
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-shift]')];
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const vh = innerHeight;
+      if (text) {
+        const r = text.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) {
+          const p = (vh * 0.86 - r.top) / (r.height + vh * 0.3) * (spans.length + 6);
+          spans.forEach((s, i) => { s.style.opacity = String(Math.min(1, Math.max(0.16, (p - i) / 5))); });
+        }
+      }
+      rows.forEach((el) => {
+        const r = el.parentElement!.getBoundingClientRect();
+        if (r.top > vh || r.bottom < 0) return;
+        const p = (vh - r.top) / (vh + r.height);
+        el.style.transform = `translate3d(${(Number(el.dataset.shift) * (p - 0.5) * 34).toFixed(2)}vw,0,0)`;
+      });
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    paint();
+  }
+</script>
+
 <style>
-  /* ---------- Introduction ---------- */
-  .lede { padding-top: var(--space-xl); }
-  .lede__text { font-size: var(--step-3); font-weight: 500; line-height: 1.16; letter-spacing: -0.03em; max-width: 34ch; text-wrap: pretty; }
-  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--space-l); padding-top: 1.1rem; border-top: 1px solid var(--line); }
-  .facts__item dd { margin-top: 0.3rem; font-size: 0.98rem; line-height: 1.35; }
+  .say { padding-block: clamp(7rem, 24svh, 15rem) clamp(7rem, 22svh, 14rem); }
+  /* The introduction rises into the daylight at the end of the flight. */
+  :global(.fly.is-live) ~ .say { position: relative; z-index: 2; margin-top: -62svh; }
+  .say__text { font-size: clamp(1.9rem, 1rem + 3.9vw, 5.4rem); font-weight: 700; letter-spacing: -0.042em; line-height: 1.02; max-width: 21ch; max-width: min(100%, 25ch); }
 
-  /* ---------- Section heads ---------- */
-  .section-head {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    row-gap: 1rem;
-    align-items: end;
-    padding-block: var(--space-2xl) var(--space-l);
+  .wall { background: #dfe7ef; color: #0f1d5c; overflow: hidden; }
+  .wall__link { display: block; padding-block: clamp(3rem, 7vw, 7rem) clamp(2.5rem, 5vw, 5rem); }
+  .wall__rows { display: grid; gap: clamp(0.75rem, 1.4vw, 1.5rem); transform: rotate(-4deg) scale(1.06); }
+  .wall__row { display: flex; gap: clamp(0.75rem, 1.4vw, 1.5rem); width: max-content; margin-left: -34vw; will-change: transform; }
+  .wall__row:nth-child(2) { margin-left: -46vw; }
+  .wall__post { width: clamp(11.5rem, 22vw, 25rem); aspect-ratio: 4 / 5; background: #fff; overflow: hidden; }
+  .wall__post :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .wall__foot { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding-top: clamp(4rem, 8vw, 8rem); }
+  .wall__title { font-size: clamp(2.6rem, 7.6vw, 9rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.86; max-width: 9ch; }
+  .wall__text { max-width: 26ch; font-size: var(--step-1); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+
+  .index { padding-top: clamp(6rem, 11vw, 12rem); }
+  .index__head { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
+  .index__item { border-top: 1.5px solid var(--ink); }
+  .index__item:last-child { border-bottom: 1.5px solid var(--ink); }
+  .index__link { position: relative; display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); column-gap: var(--gutter); align-items: center; min-height: clamp(5.5rem, 8.2vw, 9rem); padding-block: 1rem; }
+  .index__title { position: relative; z-index: 2; font-size: clamp(1.75rem, 4vw, 4.8rem); font-weight: 780; font-stretch: 88%; letter-spacing: -0.045em; line-height: 0.9; transition: font-stretch 520ms var(--ease-out), translate 520ms var(--ease-out); }
+  .index__sub { font-size: var(--step-0); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; max-width: 27ch; }
+  .index__pic { overflow: hidden; }
+  .index__pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (hover: hover) and (min-width: 901px) {
+    .index__pic { position: absolute; z-index: 1; right: var(--margin); top: 50%; width: min(27vw, 32rem); aspect-ratio: 3 / 2; translate: 0 -50%; scale: 0.36; transform-origin: 100% 50%; transition: rotate 620ms var(--ease-out), scale 620ms var(--ease-out); pointer-events: none; }
+    .index__link:hover, .index__link:focus-visible { z-index: 5; }
+    .index__link:hover .index__pic, .index__link:focus-visible .index__pic { rotate: 3deg; scale: 1; }
+    .index__link:hover .index__title, .index__link:focus-visible .index__title { font-stretch: 118%; translate: 0.12em 0; }
+    .index__list:hover .index__link:not(:hover) { opacity: 0.32; }
+    .index__link { transition: opacity 260ms; }
   }
-  .section-head > .label { grid-column: 1 / span 3; align-self: start; padding-top: 0.6rem; }
-  .section-head__title { grid-column: 4 / span 7; }
-  .work__more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: var(--space-xl); padding-top: 1.25rem; border-top: 1px solid var(--line); }
-
-  /* ---------- Selected work ---------- */
-  .work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 2rem + 4vw, 6.5rem) var(--gutter); }
-  .work__grid :global(.feature--wide) { grid-column: 1 / -1; }
-
-  /* ---------- Services ---------- */
-  .services { margin-top: var(--space-2xl); background: var(--paper-2); padding-block: var(--space-xl); }
-  .services__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); }
-  .services__intro { grid-column: 1 / span 4; display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
-  .services__intro .h3 { max-width: 13ch; }
-  .services__list { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--gutter); }
-  .services__item { position: relative; display: grid; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--line-strong); }
-  .services__item::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 700ms var(--ease-out); }
-  .services__item:hover::before { transform: scaleX(1); }
-  .services__item .label { transition: color 300ms; }
-  .services__item:hover .label { color: var(--accent); }
-  .services__title { transition: transform 600ms var(--ease-out); }
-  .services__item:hover .services__title { transform: translateX(0.4rem); }
-  .services__title { font-size: var(--step-1); font-weight: 550; letter-spacing: -0.02em; }
-  .services__text { color: var(--muted); font-size: 0.98rem; }
-
-  /* ---------- About teaser ---------- */
-  .intro { padding-top: var(--space-2xl); }
-  .intro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-l); align-items: center; }
-  .intro__photo { grid-column: 1 / span 5; aspect-ratio: 4 / 5; border-radius: var(--radius); }
-  .intro__photo-inner { position: absolute; inset: -6% 0; }
-  .intro__photo-inner :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .intro__copy { grid-column: 7 / span 6; display: grid; gap: var(--space-m); justify-items: start; }
-  .intro__copy .h3 { max-width: 18ch; }
-  .intro__links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
-
-  @media (max-width: 1100px) {
-    .section-head__title { grid-column: 1 / span 10; }
-    .section-head > .label { grid-column: 1 / -1; }
-    .services__intro { grid-column: 1 / -1; }
-    .services__list { grid-column: 1 / -1; }
+  @media (hover: none), (max-width: 900px) {
+    .index__link { grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 32vw, 15rem); row-gap: 0.4rem; padding-block: 1.1rem; }
+    .index__pic { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 4 / 3; }
+    .index__title { align-self: end; }
+    .index__sub { align-self: start; font-size: 0.98rem; }
   }
-  @media (max-width: 900px) {
-    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
-    .work__grid { grid-template-columns: minmax(0, 1fr); }
-    .section-head__title { grid-column: 1 / -1; }
-    .intro__photo { grid-column: 1 / span 8; }
-    .intro__copy { grid-column: 1 / -1; }
-  }
-  @media (max-width: 560px) {
-    .services__list { grid-template-columns: 1fr; }
-    .intro__photo { grid-column: 1 / span 10; }
-  }
+
+  .do { padding-block: clamp(6rem, 12vw, 13rem) clamp(5rem, 9vw, 10rem); }
+  .do__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(2.5rem, 4vw, 4.5rem); }
+  .do__head { grid-column: 1 / span 5; max-width: 9ch; }
+  .do__list { grid-column: 6 / -1; display: grid; gap: clamp(1.6rem, 2.4vw, 2.6rem); }
+  .do__item { display: grid; gap: 0.35rem; }
+  .do__item dt { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  .do__item dd { font-size: var(--step-0); line-height: 1.45; max-width: 52ch; color: var(--muted); }
+  .do__more { grid-column: 6 / -1; font-size: var(--step-1); font-weight: 500; line-height: 1.4; letter-spacing: -0.015em; max-width: 40ch; }
+  @media (max-width: 900px) { .do__head, .do__list, .do__more { grid-column: 1 / -1; } .do__head { max-width: none; } }
 </style>

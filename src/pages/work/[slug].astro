@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
-import { projects, projectImage, projectUrl, url, pad, largest, byId, type Project } from '../../lib/site';
+import { projects, projectImage, projectUrl, url, largest, byId, type Project } from '../../lib/site';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
@@ -58,15 +58,18 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   jsonld={[creativeWork, crumbs]}
 >
   <article class="project" style={`--accent-bg:${p.accent}`}>
-    <header class="project__head wrap">
+    <header class:list={['project__head', { 'is-dark': isDark }]} data-project-head={isDark ? 'dark' : 'light'}>
+      <script is:inline set:html={`document.documentElement.dataset.hero='${isDark ? 'dark' : 'light'}'`} />
+      <div class="wrap">
       <nav class="project__crumbs label" aria-label="Breadcrumb">
         <a class="arrow-link" href={url('work/')} data-back><span aria-hidden="true">←</span> <span class="link">All work</span></a>
         <span>{p.year}</span>
       </nav>
-      <h1 class="h1 project__title" data-lines>
+      <h1 class:list={['h1', 'project__title', { 'is-long': p.title.length > 10 }]} data-lines>
         <span class="line-mask"><span style="--i:0">{p.title}</span></span>
       </h1>
       <p class="project__subtitle" data-reveal style="--d:2">{p.subtitle}</p>
+      </div>
     </header>
 
     <figure class:list={['project__hero', p.coverFull ? 'project__hero--full' : 'wrap']}>
@@ -189,7 +192,7 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     <a class="next__link" href={projectUrl(next)} data-cursor="Next">
       <p class="label">Next project</p>
       <div class="next__grid">
-        <h2 class="next__title">{next.title}<span class="next__arrow" aria-hidden="true">→</span></h2>
+        <h2 class="next__title">{next.title}</h2>
         <div class="next__media" style={`--accent-bg:${next.accent}`}>
           <Img img={nextImg} alt="" sizes="(min-width: 900px) 40vw, 94vw" vt={`vt-${next.id}`} />
         </div>
@@ -210,6 +213,12 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
 </Base>
 
 <script>
+  // The header bar stays clear over the coloured title, then gets its own background.
+  const head = document.querySelector<HTMLElement>('[data-project-head]');
+  if (head) new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) document.documentElement.dataset.hero = head.dataset.projectHead; else delete document.documentElement.dataset.hero;
+  }, { rootMargin: '-70px 0px 0px' }).observe(head);
+
   // Short silent films play by themselves while they are on screen, with a pause button.
   // Without JavaScript, or with reduced motion, they keep the normal video controls.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -240,13 +249,16 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
 </script>
 
 <style>
-  .project__head { padding-top: clamp(7rem, 5rem + 5vw, 10rem); }
-  .project__crumbs { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: var(--space-l); }
-  .project__crumbs a { color: var(--ink); }
-  .project__title { font-size: var(--step-5); max-width: 16ch; }
-  .project__subtitle { margin-top: var(--space-s); font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.15; color: var(--muted); max-width: 32ch; }
+  .project__head { padding: clamp(7rem, 5rem + 4vw, 9.5rem) 0 clamp(1.5rem, 2.6vw, 2.8rem); background: var(--accent-bg); color: #0b0b0b; }
+  .project__head.is-dark { color: #fff; }
+  .project__crumbs { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: clamp(3rem, 9vw, 9rem); color: inherit; }
+  .project__crumbs a { color: inherit; }
+  .project__title { font-size: clamp(3.1rem, 12.5vw, 15rem); line-height: 0.82; margin-left: -0.04em; overflow-wrap: break-word; }
+  .project__title.is-long { font-size: clamp(2.7rem, 7.6vw, 9rem); line-height: 0.88; max-width: 14ch; }
+  .project__subtitle { margin-top: 1.3rem; font-size: var(--step-2); font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; max-width: 32ch; }
 
-  .project__hero { margin-top: var(--space-l); }
+  .project__hero { margin-top: 0; }
+  .project__hero.wrap { max-width: none; padding-bottom: clamp(1.5rem, 4vw, 4rem); background: var(--accent-bg); }
   .project__hero-media {
     overflow: hidden;
     border-radius: var(--radius);
@@ -263,14 +275,14 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   .block--full .gallery__link:focus-visible { outline-offset: -6px; }
   .block--full.block--bare { padding-top: 0; }
   .block--text + .block--full.block--bare { padding-top: var(--space-xl); }
-  .film { margin: 0; background: var(--film-bg, #0d0d0c); padding-block: clamp(0px, 5vw, 6rem); }
+  .film { margin: 0; background: var(--film-bg, #0b0b0b); padding-block: clamp(0px, 5vw, 6rem); }
   .film__frame { position: relative; width: min(100%, calc(80svh * (var(--ratio)))); margin-inline: auto; }
-  .film__frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); background: var(--film-bg, #0d0d0c); }
+  .film__frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); background: var(--film-bg, #0b0b0b); }
   .film__toggle {
     position: absolute; right: 1rem; bottom: 1rem;
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     display: grid; place-items: center;
-    background: rgba(20, 20, 19, 0.72); color: #fff;
+    background: rgba(11, 11, 11, 0.72); color: #fff;
     transition: background-color var(--t-micro);
   }
   .film__toggle[hidden] { display: none; }
@@ -286,9 +298,8 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     row-gap: var(--space-l);
     padding-block: var(--space-xl) var(--space-l);
   }
-  .project__summary { grid-column: 1 / span 6; font-size: var(--step-2); line-height: 1.22; letter-spacing: -0.025em; font-weight: 450; }
-  .project__facts { grid-column: 8 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem var(--gutter); align-content: start; }
-  .project__facts div { padding-top: 0.75rem; border-top: 1px solid var(--line); }
+  .project__summary { grid-column: 1 / span 7; font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.038em; font-weight: 650; }
+  .project__facts { grid-column: 9 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem var(--gutter); align-content: start; }
   .project__facts .wide { grid-column: 1 / -1; }
   .project__facts dd { margin-top: 0.3rem; line-height: 1.4; }
 
@@ -309,20 +320,20 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
 
   .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--gutter); }
   .palette__chip { display: grid; gap: 0.35rem; }
-  .palette__swatch { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--c); box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.08); transition: transform 600ms var(--ease-out); }
+  .palette__swatch { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--c); box-shadow: inset 0 0 0 1px rgba(11, 11, 11, 0.08); transition: transform 600ms var(--ease-out); }
   .palette__chip:hover .palette__swatch { transform: translateY(-6px); }
   .palette__name { font-size: var(--step-1); letter-spacing: -0.01em; margin-top: 0.5rem; }
   .palette__hex { color: var(--muted); }
   .palette__note { color: var(--ink-2); font-size: var(--step--1, 0.9rem); line-height: 1.4; }
-  .statement { margin: 0; padding: var(--space-l) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .statement__text { font-family: var(--font-serif, 'Instrument Serif', serif); font-style: italic; font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 22ch; }
+  .statement { margin: 0; padding: var(--space-l) 0; }
+  .statement__text { font-size: clamp(2.2rem, 6vw, 6.4rem); font-weight: 780; font-stretch: 100%; line-height: 0.94; letter-spacing: -0.045em; max-width: 18ch; }
   .gallery { display: grid; gap: var(--gutter); }
   .gallery__link { display: block; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--paper-2); }
   .gallery__link::after {
     content: '';
     position: absolute;
     inset: 0;
-    box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(11, 11, 11, 0.06);
     border-radius: inherit;
     pointer-events: none;
   }
@@ -346,24 +357,22 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   .gallery--row .gallery__item { scroll-snap-align: start; }
   .gallery--row:focus-visible { outline-offset: 6px; }
 
-  .video video { width: 100%; height: auto; border-radius: var(--radius); background: #0d0d0c; }
+  .video video { width: 100%; height: auto; border-radius: var(--radius); background: #0b0b0b; }
 
   .project__count { padding-top: var(--space-l); }
 
   .next { margin-top: var(--space-2xl); }
-  .next__link { display: block; padding-top: var(--space-m); border-top: 1px solid var(--line-strong); }
+  .next__link { display: block; }
   .next__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-top: var(--space-m); }
   .next__title {
     grid-column: 1 / span 7;
-    font-size: var(--step-5);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 0.92;
+    font-size: clamp(3rem, 9.4vw, 11rem);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.05em;
+    line-height: 0.86;
     transition: color 400ms;
   }
-  .next__arrow { display: inline-block; margin-left: 0.15em; color: var(--accent); transition: transform 600ms var(--ease-out); }
-  .next__link:hover .next__arrow { transform: translateX(0.18em); }
-  .next__link:hover .next__title { color: var(--ink-2); }
   .next__media { grid-column: 8 / -1; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--accent-bg); }
   .next__media :global(img) { width: 100%; height: 100%; object-fit: contain; transition: transform 1000ms var(--ease-out); }
   .next__link:hover .next__media :global(img) { transform: scale(1.04); }

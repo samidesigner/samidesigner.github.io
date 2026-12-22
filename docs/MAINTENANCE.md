@@ -87,7 +87,7 @@ Hidden projects: set `"published": false` to take a project off the site without
 ## 3. Reorder, feature or hide projects
 
 - **Order:** change the `order` numbers, or use the ↑ ↓ arrows in the Portfolio Manager.
-- **Home page:** `"featured": true` or `false`. Featured projects follow a rhythm of three: one full-width piece, then a pair. Three, six or nine projects fill it exactly. Add `"homeImage": "slide-06"` to show a different picture there than on the Work page, or `"homeFill": "#dfe7ef"` to show the whole cover on that background colour instead of cropping it.
+- **Home page:** every published project is listed there in `order`. Add `"homeImage": "slide-06"` to show a different picture in that list than on the Work page. `"featured": true` only decides which projects the "page not found" page suggests.
 - **Hide without deleting:** `"published": false`.
 
 ---
@@ -107,8 +107,8 @@ Everything is in `src/data/profile.json`:
 - `contact.whatsapp`: add your number in international format (for example `+923001234567`) to show a WhatsApp link. Leave it `""` to hide it.
 - `social`: LinkedIn, Behance… Add Instagram the same way: `{ "label": "Instagram", "url": "https://instagram.com/yourname" }`. Links with an empty URL are hidden.
 - `availability`: the line with the green dot.
-- `hero`: the statement on the opening screen and the introduction under it. Words between `*stars*` appear in the italic accent.
-- **Opening screen:** the name stands behind the work. Each scene is two pictures in `assets/hero/`: `<project>-back` (the full scene) and `<project>-front` (the object cut out, with a transparent background). `src/data/hero.json` holds their order, positions and colours: `name` is the colour of the name, `ink` the colour of the caption, and `tone` is `dark` when the menu should turn light. To drop a scene, delete its entry. A new scene needs a new cut-out, so ask for help with that one.
+- `hero`: the statement on the opening screen and the introduction that follows it.
+- **Opening screen:** a camera flight through five projects. Each scene is one picture in `public/fly/` (`<project>-l.webp`, a smaller `-s.webp` for phones, and `-d.webp`, a depth map for the slight movement with the pointer). `src/data/fly.json` holds the order, the framing on wide and tall screens, and the opening the camera flies through, in pixels of the picture. The drawing itself is in `src/scripts/fly.ts`. Browsers without WebGL 2, and visitors who prefer reduced motion, see the same pictures one after another. A new scene needs a picture with an opening in it, so ask for help with that one.
 - `bio`, `approach`, `expertise`, `tools`, `experience`, `education`: the About page.
 - `site.title`, `site.description`: what Google and LinkedIn show.
 

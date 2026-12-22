@@ -1,0 +1,118 @@
+---
+// The opening of the home page: one camera flight through five projects.
+// The engine is src/scripts/fly.ts, the positions are in src/data/fly.json.
+import data from '../data/fly.json';
+import { profile, byId, projectUrl, url } from '../lib/site';
+const scenes = data.map((s) => ({ ...s, p: byId(s.project)! })).filter((s) => s.p);
+const letters = (t: string) => [...t];
+---
+<section class="fly" data-fly={JSON.stringify(scenes.map(({ p, ...s }) => s))} data-base={url('fly/')} aria-label="Selected projects" style={`--n:${scenes.length}`}>
+  <div class="fly__view">
+    <canvas aria-hidden="true" data-cursor="Open"></canvas>
+    {scenes.map((s, i) => (
+      <div class:list={['fly__scene', `is-${s.tone}`, { 'fly__scene--first': i === 0 }]} data-cap>
+        <img class="fly__still" src={url(`fly/${s.project}-l.webp`)} width={s.w} height={s.h} alt={s.p.cover.alt} loading="lazy" decoding="async" />
+        {i === 0 ? (
+          <div class="fly__words">
+            <h1 class="fly__claim">
+              {profile.hero.statement.replace(/\*/g, '').split(' ').map((w, k) => <Fragment><span class="fly__word"><span style={`--i:${k}`}>{w}</span></span>{' '}</Fragment>)}
+              <span class="sr-only">{profile.name}, {profile.role}.</span>
+            </h1>
+            <p class="fly__sub">{profile.role}. Scroll to fly through the work.</p>
+            <a class="sr-only" href={projectUrl(s.p)} data-open>{s.p.title}: {s.p.subtitle}</a>
+          </div>
+        ) : (
+          <a class="fly__words" href={projectUrl(s.p)} data-open>
+            <h2 class="fly__title" aria-label={s.p.title}>{letters(s.p.title).map((l, k) => <span aria-hidden="true" style={`--i:${k}`}>{l === ' ' ? '\u00a0' : l}</span>)}</h2>
+            <p class="fly__sub">{s.p.subtitle}<span class="fly__open">Open project</span></p>
+          </a>
+        )}
+      </div>
+    ))}
+    <nav class="fly__nav" aria-label="Jump to a project">
+      {scenes.map((s, i) => <button type="button" data-tab aria-current={i === 0 ? 'true' : undefined}>{s.p.title}</button>)}
+      <a href="#work">All work</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  import { initFly } from '../scripts/fly';
+  const el = document.querySelector<HTMLElement>('.fly');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.classList.add('is-live');
+    if (!initFly(el)) el.classList.remove('is-live');
+  }
+</script>
+
+<style>
+  .fly { position: relative; color: #fff; background: #10263d; }
+  .fly__view { position: relative; }
+  canvas { display: none; }
+  .fly__nav { display: none; }
+
+  /* Without the flight: the same five pictures, one screen each. */
+  .fly__scene { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+  .fly__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+  .fly__words { position: relative; display: block; padding: 0 var(--margin) clamp(1.4rem, 3.8svh, 2.3rem); max-width: 100%; }
+  .fly__scene--first .fly__words { padding-bottom: clamp(1.6rem, 5svh, 3rem); }
+  .fly__scene--first .fly__sub { max-width: 19ch; }
+  .is-light.fly__scene--first { color: #0b0b0b; }
+
+  .fly__claim { font-size: clamp(2.55rem, min(4.7vw, 8.6svh), 6.2rem); font-weight: 750; font-stretch: 88%; line-height: 0.93; letter-spacing: -0.035em; max-width: 8.4ch; text-wrap: balance; }
+  .fly__word { display: inline-block; overflow: hidden; padding: 0.04em 0.05em 0.14em 0; margin: -0.04em -0.05em -0.14em 0; }
+  .fly__word > span { display: inline-block; }
+  .fly__title { font-size: clamp(1.9rem, 1.3rem + 1.5vw, 3.1rem); font-weight: 780; font-stretch: 100%; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+  .fly__title span { display: inline-block; }
+  .fly__title + .fly__sub { margin-top: 0.4rem; font-size: 1.05rem; }
+  .fly__sub { margin-top: 1.1rem; font-size: clamp(1.02rem, 0.9rem + 0.4vw, 1.3rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+  .fly__open { margin-left: 0.9em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; white-space: nowrap; }
+
+  /* With the flight: one sticky screen, everything layered over the canvas. */
+  .fly.is-live { height: calc(var(--n) * 135svh + 100svh); }
+  .is-live .fly__view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .is-live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms linear; }
+  .is-live.is-ready canvas { opacity: 1; }
+  .is-live .fly__still { display: none; }
+  .is-live .fly__scene { position: absolute; inset: auto 0 0; min-height: 0; overflow: visible; pointer-events: none; visibility: hidden; transition: visibility 0s 500ms; }
+  .is-live .fly__scene.is-on { visibility: visible; transition: none; }
+  .is-live .fly__scene.is-on a { pointer-events: auto; }
+  .is-live .fly__scene:not(.fly__scene--first)::before { content: ''; position: absolute; inset: -6rem 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); opacity: 0; transition: opacity 500ms; pointer-events: none; }
+  .is-live .fly__scene.is-on::before { opacity: calc(1 - var(--gone, 0)); }
+  .is-live .fly__words { opacity: calc(1 - var(--gone, 0) * 1.25); transform: translate3d(0, calc(var(--gone, 0) * -9svh), 0) scale(calc(1 + var(--gone, 0) * 0.16)); transform-origin: 0 100%; will-change: transform, opacity; }
+
+  .is-live .fly__title span { transform: translate3d(0, 0.55em, 0) scaleY(1.7); transform-origin: 50% 100%; font-stretch: 75%; opacity: 0; transition: transform 380ms cubic-bezier(0.5, 0, 0.9, 0.5), opacity 260ms linear, font-stretch 380ms; }
+  .is-live .is-on .fly__title span { transform: none; font-stretch: 100%; opacity: 1; transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms linear, font-stretch 1100ms cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 42ms); }
+  .is-live .fly__word > span { transform: translate3d(0, 112%, 0); transition: transform 400ms cubic-bezier(0.5, 0, 0.9, 0.5); }
+  .is-live .is-on .fly__word > span { transform: none; transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 70ms); }
+  .is-live .fly__sub { opacity: 0; transform: translateY(12px); transition: opacity 250ms, transform 250ms; }
+  .is-live .is-on .fly__sub { opacity: 1; transform: none; transition: opacity 600ms 380ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 380ms; }
+
+  .is-live .fly__nav { position: absolute; z-index: 3; right: var(--margin); bottom: clamp(1.1rem, 3.4svh, 2rem); display: flex; align-items: center; gap: clamp(0.9rem, 1.5vw, 1.7rem); font-size: 0.95rem; font-weight: 550; transition: color 400ms, opacity 300ms, visibility 300ms; }
+  .is-leaving .fly__nav { opacity: 0; visibility: hidden; }
+  .fly__nav > * { padding: 0.6rem 0; opacity: 0.68; transition: opacity 250ms; }
+  .fly__nav > *:hover, .fly__nav [aria-current] { opacity: 1; }
+  .fly__nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+  .fly[data-foot='light'] .fly__nav { color: #0b0b0b; }
+
+  @media (max-width: 1100px) {
+    .fly__nav button { display: none; }
+    .fly__nav a { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+  }
+  /* Upright screens: the statement sits in the free wall above the rock. */
+  @media (max-width: 760px), (max-aspect-ratio: 1 / 1) {
+    .fly__scene--first .fly__words, .is-live .fly__scene--first .fly__words { height: 100svh; padding-top: 5.6rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .fly__claim { max-width: 9ch; font-size: clamp(2.55rem, 8.4vw, 5rem); }
+    .fly__scene--first .fly__sub { max-width: none; }
+  }
+  @media (max-width: 760px) and (orientation: portrait) {
+    .is-live .fly__nav { left: var(--margin); right: auto; }
+    .fly__open { display: block; margin: 0.35rem 0 0; }
+    .fly__words, .fly__scene--first .fly__words { padding-bottom: 4.4rem; }
+  }
+  @media (max-height: 460px) and (orientation: landscape) {
+    .fly__claim { font-size: 1.95rem; }
+    .fly__scene--first .fly__words, .is-live .fly__scene--first .fly__words { height: auto; padding-top: 0; display: block; padding-bottom: 1.2rem; }
+    .fly__scene--first .fly__sub { font-size: 0.9rem; max-width: 19ch; margin-top: 0.6rem; }
+  }
+</style>

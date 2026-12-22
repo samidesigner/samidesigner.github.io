@@ -122,44 +122,26 @@ function initMagnetic() {
   });
 }
 
-/* ---------- Custom cursor: dot, trailing ring, and a label over projects ---------- */
+/* ---------- A small label follows the pointer over projects ---------- */
 function initCursor() {
   const cursor = document.querySelector<HTMLElement>('[data-cursor-el]');
   const label = cursor?.querySelector<HTMLElement>('[data-cursor-label]');
-  const dot = cursor?.querySelector<HTMLElement>('[data-cursor-dot]');
-  const ring = cursor?.querySelector<HTMLElement>('[data-cursor-ring]');
-  if (!cursor || !label || !dot || !ring || !finePointer || reduceMotion) return;
-  document.documentElement.classList.add('has-cursor');
-  let x = -200, y = -200, rx = x, ry = y, lx = x, ly = y, raf = 0, active = false;
+  if (!cursor || !label || !finePointer || reduceMotion) return;
+  let x = 0, y = 0, lx = 0, ly = 0, raf = 0, on = false;
   const loop = () => {
-    rx += (x - rx) * 0.2;
-    ry += (y - ry) * 0.2;
-    lx += (x - lx) * 0.14;
-    ly += (y - ly) * 0.14;
-    dot.style.translate = `${x}px ${y}px`;
-    ring.style.translate = `${rx.toFixed(1)}px ${ry.toFixed(1)}px`;
-    label.style.translate = `${lx.toFixed(1)}px ${ly.toFixed(1)}px`;
-    raf = Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(x - lx) + Math.abs(y - ly) > 0.4 ? requestAnimationFrame(loop) : 0;
+    lx += (x - lx) * 0.22; ly += (y - ly) * 0.22;
+    cursor.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
+    raf = Math.abs(x - lx) + Math.abs(y - ly) > 0.3 ? requestAnimationFrame(loop) : 0;
   };
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    x = e.clientX;
-    y = e.clientY;
-    cursor.classList.remove('is-hidden');
-    const el = e.target as HTMLElement;
-    const t = el.closest<HTMLElement>('[data-cursor]');
-    const on = !!t;
-    if (on) label.textContent = t!.dataset.cursor || 'View';
-    if (on !== active) {
-      active = on;
-      cursor.classList.toggle('is-on', on);
-    }
-    cursor.classList.toggle('is-link', !on && !!el.closest('a, button, [role="button"], label, select'));
+    x = e.clientX; y = e.clientY;
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor]');
+    if (t) label.textContent = t.dataset.cursor || 'View';
+    if (!!t !== on) { on = !!t; cursor.classList.toggle('is-on', on); if (on) { lx = x; ly = y; } }
     if (!raf) raf = requestAnimationFrame(loop);
   }, { passive: true });
-  window.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-  window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-  document.addEventListener('pointerleave', () => { active = false; cursor.classList.remove('is-on'); cursor.classList.add('is-hidden'); });
+  document.addEventListener('pointerleave', () => { on = false; cursor.classList.remove('is-on'); });
 }
 
 /* ---------- Subtle parallax ---------- */

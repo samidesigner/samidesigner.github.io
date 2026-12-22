@@ -1,17 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
-import { projects, categoriesInUse, projectImage, projectUrl, slugify, pad, largest } from '../../lib/site';
+import { projects, categoriesInUse, projectImage, projectUrl, slugify, largest } from '../../lib/site';
 
 const cats = categoriesInUse();
 const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.images?.length || 0), 0), 0);
 ---
 <Base title="Work" description="Brand identity, social media campaigns, print and UI/UX projects by Sami Ullah, graphic designer in Pakistan.">
-  <section class="archive wrap" data-archive data-view="grid" aria-labelledby="archive-title">
+  <section class="archive wrap" data-archive data-view="grid" data-pick="all" aria-labelledby="archive-title">
     <header class="archive__head">
-      <p class="label">Index</p>
       <h1 id="archive-title" class="h1" data-lines>
-        <span class="line-mask"><span style="--i:0">Work <sup class="archive__count" data-count>{pad(projects.length)}</sup></span></span>
+        <span class="line-mask"><span style="--i:0">Work</span></span>
       </h1>
       <p class="lead archive__lead" data-reveal style="--d:2">
         {projects.length} projects and {total} pieces: brand identities, campaign systems, print and UI.
@@ -50,7 +49,6 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
                 <Img img={img} alt={img.alt} sizes="(min-width: 1100px) 46vw, (min-width: 700px) 46vw, 94vw" vt={`vt-${p.id}`} eager={i < 2} />
               </div>
               <div class="item__meta">
-                <span class="label item__num">{pad(i + 1)}</span>
                 <h2 class="item__title">{p.title}</h2>
                 <p class="item__sub">{p.subtitle}</p>
                 <p class="label item__cats">{p.categories.join(', ')}</p>
@@ -76,9 +74,7 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
     align-items: end;
     row-gap: 1rem;
   }
-  .archive__head > .label { grid-column: 1 / -1; }
-  .archive__head .h1 { grid-column: 1 / span 7; font-size: var(--step-6); }
-  .archive__count { font-size: 0.24em; vertical-align: top; position: relative; top: 0.5em; margin-left: 0.15em; font-family: var(--font-mono); letter-spacing: 0; font-weight: 400; color: var(--accent); }
+  .archive__head .h1 { grid-column: 1 / span 7; font-size: clamp(4.5rem, 17vw, 20rem); margin-left: -0.04em; }
   .archive__lead { grid-column: 9 / span 4; padding-bottom: 0.6rem; }
 
   .archive__tools {
@@ -97,24 +93,25 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
     border-bottom: 1px solid var(--line);
   }
   :global(.site-header:not(.is-hidden)) ~ :global(main) .archive__tools { top: 4.5rem; }
-  .filters { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -0.25rem; padding: 0.25rem; }
+  .filters { display: flex; gap: clamp(1rem, 1.7vw, 1.8rem); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -0.25rem; padding: 0.25rem; }
   .filters::-webkit-scrollbar { display: none; }
   .chip {
     flex: none;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 2.5rem;
-    padding: 0.5rem 0.95rem;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1px var(--line-strong);
-    font-size: 0.95rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0;
+    font-size: 1.02rem;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    color: var(--muted);
     white-space: nowrap;
     transition: background-color var(--t-micro), color var(--t-micro), box-shadow var(--t-micro);
   }
-  .chip:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-  .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: none; }
-  .chip__n { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.6; }
+  .chip:hover { color: var(--ink); }
+  .chip[aria-pressed='true'] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+  .chip__n { display: none; }
   .views { display: flex; gap: 0.25rem; flex: none; }
   .view-btn {
     display: inline-flex; align-items: center; gap: 0.45rem;
@@ -133,35 +130,34 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
     margin-top: var(--space-l);
   }
   .item[hidden] { display: none; }
-  .item:nth-child(even) { margin-top: var(--space-xl); }
+  /* Unfiltered, the page breathes: one picture across, then a pair. */
+  [data-pick='all'][data-view='grid'] .item:nth-child(3n + 1) { grid-column: 1 / -1; }
   .item__link { display: block; }
   .item__media { overflow: hidden; border-radius: var(--radius); background: var(--accent-bg); }
   .item__media :global(img) { width: 100%; height: auto; transition: transform 1000ms var(--ease-out); }
   .item__link:hover .item__media :global(img) { transform: scale(1.035); }
   .item__meta {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto;
     column-gap: 1rem;
     padding-top: 0.9rem;
   }
-  .item__num { grid-row: 1 / span 2; padding-top: 0.35rem; }
-  .item__title { font-size: var(--step-2); font-weight: 550; letter-spacing: -0.03em; line-height: 1.1; }
-  .item__sub { grid-column: 2; color: var(--muted); }
-  .item__cats { grid-column: 2; margin-top: 0.4rem; }
+  .item__title { font-size: var(--step-3); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+  .item__sub { grid-column: 1; margin-top: 0.35rem; color: var(--muted); }
+  .item__cats { display: none; }
   .item__type { display: none; }
-  .item__year { grid-column: 3; grid-row: 1; padding-top: 0.35rem; }
+  .item__year { grid-column: 2; grid-row: 1; align-self: end; }
 
   /* List view */
   [data-view='list'] .items { grid-template-columns: 1fr; row-gap: 0; border-top: 1px solid var(--line-strong); }
   [data-view='list'] .item { margin-top: 0 !important; border-bottom: 1px solid var(--line-strong); }
   [data-view='list'] .item__media { display: none; }
   [data-view='list'] .item__meta {
-    grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 4fr) minmax(0, 2fr) 4rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 2fr) 4rem;
     align-items: baseline;
     padding-block: 1.4rem;
     transition: padding 400ms var(--ease-out), color 300ms;
   }
-  [data-view='list'] .item__num { grid-row: auto; }
   [data-view='list'] .item__title { grid-column: auto; }
   [data-view='list'] .item__sub { grid-column: auto; }
   [data-view='list'] .item__cats { display: none; }
@@ -191,14 +187,13 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
 
   @media (max-width: 900px) {
     .archive__head .h1, .archive__lead { grid-column: 1 / -1; }
-    [data-view='list'] .item__meta { grid-template-columns: 2.5rem minmax(0, 1fr) auto; row-gap: 0.25rem; }
-    [data-view='list'] .item__sub { grid-column: 2; }
-    [data-view='list'] .item__type { grid-column: 2; }
-    [data-view='list'] .item__year { grid-column: 3; grid-row: 1; }
+    [data-view='list'] .item__meta { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.25rem; }
+    [data-view='list'] .item__sub { grid-column: 1; }
+    [data-view='list'] .item__type { grid-column: 1; }
+    [data-view='list'] .item__year { grid-column: 2; grid-row: 1; }
   }
   @media (max-width: 700px) {
     .items { grid-template-columns: 1fr; }
-    .item:nth-child(even) { margin-top: 0; }
     .views span { display: none; }
     .archive__tools { align-items: flex-start; }
   }
