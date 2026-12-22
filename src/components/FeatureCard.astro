@@ -1,13 +1,13 @@
 ---
 import Img from './Img.astro';
 import { type Project, projectImage, projectUrl, pad } from '../lib/site';
-interface Props { project: Project; index: number; variant: string; sizes: string; ratio?: string; eager?: boolean }
-const { project: p, index, variant, sizes, ratio, eager = false } = Astro.props;
-const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
+interface Props { project: Project; index: number; variant: string; sizes: string; ratio?: string; eager?: boolean; home?: boolean }
+const { project: p, index, variant, sizes, ratio, eager = false, home = false } = Astro.props;
+const img = projectImage(p, { src: (home && p.homeImage) || p.card || p.cover.src, alt: p.cover.alt });
 ---
-<article class:list={['feature', `feature--${variant}`]}>
+<article class:list={['feature', `feature--${variant}`, { 'feature--home': home }]}>
   <a class="feature__link" href={projectUrl(p)} data-cursor="View project">
-    <div class="feature__media" data-reveal="mask" data-tilt style={`--accent-bg:${p.accent};${ratio ? `aspect-ratio:${ratio}` : ''}`}>
+    <div class:list={['feature__media', { 'is-whole': home && p.homeFill }]} data-reveal="mask" data-tilt style={`--accent-bg:${(home && p.homeFill) || p.accent};${ratio ? `aspect-ratio:${ratio}` : ''}`}>
       <Img img={img} alt={img.alt} sizes={sizes} vt={`vt-${p.id}`} eager={eager} />
     </div>
     {variant === 'showcase' ? (
@@ -20,7 +20,7 @@ const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
       </div>
     ) : (
     <div class="feature__meta" data-reveal>
-      <span class="label feature__num">{pad(index)}</span>
+      {!home && <span class="label feature__num">{pad(index)}</span>}
       <div class="feature__text">
         <h3 class="feature__title"><span>{p.title}</span><svg class="feature__arrow" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17 17 5M7 5h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></h3>
         <p class="feature__sub">{p.subtitle}</p>
@@ -48,6 +48,11 @@ const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
     .feature--showcase .feature__link { display: block; }
     .show__meta { padding-top: 1.25rem; }
   }
+  .feature--home .feature__meta { grid-template-columns: 1fr auto; }
+  .feature--home .feature__media[style*='aspect-ratio'] :global(img) { height: 100%; object-fit: cover; }
+  .feature--home .feature__media.is-whole :global(img) { object-fit: contain; }
+  .feature--home .feature__title { font-size: var(--step-3); }
+  .feature--home .feature__sub { font-size: var(--step-0); }
   .feature__link { display: block; }
   .feature__media {
     position: relative;
@@ -90,6 +95,8 @@ const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
   .feature__info { display: grid; justify-items: end; text-align: right; padding-top: 0.45rem; gap: 0.1rem; }
   @container (max-width: 620px) {
     .feature__meta { grid-template-columns: auto 1fr; }
+    .feature--home .feature__meta { grid-template-columns: 1fr; }
+    .feature--home .feature__info { grid-column: 1; }
     .feature__info { grid-column: 2; justify-items: start; text-align: left; padding-top: 0.35rem; }
   }
 </style>

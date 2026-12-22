@@ -1,0 +1,283 @@
+---
+// The opening screen. The name stands behind the work: each scene is a backdrop
+// with a cut-out of the same picture on top, and the name sits between the two.
+// Scene images live in assets/hero, their positions in src/data/hero.json.
+import scenesData from '../data/hero.json';
+import { profile, byId, image, projectUrl, url, rich } from '../lib/site';
+
+const scenes = scenesData
+  .map((s) => ({ ...s, p: byId(s.project)!, back: image(`hero/${s.project}-back`), front: image(`hero/${s.project}-front`) }))
+  .filter((s) => s.p);
+const first = scenes[0];
+const [given, ...rest] = profile.name.split(' ');
+const vars = (s: (typeof scenes)[number]) =>
+  `--r:${s.ratio};--ax:${s.anchor[0]};--ay:${s.anchor[1]};--k:${s.k};--sx:${s.sx}%;--min:${s.k > 3 ? '108vw' : '100vw'};--ease:${s.k > 3 ? 1 : 0};--fx:${s.box[0]};--fy:${s.box[1]};--fw:${s.box[2]};--top:${s.top}`;
+---
+<section
+  class="stage"
+  aria-labelledby="hero-title"
+  data-stage
+  data-tone="light"
+  data-scene-tone={first.tone}
+  style={`--name:${first.name};--on:${first.ink}`}
+>
+  <div class="stage__view">
+    {scenes.map((s, i) => (
+      <div class:list={['scene scene--back', { 'is-on': i === 0 }]} data-back style={vars(s)} aria-hidden="true">
+        <img
+          class="scene__back"
+          {...(i === 0 ? { src: s.back.src, srcset: s.back.srcset, fetchpriority: 'high' } : { 'data-src': s.back.src, 'data-srcset': s.back.srcset })}
+          sizes="(min-aspect-ratio: 1/1) 120vw, 230vw" width={s.back.w} height={s.back.h} alt="" decoding="async"
+        />
+      </div>
+    ))}
+
+    <h1 id="hero-title" class="stage__name">
+      <span class="stage__line"><span style="--i:0">{given}</span></span>{' '}
+      <span class="stage__line"><span style="--i:1">{rest.join(' ')}<i aria-hidden="true">.</i></span></span>
+      <span class="sr-only">, {profile.role}</span>
+    </h1>
+
+    {scenes.map((s, i) => (
+      <div class:list={['scene scene--front', { 'is-on': i === 0 }]} data-front style={vars(s)} aria-hidden="true">
+        <img
+          class="scene__front"
+          {...(i === 0 ? { src: s.front.src, srcset: s.front.srcset, fetchpriority: 'high' } : { 'data-src': s.front.src, 'data-srcset': s.front.srcset })}
+          sizes={s.box[2] > 0.8 ? '(min-aspect-ratio: 1/1) 100vw, 190vw' : '(min-aspect-ratio: 1/1) 60vw, 100vw'} width={s.front.w} height={s.front.h} alt="" decoding="async"
+        />
+      </div>
+    ))}
+
+    <a class="stage__hit" href={projectUrl(first.p)} data-hit data-cursor="View project" tabindex="-1" aria-hidden="true"></a>
+
+    <div class="stage__bar" role="group" aria-label="Featured projects">
+      <div class="stage__caps">
+        {scenes.map((s, i) => (
+          <a class:list={['stage__cap', { 'is-on': i === 0 }]} href={projectUrl(s.p)} data-cap data-name={s.name} data-ink={s.ink} data-scene={s.tone} tabindex={i === 0 ? 0 : -1} aria-hidden={i === 0 ? 'false' : 'true'}>
+            <strong>{s.p.title}</strong><span>{s.p.subtitle}</span>
+          </a>
+        ))}
+      </div>
+      <div class="stage__nav">
+        {scenes.map((s, i) => (
+          <button type="button" class:list={['stage__tab', { 'is-on': i === 0 }]} data-tab aria-label={`Show ${s.p.title}`} aria-current={i === 0 ? 'true' : undefined}><span>{s.p.title}</span></button>
+        ))}
+        <button type="button" class="stage__pause" data-pause aria-label="Pause slideshow">
+          <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" stroke-width="1.6" /></svg>
+          <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage__foot">
+    <p class="stage__statement" set:html={rich(profile.hero.statement)} />
+    <div class="stage__ctas">
+      <a class="btn" href={url('work/')} data-magnetic>Explore my work <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#contact" aria-haspopup="dialog" data-contact-open data-magnetic>Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  if (stage) {
+    const root = document.documentElement;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = <T extends HTMLElement>(s: string) => [...stage.querySelectorAll<T>(s)];
+    const backs = all('[data-back]'), fronts = all('[data-front]'), caps = all<HTMLAnchorElement>('[data-cap]'), tabs = all<HTMLButtonElement>('[data-tab]');
+    const hit = stage.querySelector<HTMLAnchorElement>('[data-hit]')!;
+    const pause = stage.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const HOLD = 5600;
+    let at = 0, timer = 0, busy = false, inView = true, held = false, paused = reduce;
+
+    // Scenes after the first load once the page itself is ready.
+    const ready = new Map<number, Promise<unknown>>();
+    const load = (i: number) => {
+      if (!ready.has(i)) {
+        ready.set(i, Promise.all([backs[i], fronts[i]].map((s) => {
+          const img = s.querySelector('img')!;
+          if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.src = img.dataset.src!; delete img.dataset.srcset; }
+          return img.decode().catch(() => {});
+        })));
+      }
+      return ready.get(i)!;
+    };
+
+    const paint = (i: number) => {
+      [backs, fronts, caps, tabs].forEach((set) => set.forEach((el, n) => el.classList.toggle('is-on', n === i)));
+      caps.forEach((c, n) => { c.tabIndex = n === i ? 0 : -1; c.setAttribute('aria-hidden', String(n !== i)); });
+      tabs.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+      const c = caps[i];
+      stage.style.setProperty('--name', c.dataset.name!);
+      stage.style.setProperty('--on', c.dataset.ink!);
+      stage.dataset.sceneTone = c.dataset.scene;
+      root.dataset.hero = c.dataset.scene;
+      hit.href = c.href;
+      at = i;
+    };
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const plan = () => {
+      clearTimeout(timer);
+      const run = !paused && !held && inView && !document.hidden;
+      stage.classList.toggle('is-running', run);
+      if (run) timer = window.setTimeout(() => go((at + 1) % caps.length), HOLD);
+    };
+    const go = async (i: number) => {
+      if (busy || i === at) return;
+      busy = true;
+      clearTimeout(timer);
+      stage.classList.remove('is-running');
+      await load(i);
+      if (reduce) paint(i);
+      else {
+        stage.classList.add('is-sinking');
+        await wait(460);
+        paint(i);
+        await wait(320);
+        stage.classList.remove('is-sinking');
+      }
+      load((i + 1) % caps.length);
+      busy = false;
+      plan();
+    };
+    const setPaused = (p: boolean) => {
+      paused = p;
+      stage.classList.toggle('is-paused', p);
+      pause.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+      plan();
+    };
+
+    root.dataset.hero = caps[0].dataset.scene;
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    pause.addEventListener('click', () => setPaused(!paused));
+    stage.querySelector('.stage__bar')!.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) { held = true; plan(); } });
+    stage.querySelector('.stage__bar')!.addEventListener('focusout', () => { held = false; plan(); });
+    document.addEventListener('visibilitychange', plan);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; plan(); }, { threshold: 0.35 }).observe(stage);
+
+    let sx = 0, sy = 0;
+    stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) go((at + (dx < 0 ? 1 : -1) + caps.length) % caps.length);
+    });
+
+    // A little depth: the name drifts against the pointer, behind the work.
+    if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let raf = 0, x = 0, y = 0;
+      stage.addEventListener('pointermove', (e) => {
+        x = e.clientX / innerWidth - 0.5; y = e.clientY / innerHeight - 0.5;
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; stage.style.setProperty('--mx', (-x * 14).toFixed(1) + 'px'); stage.style.setProperty('--my', (-y * 6).toFixed(1) + 'px'); });
+      });
+    }
+
+    load(0).then(() => stage.classList.add('is-ready'));
+    const later = () => load(1);
+    document.readyState === 'complete' ? later() : addEventListener('load', later);
+    setPaused(paused);
+  }
+</script>
+
+<style>
+  .stage {
+    --foot: 7.25rem;
+    --view: calc(100svh - var(--foot));
+    --size: min(21.3vw, 38.5svh);
+    --edge: max(var(--margin), calc((100vw - var(--max)) / 2 + var(--margin)));
+    --trim: 0;
+    --cap: 0.73;
+    --lines: 1;
+    --lead: 0.8;
+    /* The line everything hangs on: the foot of the name, measured from the top of the screen. */
+    --hz: calc(4.6rem + var(--size) * (var(--cap) + (var(--lines) - 1) * var(--lead)));
+    position: relative;
+  }
+  .stage__view { position: relative; height: var(--view); min-height: calc(var(--hz) + 9rem); overflow: hidden; isolation: isolate; background: #aba69b; }
+
+  .scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 620ms var(--ease-in-out), visibility 0s 620ms; }
+  .scene.is-on { opacity: 1; visibility: visible; transition: opacity 620ms var(--ease-in-out), visibility 0s; }
+  .scene--back { z-index: 1; background: var(--top); }
+  .scene--front { z-index: 3; }
+  .scene {
+    --w: max(var(--min), calc((var(--view) - var(--hz)) * var(--k) * (1 - var(--trim) * var(--ease))));
+    --h: calc(var(--w) / var(--r));
+    --x: calc(var(--sx) - var(--w) * var(--ax));
+    --y: calc(var(--hz) - var(--h) * var(--ay));
+  }
+  .scene img { position: absolute; max-width: none; height: auto; }
+  .scene__back { width: var(--w); left: var(--x); top: var(--y); -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  .scene__front { width: calc(var(--w) * var(--fw)); left: calc(var(--x) + var(--w) * var(--fx)); top: calc(var(--y) + var(--h) * var(--fy)); }
+
+  .stage__name {
+    position: absolute; z-index: 2; inset: 0 0 auto; height: calc(var(--hz) + var(--size) * 0.07);
+    display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; column-gap: 0.19em; margin-left: -0.01em;
+    clip-path: inset(0 0 calc(var(--size) * 0.055));
+    font-size: var(--size); font-weight: 650; letter-spacing: -0.047em; line-height: var(--lead); white-space: nowrap;
+    color: var(--name);
+    pointer-events: none;
+  }
+  .stage__line { display: block; transform: translate3d(var(--mx, 0), calc(var(--my, 0px) + var(--drop, 0em)), 0); transition: transform 900ms var(--ease-out); }
+  .stage__line > span { display: block; }
+  .stage__line i { font-style: normal; }
+  :global(.js) .stage__line > span { transform: translate3d(0, 108%, 0); transition: transform 1150ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 90ms); }
+  :global(.js) .stage.is-ready .stage__line > span { transform: none; }
+  :global(.js) .stage.is-sinking .stage__line > span { transform: translate3d(0, 108%, 0); transition: transform 440ms cubic-bezier(0.6, 0, 0.9, 0.4) calc(var(--i) * 40ms); }
+
+  .stage__hit { position: absolute; inset: 0; z-index: 4; }
+
+  .stage__bar {
+    position: absolute; z-index: 5; inset: auto 0 0; display: flex; align-items: end; justify-content: space-between; gap: 2rem;
+    padding: 5rem var(--edge) 1.35rem; color: var(--on); pointer-events: none; transition: color 500ms;
+  }
+  .stage__bar::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 500ms; background: linear-gradient(transparent, rgba(10, 10, 9, 0.62)); }
+  .stage[style*='--on: #f'] .stage__bar::before, .stage[style*='--on:#f'] .stage__bar::before { opacity: 1; }
+  .stage__caps { display: grid; min-width: 0; }
+  .stage__cap { grid-area: 1 / 1; display: grid; gap: 0.1rem; line-height: 1.3; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 300ms, transform 600ms var(--ease-out), visibility 0s 300ms; }
+  .stage__cap.is-on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity 500ms 200ms, transform 700ms var(--ease-out) 200ms, visibility 0s; }
+  .stage__cap strong { font-weight: 600; font-size: var(--step-1); letter-spacing: -0.02em; }
+  .stage__cap span { font-size: 0.95rem; }
+  .stage__cap:hover strong { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  .stage__nav { display: flex; align-items: center; gap: clamp(0.9rem, 1.5vw, 1.6rem); pointer-events: auto; }
+  .stage__tab { position: relative; padding: 0.7rem 0 0.55rem; font-size: 0.95rem; letter-spacing: -0.005em; line-height: 1.2; opacity: 0.8; transition: opacity 250ms; }
+  .stage__tab:hover, .stage__tab.is-on { opacity: 1; }
+  .stage__tab::before, .stage__tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform-origin: 0 50%; }
+  .stage__tab::before { opacity: 0.3; }
+  .stage__tab::after { transform: scaleX(0); }
+  .stage__tab.is-on::after { transform: scaleX(1); }
+  .stage.is-running .stage__tab.is-on::after { animation: tab-fill 5600ms linear both; }
+  @keyframes tab-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .stage__pause { width: 2.75rem; height: 2.75rem; margin: 0 -0.8rem -0.35rem -0.5rem; display: grid; place-items: center; }
+  .stage__pause .i-play, .stage.is-paused .i-pause { display: none; }
+  .stage.is-paused .i-play { display: block; }
+
+  .stage__foot { min-height: var(--foot); padding: 1.25rem var(--edge); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; flex-wrap: wrap; }
+  .stage__statement { font-size: clamp(1.6rem, 0.8rem + 2.1vw, 3rem); font-weight: 550; letter-spacing: -0.035em; line-height: 1.05; }
+  .stage__statement :global(.serif) { font-size: 1.08em; letter-spacing: -0.015em; }
+  .stage__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  @media (max-height: 720px) and (min-aspect-ratio: 1/1) { .stage { --foot: 5.75rem; } .stage__foot { padding-block: 0.75rem; } }
+  @media (max-aspect-ratio: 1/1) {
+    .stage { --size: 35.5vw; --lines: 2; --lead: 0.8; --foot: 11.5rem; --trim: 0.14; --hz: calc(4.4rem + var(--size) * (var(--cap) + var(--lead))); }
+    .stage__name { justify-content: flex-start; padding-left: calc(var(--margin) - 0.05em); flex-direction: column; flex-wrap: nowrap; justify-content: flex-end; }
+    .stage__tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .stage__nav { gap: 0.4rem; }
+    .stage__tab { width: 1.6rem; height: 2.75rem; padding: 0; }
+    .stage__tab::before, .stage__tab::after { bottom: 50%; }
+    .stage__bar { gap: 1rem; padding-bottom: 0.7rem; }
+    .stage__cap span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .stage__bar { align-items: center; padding-bottom: 0.35rem; }
+    .stage__foot { flex-direction: column; align-items: flex-start; justify-content: center; }
+  }
+  @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+    .stage__cap span, .stage__tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .stage__tab { width: 1.6rem; height: 2.75rem; padding: 0; }
+    .stage__tab::before, .stage__tab::after { bottom: 50%; }
+    .stage__bar { align-items: center; padding-bottom: 0.2rem; }
+  }
+  @media (max-width: 380px) { .stage__ctas { flex-wrap: nowrap; gap: 0.5rem; } .stage__ctas .btn { padding-inline: 1rem; font-size: 0.95rem; white-space: nowrap; } }
+  @media (max-aspect-ratio: 1/1) and (min-width: 640px) { .stage { --foot: 9.5rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    .scene, .stage__cap, .stage__line, :global(.js) .stage__line > span { transition: none !important; transform: none !important; }
+  }
+</style>

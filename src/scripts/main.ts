@@ -2,7 +2,6 @@
 // without JavaScript, and motion is skipped for people who prefer less of it.
 
 import { initLightbox } from './lightbox';
-import { initDeck } from './deck';
 import { initArchive } from './archive';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,12 +97,11 @@ function initReveal() {
     if (list) list.push(el);
     else { owners.set(target, [el]); io.observe(target); }
   };
-  const wait = document.documentElement.classList.contains('intro-run') ? 850 : 0;
   els.forEach((el) => {
     // Anything already on screen at load is shown straight away.
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.95 && r.bottom > 0) {
-      window.setTimeout(() => requestAnimationFrame(() => el.classList.add('is-in')), wait);
+      requestAnimationFrame(() => el.classList.add('is-in'));
     } else watch(el);
   });
 }
@@ -295,7 +293,6 @@ initParallax();
 initCopy();
 initBackTop();
 initHoverPreview();
-initDeck();
 initArchive();
 initLightbox();
 initScrollMemory();

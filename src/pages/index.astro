@@ -2,108 +2,33 @@
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import FeatureCard from '../components/FeatureCard.astro';
-import { profile, featured, byId, projectImage, projectUrl, url, image, rich, pad } from '../lib/site';
+import HeroStage from '../components/HeroStage.astro';
+import { profile, featured, url, image, pad } from '../lib/site';
 
-const deck = profile.hero.deck
-  .map((d) => {
-    const p = byId(d.project);
-    if (!p) return null;
-    return { p, img: projectImage(p, { src: d.image, alt: `${p.title}, ${p.subtitle}` }) };
-  })
-  .filter(Boolean) as { p: NonNullable<ReturnType<typeof byId>>; img: ReturnType<typeof projectImage> }[];
-
-// Layout pattern for selected work. Change the order of projects in projects.json
-// and they flow into these slots; extra projects repeat the pattern.
-const slots = [{ variant: 'showcase', sizes: '(min-width: 900px) 64vw, 94vw' }];
+// Rhythm for selected work: one full-width piece, then a pair, and repeat.
+// Change the order of projects in projects.json and they flow into these slots.
+const slots = [
+  { variant: 'wide', sizes: '94vw', ratio: '16 / 9.6' },
+  { variant: 'half', sizes: '(min-width: 900px) 46vw, 94vw', ratio: '4 / 3' },
+  { variant: 'half', sizes: '(min-width: 900px) 46vw, 94vw', ratio: '4 / 3' },
+];
 const portrait = image('profile/portrait');
 ---
 <Base>
-  <section class="hero wrap" aria-labelledby="hero-title" data-tone="light">
-    <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <p class="label label--ink hero__eyebrow" data-reveal><span class="hero__pin" aria-hidden="true"></span>{profile.hero.eyebrow}</p>
-        <h1 id="hero-title" class="display hero__name" data-lines data-weight aria-label={`${profile.name}, ${profile.role}`}>
-          <span class="line-mask hero__line"><span style="--i:0">Sami&nbsp;</span></span><span class="line-mask hero__line"><span style="--i:1">Ullah<span class="hero__dot" aria-hidden="true">.</span></span></span>
-          <span class="sr-only">, {profile.role}</span>
-        </h1>
-        {profile.hero.rotate?.length ? (
-          <p class="hero__statement" data-reveal style="--d:3">
-            <span class="sr-only">{profile.hero.statement.replace(/\*/g, '')}</span>
-            <span aria-hidden="true">{profile.hero.statement.split('*')[0]}<span class="rot" data-rotator>{profile.hero.rotate.map((w, i) => <span class:list={['rot__w serif', { 'is-on': i === 0 }]}>{w}</span>)}</span></span>
-          </p>
-        ) : (
-          <p class="hero__statement" data-reveal style="--d:3" set:html={rich(profile.hero.statement)} />
-        )}
-        <p class="hero__intro" data-reveal style="--d:4">{profile.hero.intro}</p>
-        <div class="hero__ctas" data-reveal style="--d:5">
-          <a class="btn" href={url('work/')} data-magnetic>Explore my work <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="#contact" aria-haspopup="dialog" data-contact-open data-magnetic>Get in touch</a>
-        </div>
-      </div>
+  <HeroStage />
 
-      <div class="hero__deck deck" data-deck role="region" aria-roledescription="carousel" aria-label="Recent work">
-        <div class="deck__stack">
-          <a class="badge" href="#contact" aria-label="Get in touch" aria-haspopup="dialog" data-contact-open data-cursor="Say hello">
-            <svg class="badge__ring" data-badge-ring viewBox="0 0 100 100" aria-hidden="true">
-              <defs><path id="badge-circle" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" /></defs>
-              <text><textPath href="#badge-circle" textLength="250" lengthAdjust="spacing">Available for work · Let's talk ·</textPath></text>
-            </svg>
-            <svg class="badge__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </a>
-          {deck.map(({ p, img }, i) => (
-            <a
-              class="deck__card"
-              href={projectUrl(p)}
-              data-deck-card
-              style={`--card-bg:${p.accent}`}
-              data-pos={Math.min(i, 3)}
-              data-title={p.title}
-              data-meta={`${p.subtitle}`}
-              data-cursor="View project"
-              aria-hidden={i === 0 ? 'false' : 'true'}
-              tabindex={i === 0 ? 0 : -1}
-              aria-label={`${p.title}: ${p.subtitle}`}
-            >
-              <Img img={img} alt={img.alt} sizes="(min-width: 900px) 30vw, 70vw" eager={i === 0} />
-            </a>
-          ))}
-        </div>
-        <div class="deck__bar">
-          <p class="deck__caption" data-deck-caption aria-live="polite">
-            <span class="deck__title" data-cap-title>{deck[0].p.title}</span>
-            <span class="deck__meta label" data-cap-meta>{deck[0].p.subtitle}</span>
-          </p>
-          <div class="deck__controls">
-            <button type="button" class="deck__btn" data-deck-prev aria-label="Previous piece"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-            <button type="button" class="deck__btn" data-deck-toggle aria-pressed="false" aria-label="Pause slideshow" data-state="playing">
-              <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5v9M9.5 2.5v9" stroke="currentColor" stroke-width="1.6"/></svg>
-              <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7-4.5z" fill="currentColor"/></svg>
-            </button>
-            <button type="button" class="deck__btn" data-deck-next aria-label="Next piece"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <dl class="facts" data-reveal style="--d:6">
+  <section class="lede wrap" aria-label="Introduction" data-tone="light">
+    <p class="lede__text" data-reveal>{profile.hero.intro}</p>
+    <dl class="facts" data-reveal style="--d:1">
       {profile.facts.map((f) => (
         <div class="facts__item"><dt class="label">{f.label}</dt><dd>{f.value}</dd></div>
       ))}
     </dl>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track" data-marquee>
-      {[0, 1].map(() => profile.expertise.map((e) => (
-        <span class="marquee__item">{e.title}<svg class="marquee__star" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z" fill="currentColor"/></svg></span>
-      )))}
-    </div>
-  </div>
-
   <section class="work wrap" id="work" aria-labelledby="work-title" data-tone="dark">
     <header class="section-head">
-      <p class="label">Selected work <span class="section-head__count">({pad(featured.length)})</span></p>
+      <p class="label">Selected work</p>
       <h2 id="work-title" class="h2 section-head__title" data-lines="flow">
         <span class="line-mask"><span style="--i:0">Work that holds up</span></span>{" "}
         <span class="line-mask"><span style="--i:1">in the feed, on the shelf</span></span>{" "}
@@ -113,7 +38,7 @@ const portrait = image('profile/portrait');
     <div class="work__grid">
       {featured.map((p, i) => {
         const s = slots[i % slots.length];
-        return <FeatureCard project={p} index={i + 1} variant={s.variant} sizes={s.sizes} />;
+        return <FeatureCard project={p} index={i + 1} variant={s.variant} sizes={s.sizes} ratio={s.ratio} home />;
       })}
     </div>
     <div class="work__more" data-reveal>
@@ -161,177 +86,11 @@ const portrait = image('profile/portrait');
   </section>
 </Base>
 
-<script>
-  // Rotating word in the hero statement.
-  const rot = document.querySelector<HTMLElement>('[data-rotator]');
-  if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const words = [...rot.querySelectorAll<HTMLElement>('.rot__w')];
-    let i = 0;
-    const fit = (el: HTMLElement) => { rot.style.width = `${el.getBoundingClientRect().width}px`; };
-    const start = () => {
-      fit(words[0]);
-      window.setInterval(() => {
-        if (document.hidden || words.length < 2) return;
-        const cur = words[i]; i = (i + 1) % words.length; const nxt = words[i];
-        cur.classList.remove('is-on'); cur.classList.add('is-out');
-        nxt.classList.add('is-on'); fit(nxt);
-        window.setTimeout(() => cur.classList.remove('is-out'), 750);
-      }, 2600);
-    };
-    document.fonts?.ready ? document.fonts.ready.then(start) : start();
-  }
-</script>
-
 <style>
-  /* ---------- Hero ---------- */
-  .hero { position: relative; isolation: isolate; padding-top: clamp(6.5rem, 4rem + 4vw, 8rem); overflow-x: clip; overflow-y: visible; }
-  .hero__line { display: inline-block; }
-  .hero__glow { position: absolute; inset: -10% -20% 0; z-index: -1; pointer-events: none; filter: blur(70px); opacity: 0.55; }
-  .hero__glow i { position: absolute; border-radius: 50%; animation: glow-drift 18s var(--ease-in-out) infinite alternate; }
-  .hero__glow i:nth-child(1) { width: 38vw; height: 38vw; right: 8%; top: 4%; background: radial-gradient(circle, rgba(43, 69, 255, 0.42), transparent 65%); }
-  .hero__glow i:nth-child(2) { width: 30vw; height: 30vw; right: 30%; top: 34%; background: radial-gradient(circle, rgba(200, 255, 46, 0.5), transparent 65%); animation-duration: 22s; animation-delay: -6s; }
-  .hero__glow i:nth-child(3) { width: 26vw; height: 26vw; left: 4%; top: 52%; background: radial-gradient(circle, rgba(255, 122, 89, 0.32), transparent 65%); animation-duration: 26s; animation-delay: -12s; }
-  @keyframes glow-drift { to { transform: translate3d(-6vw, 5vh, 0) scale(1.18); } }
-  @media (prefers-reduced-motion: reduce) { .hero__glow i { animation: none; } }
-  .badge { left: -9%; bottom: 7%; }
-  @media (max-width: 560px) { .badge { left: auto; right: -6%; bottom: -4%; width: 5.5rem; } }
-  .hero__grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: center;
-    min-height: min(calc(100svh - 9rem), 56rem);
-  }
-  .hero__copy { grid-column: 1 / span 6; padding-bottom: 0.5rem; }
-  .hero__eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: var(--space-m); }
-  .hero__pin { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .hero__name { font-size: clamp(3.6rem, 1rem + 7.4vw, 9.5rem); margin-left: -0.05em; white-space: nowrap; }
-  .hero__dot { color: var(--accent); }
-  .hero__statement {
-    margin-top: var(--space-m);
-    font-size: var(--step-3);
-    font-weight: 500;
-    line-height: 1.06;
-    letter-spacing: -0.035em;
-    max-width: 22ch;
-  }
-  .hero__statement :global(.serif) { font-size: 1.08em; letter-spacing: -0.015em; color: var(--accent); }
-  .hero__intro { margin-top: var(--space-s); color: var(--muted); max-width: 46ch; }
-  .rot { position: relative; display: inline-block; vertical-align: bottom; height: 1.14em; overflow: hidden; transition: width 600ms var(--ease-out); white-space: nowrap; }
-  .rot__w { position: absolute; left: 0; top: 0; font-size: 1.08em; letter-spacing: -0.015em; color: var(--accent); white-space: nowrap; opacity: 0; transform: translateY(100%); filter: blur(6px); transition: transform 700ms var(--ease-out), opacity 500ms var(--ease-out), filter 600ms var(--ease-out); }
-  .rot__w.is-on { position: relative; opacity: 1; transform: none; filter: none; }
-  .rot__w.is-out { opacity: 0; transform: translateY(-90%); filter: blur(6px); }
-  @media (prefers-reduced-motion: reduce) { .rot__w { transition: none; filter: none; } }
-  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-m); }
-
-  .deck { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 1rem; }
-  .deck__stack {
-    position: relative;
-    aspect-ratio: 3 / 2;
-    width: 100%;
-    max-width: 52rem;
-    margin-left: auto;
-    margin-right: 13%;
-  }
-  .deck__card {
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    overflow: hidden;
-    background: var(--paper-2);
-    box-shadow:
-      0 0 0 1px rgba(20, 20, 19, 0.06),
-      0 2px 4px rgba(20, 20, 19, 0.06),
-      0 14px 28px -10px rgba(20, 20, 19, 0.22),
-      0 44px 90px -30px rgba(20, 20, 19, 0.42),
-      0 60px 110px -50px color-mix(in srgb, var(--card-bg, #888) 75%, transparent);
-    transform-origin: 50% 100%;
-    transition:
-      transform 900ms var(--ease-out),
-      opacity 700ms var(--ease-out),
-      filter 700ms var(--ease-out);
-  }
-  .deck__card { background: var(--card-bg, var(--paper-2)); }
-  .deck__card :global(img) { width: 100%; height: 100%; object-fit: contain; }
-  .deck__card[data-pos='0'] { z-index: 4; transform: none; }
-  .deck__card[data-pos='1'] { z-index: 3; transform: translate3d(6%, -2.5%, 0) rotate(3deg) scale(0.95); }
-  .deck__card[data-pos='2'] { z-index: 2; transform: translate3d(11%, -5%, 0) rotate(6deg) scale(0.9); opacity: 0.9; }
-  .deck__card[data-pos='3'] { z-index: 1; transform: translate3d(14%, -7%, 0) rotate(8deg) scale(0.86); opacity: 0; }
-  .deck__card[data-pos='out'] { z-index: 5; transform: translate3d(-42%, 14%, 0) rotate(-14deg) scale(0.92); opacity: 0; pointer-events: none; }
-  .deck__card[data-pos='1'], .deck__card[data-pos='2'] { filter: saturate(0.85) brightness(0.97); }
-  .deck__card[data-pos='0']:hover { transform: translate3d(0, -8px, 0) rotate(-0.6deg); }
-  .deck__card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    background: linear-gradient(118deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(0, 0, 0, 0.08));
-  }
-  .deck__card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -60%;
-    width: 45%;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-    transform: skewX(-18deg);
-    opacity: 0;
-  }
-  .deck__card[data-pos='0']:hover::before { animation: deckSheen 1100ms var(--ease-out); }
-  @keyframes deckSheen { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
-  .deck__stack { isolation: isolate; }
-  .deck__stack::after {
-    content: '';
-    position: absolute;
-    left: 6%;
-    right: 6%;
-    bottom: -9%;
-    height: 14%;
-    z-index: 0;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(20, 20, 19, 0.28), transparent);
-    filter: blur(14px);
-    pointer-events: none;
-  }
-  @media (prefers-reduced-motion: reduce) { .deck__card[data-pos='0']:hover::before { animation: none; } }
-
-  .deck__bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 1rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
-  }
-  .deck__caption { display: grid; min-width: 0; }
-  .deck__title { font-weight: 550; letter-spacing: -0.015em; }
-  .deck__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .deck__controls { display: flex; align-items: center; gap: 0.35rem; flex: none; }
-  .deck__btn {
-    width: 2.25rem; height: 2.25rem;
-    border-radius: 50%;
-    display: grid; place-items: center;
-    box-shadow: inset 0 0 0 1px var(--line-strong);
-    transition: background-color var(--t-micro), color var(--t-micro);
-  }
-  .deck__btn:hover { background: var(--ink); color: var(--paper); }
-  .deck__btn .i-play { display: none; }
-  .deck__btn[data-state='paused'] .i-play { display: block; }
-  .deck__btn[data-state='paused'] .i-pause { display: none; }
-
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--gutter);
-    margin-top: var(--space-xl);
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--line);
-  }
+  /* ---------- Introduction ---------- */
+  .lede { padding-top: var(--space-xl); }
+  .lede__text { font-size: var(--step-3); font-weight: 500; line-height: 1.16; letter-spacing: -0.03em; max-width: 34ch; text-wrap: pretty; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--space-l); padding-top: 1.1rem; border-top: 1px solid var(--line); }
   .facts__item dd { margin-top: 0.3rem; font-size: 0.98rem; line-height: 1.35; }
 
   /* ---------- Section heads ---------- */
@@ -344,21 +103,12 @@ const portrait = image('profile/portrait');
     padding-block: var(--space-2xl) var(--space-l);
   }
   .section-head > .label { grid-column: 1 / span 3; align-self: start; padding-top: 0.6rem; }
-  .section-head__count { color: var(--accent); }
   .section-head__title { grid-column: 4 / span 7; }
   .work__more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: var(--space-xl); padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
   /* ---------- Selected work ---------- */
-  .work__grid {
-    display: grid;
-    row-gap: calc(var(--space-2xl) * 1.15);
-  }
+  .work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 2rem + 4vw, 6.5rem) var(--gutter); }
   .work__grid :global(.feature--wide) { grid-column: 1 / -1; }
-  .work__grid :global(.feature--left) { grid-column: 1 / span 7; }
-  .work__grid :global(.feature--right) { grid-column: 9 / span 4; margin-top: var(--space-2xl); }
-  .work__grid :global(.feature--offset) { grid-column: 3 / -1; }
-  .work__grid :global(.feature--pair-a) { grid-column: 1 / span 5; margin-top: var(--space-xl); }
-  .work__grid :global(.feature--pair-b) { grid-column: 6 / -1; }
 
   /* ---------- Services ---------- */
   .services { margin-top: var(--space-2xl); background: var(--paper-2); padding-block: var(--space-xl); }
@@ -387,28 +137,20 @@ const portrait = image('profile/portrait');
   .intro__links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
 
   @media (max-width: 1100px) {
-    .hero__copy { grid-column: 1 / -1; }
-    .deck { grid-column: 1 / -1; margin-top: var(--space-l); }
-    .hero__grid { min-height: 0; }
     .section-head__title { grid-column: 1 / span 10; }
     .section-head > .label { grid-column: 1 / -1; }
     .services__intro { grid-column: 1 / -1; }
     .services__list { grid-column: 1 / -1; }
   }
   @media (max-width: 900px) {
-    .hero__copy, .deck { grid-column: 1 / -1; }
-    .deck { margin-top: var(--space-l); }
-    .deck__stack { margin: 0 auto; width: 88%; }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
-    .work__grid :global(.feature) { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+    .work__grid { grid-template-columns: minmax(0, 1fr); }
     .section-head__title { grid-column: 1 / -1; }
     .intro__photo { grid-column: 1 / span 8; }
     .intro__copy { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
-    .deck__stack { width: 84%; margin-left: 2%; }
     .services__list { grid-template-columns: 1fr; }
     .intro__photo { grid-column: 1 / span 10; }
-    .deck__meta { white-space: normal; }
   }
 </style>

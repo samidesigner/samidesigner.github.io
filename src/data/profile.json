@@ -14,49 +14,8 @@
   "location": "Pakistan",
   "availability": "Taking on freelance projects and remote roles",
   "hero": {
-    "eyebrow": "Brand designer, working worldwide from Pakistan",
     "statement": "I help growing brands look *established.*",
-    "rotate": [
-      "established.",
-      "unforgettable.",
-      "premium.",
-      "ready to grow."
-    ],
-    "intro": "Brand identities, social campaigns, pitch decks and app screens for startups and studios in the US, UK and Australia. Right now I design for Vitruvia Technologies and lead design at Creaeza, the studio I co-founded.",
-    "deck": [
-      {
-        "project": "pillar",
-        "image": "card"
-      },
-      {
-        "project": "vitruvia",
-        "image": "cover"
-      },
-      {
-        "project": "merle",
-        "image": "card"
-      },
-      {
-        "project": "knuckle",
-        "image": "card"
-      },
-      {
-        "project": "inn",
-        "image": "card"
-      },
-      {
-        "project": "long-stay",
-        "image": "card"
-      },
-      {
-        "project": "korrin",
-        "image": "scene-01"
-      },
-      {
-        "project": "nuvar",
-        "image": "case-01"
-      }
-    ]
+    "intro": "Brand identities, social campaigns, pitch decks and app screens for startups and studios in the US, UK and Australia. Right now I design for Vitruvia Technologies and lead design at Creaeza, the studio I co-founded."
   },
   "bio": [
     "I'm a graphic designer from Pakistan with a computer science degree from NUML. Most of my work sits where brand and content meet: identities, campaign systems, carousels, print and the occasional app screen.",

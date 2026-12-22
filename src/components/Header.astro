@@ -71,6 +71,9 @@ const links = [
     backdrop-filter: blur(14px) saturate(1.2);
     box-shadow: 0 1px 0 var(--line);
   }
+  /* Over a dark opening scene the header turns light until the page is scrolled. */
+  :global(html[data-hero='dark']:not(.menu-open)) .site-header:not(.is-scrolled) { --ink: #f3f0e8; --paper: #141413; --line-strong: rgba(243, 240, 232, 0.5); --accent-ink: #fff; color: var(--ink); }
+  :global(html[data-hero='dark']:not(.menu-open)) .site-header:not(.is-scrolled) .nav__link.is-active::before { background: currentColor; }
   .site-header.is-hidden { transform: translateY(-100%); }
   .site-header__inner {
     display: flex;

@@ -1,6 +1,6 @@
 // Motion layer. Every effect here is an extra on top of a page that already
-// works: smooth scrolling, the intro counter, the light/dark tone shift,
-// rolling button labels, the marquee, the pointer-weighted hero name and card tilt.
+// works: smooth scrolling, the light/dark tone shift, rolling button labels
+// and card tilt.
 // Nothing runs for people who prefer reduced motion, and touch devices get
 // only the effects that make sense without a mouse.
 
@@ -26,25 +26,6 @@ function initSmoothScroll() {
     const locked = root.classList.contains('lb-open') || root.classList.contains('menu-open') || root.classList.contains('cm-open');
     if (locked) lenis.stop(); else lenis.start();
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
-}
-
-/* ---------- Intro counter ---------- */
-function initIntro() {
-  if (!root.classList.contains('intro-run')) return;
-  const count = document.querySelector<HTMLElement>('[data-intro-count]');
-  const start = performance.now();
-  const dur = 750;
-  const tick = (t: number) => {
-    const k = Math.min(1, (t - start) / dur);
-    const eased = 1 - Math.pow(1 - k, 3);
-    if (count) count.textContent = String(Math.round(eased * 100)).padStart(3, '0');
-    if (k < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-  window.setTimeout(() => {
-    root.classList.remove('intro-run');
-    document.querySelector('[data-intro]')?.remove();
-  }, 1550);
 }
 
 /* ---------- Light / dark tone follows the section in view ---------- */
@@ -109,69 +90,6 @@ function initRoll() {
   });
 }
 
-/* ---------- Marquee speeds up and reverses with the scroll ---------- */
-function initMarquee() {
-  const track = document.querySelector<HTMLElement>('[data-marquee]');
-  if (!track || reduceMotion) return;
-  const anim = track.getAnimations()[0];
-  if (!anim) return;
-  let lastY = window.scrollY;
-  let vel = 0;
-  let dir = 1;
-  const loop = () => {
-    const y = window.scrollY;
-    const dy = y - lastY;
-    lastY = y;
-    if (Math.abs(dy) > 0.5) dir = dy > 0 ? 1 : -1;
-    vel += (Math.min(Math.abs(dy), 80) - vel) * 0.12;
-    anim.playbackRate = dir * (1 + vel * 0.12);
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-}
-
-/* ---------- Hero name: letters get bolder near the pointer ---------- */
-function initWeight() {
-  const name = document.querySelector<HTMLElement>('[data-weight]');
-  if (!name || reduceMotion || !finePointer) return;
-  // The heading carries an aria-label, so splitting the letters keeps it readable.
-  const lines = name.querySelectorAll<HTMLElement>('.line-mask > span');
-  const chars: HTMLElement[] = [];
-  lines.forEach((line) => {
-    [...line.childNodes].forEach((n) => {
-      if (n.nodeType !== 3) return;
-      const frag = document.createDocumentFragment();
-      [...n.textContent!].forEach((c) => {
-        const s = document.createElement('span');
-        s.className = 'ch';
-        s.setAttribute('aria-hidden', 'true');
-        s.textContent = c;
-        frag.append(s);
-        chars.push(s);
-      });
-      n.parentNode!.replaceChild(frag, n);
-    });
-  });
-  // Screen readers still read the whole word from the heading's text.
-  let raf = 0;
-  let px = -9999, py = -9999;
-  const update = () => {
-    raf = 0;
-    chars.forEach((c) => {
-      const r = c.getBoundingClientRect();
-      const d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
-      const k = Math.max(0, 1 - d / 320);
-      c.style.setProperty('--w', String(Math.round(600 - 380 * k * k)));
-    });
-  };
-  const hero = name.closest('section') || document.body;
-  hero.addEventListener('pointermove', (e) => {
-    px = e.clientX; py = e.clientY;
-    if (!raf) raf = requestAnimationFrame(update);
-  });
-  hero.addEventListener('pointerleave', () => { px = py = -9999; if (!raf) raf = requestAnimationFrame(update); });
-}
-
 /* ---------- Project images tilt toward the pointer ---------- */
 function initTilt() {
   if (reduceMotion || !finePointer) return;
@@ -205,30 +123,9 @@ function initLocalTime() {
   window.setInterval(tick, 30000);
 }
 
-/* ---------- Badge spins faster while scrolling ---------- */
-function initBadge() {
-  const ring = document.querySelector<SVGElement>('[data-badge-ring]');
-  if (!ring || reduceMotion) return;
-  const anim = ring.getAnimations()[0];
-  if (!anim) return;
-  let lastY = window.scrollY, v = 0;
-  const loop = () => {
-    const dy = window.scrollY - lastY;
-    lastY = window.scrollY;
-    v += (Math.min(Math.abs(dy), 60) - v) * 0.1;
-    anim.playbackRate = 1 + v * 0.25;
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-}
-
 initSmoothScroll();
-initIntro();
 initTone();
 initProgress();
 initRoll();
-initMarquee();
-initWeight();
 initTilt();
-initBadge();
 initLocalTime();

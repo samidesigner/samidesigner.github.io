@@ -43,6 +43,8 @@ export interface Project {
   cover: { src: string; alt: string };
   coverFull?: boolean; // cover runs edge to edge on the project page
   card?: string;
+  homeImage?: string;
+  homeFill?: string;
   hero?: string[];
   sections: Section[];
   related: string[];

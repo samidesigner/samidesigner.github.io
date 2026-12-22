@@ -43,6 +43,7 @@
     },
     "coverFull": true,
     "card": "card",
+    "homeImage": "slide-06",
     "sections": [
       {
         "type": "text",
@@ -242,6 +243,7 @@
       "src": "cover",
       "alt": "Three Vitruvia LinkedIn posts: Too few hands, too much paperwork; Connected is easy, reliable is designed; 45.8% less data-entry time."
     },
+    "homeFill": "#dfe7ef",
     "card": "cover",
     "hero": [
       "singles-02",
@@ -536,6 +538,7 @@
     },
     "coverFull": true,
     "card": "card",
+    "homeImage": "slide-14",
     "sections": [
       {
         "type": "text",
@@ -764,6 +767,7 @@
     },
     "coverFull": true,
     "card": "card",
+    "homeImage": "slide-06",
     "sections": [
       {
         "type": "text",
@@ -942,6 +946,7 @@
     },
     "coverFull": true,
     "card": "card",
+    "homeImage": "slide-13",
     "sections": [
       {
         "type": "text",
@@ -1150,6 +1155,7 @@
     },
     "coverFull": true,
     "card": "card",
+    "homeImage": "slide-10",
     "sections": [
       {
         "type": "text",

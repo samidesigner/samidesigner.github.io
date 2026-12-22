@@ -103,20 +103,11 @@ const fontCss = `
 
     <link rel="preload" href={url('fonts/bricolage.woff2')} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss}></style>
-    <script is:inline>(function(){var d=document.documentElement;d.classList.replace('no-js','js');try{if(!sessionStorage.getItem('su-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-run');sessionStorage.setItem('su-intro','1')}}catch(e){}})();</script>
+    <script is:inline>(function(){var d=document.documentElement;d.classList.replace('no-js','js')})();</script>
     <slot name="head" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class={bodyClass} id="top">
-    <div class="intro" data-intro aria-hidden="true">
-      <div class="intro__top"></div>
-      <div class="intro__inner intro__name">
-        <span class="intro__word">{[...profile.firstName].map((c, i) => <span style={`--c:${i}`}>{c}</span>)}</span>
-        <span class="intro__word">{[...profile.name.split(' ').slice(1).join(' ')].map((c, i) => <span style={`--c:${i + 4}`}>{c}</span>)}<span class="dot" style="--c:9">.</span></span>
-      </div>
-      <div class="intro__bottom"><span></span><span class="intro__count" data-intro-count>000</span></div>
-      <span class="intro__bar"></span>
-    </div>
     <div class="progress" data-progress aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
