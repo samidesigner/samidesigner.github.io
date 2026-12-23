@@ -1,80 +1,57 @@
 ---
-// The showreel on the home page. It plays silently while it is on screen;
-// "Play with sound" starts it again from the beginning with its soundtrack.
-// The film opens out to the edges of the screen as it arrives, in CSS only.
+// The showreel, for whoever wants the whole picture quickly. It never plays by itself:
+// a small still opens the film over the page, with sound.
 import { url, image, hasSmall } from '../lib/site';
 import Img from './Img.astro';
 const src = 'media/showreel.mp4';
 ---
-<section class="reel" aria-label="Showreel">
-  <div class="reel__frame" data-reel>
-    <Img img={image('reel/poster')} alt="" class="reel__still" />
-    <video controls muted loop playsinline preload="none" aria-label="Showreel, 37 seconds. Eleven projects, ending with the name Sami Ullah spelled in their lettering.">
-      {hasSmall(src) && <source src={url('media/showreel-sm.mp4')} type="video/mp4" media="(max-width: 760px)" />}
-      <source src={url(src)} type="video/mp4" />
-    </video>
-    <div class="reel__bar" hidden>
-      <button type="button" class="reel__sound" data-reel-sound aria-pressed="false">Play with sound</button>
-      <button type="button" class="reel__pause" data-reel-pause>Pause</button>
-    </div>
-  </div>
-</section>
+<button type="button" class="reel" data-reel-open>
+  <span class="reel__still"><Img img={image('reel/poster')} alt="" sizes="(min-width: 901px) 22rem, 40vw" />
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M18 14.5v15l12-7.5z" fill="#0b0b0b"/></svg>
+  </span>
+  <span class="reel__text">Short on time? <span>Watch the work in 37 seconds</span></span>
+</button>
+<dialog class="reel-box" data-reel aria-label="Showreel, 37 seconds, with sound">
+  <video controls playsinline preload="none">
+    {hasSmall(src) && <source src={url('media/showreel-sm.mp4')} type="video/mp4" media="(max-width: 760px)" />}
+    <source src={url(src)} type="video/mp4" />
+  </video>
+  <button type="button" class="reel-box__close" data-reel-close autofocus>Close</button>
+</dialog>
 
 <script>
-  const box = document.querySelector<HTMLElement>('[data-reel]');
-  if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const box = document.querySelector<HTMLDialogElement>('[data-reel]');
+  const open = document.querySelector<HTMLButtonElement>('[data-reel-open]');
+  if (box && open) {
     const video = box.querySelector('video')!;
-    const sound = box.querySelector<HTMLButtonElement>('[data-reel-sound]')!;
-    const pause = box.querySelector<HTMLButtonElement>('[data-reel-pause]')!;
-    let stopped = false; // stopped by the visitor, so scrolling must not restart it
-    video.controls = false;
-    video.muted = true;
-    box.classList.add('is-auto');
-    video.addEventListener('playing', () => box.classList.add('is-running'), { once: true });
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); video.preload = 'auto'; } }, { rootMargin: '90% 0px' });
-    near.observe(box);
-    box.querySelector<HTMLElement>('.reel__bar')!.hidden = false;
-    const paint = () => {
-      sound.textContent = video.muted ? 'Play with sound' : 'Sound off';
-      sound.setAttribute('aria-pressed', String(!video.muted));
-      pause.textContent = video.paused ? 'Play' : 'Pause';
-    };
-    const play = () => video.play().catch(() => { video.muted = true; return video.play().catch(() => {}); });
-    ['play', 'pause', 'volumechange'].forEach((n) => video.addEventListener(n, paint));
-    sound.addEventListener('click', () => {
-      if (video.muted) { video.currentTime = 0; video.muted = false; stopped = false; play(); } else video.muted = true;
+    const lenis = () => (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
+    open.addEventListener('pointerenter', () => { video.preload = 'metadata'; }, { once: true });
+    open.addEventListener('click', () => {
+      box.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      lenis()?.stop();
+      video.currentTime = 0;
+      video.play().catch(() => {});
     });
-    const toggle = () => { stopped = !video.paused; if (stopped) video.pause(); else play(); };
-    pause.addEventListener('click', toggle);
-    video.addEventListener('click', toggle);
-    new IntersectionObserver(([e]) => { if (e.isIntersecting && !stopped) play(); else if (!e.isIntersecting) video.pause(); }, { threshold: 0.3 }).observe(box);
-    paint();
+    box.addEventListener('close', () => { video.pause(); document.documentElement.style.overflow = ''; lenis()?.start(); });
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.querySelector('[data-reel-close]')!.addEventListener('click', () => box.close());
+    video.addEventListener('ended', () => box.close());
   }
 </script>
 
 <style>
-  .reel { overflow: hidden; }
-  .reel__frame { position: relative; }
-  .reel video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .reel__frame :global(.reel__still) { position: absolute; inset: 0 0 auto; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0b0b; }
-  .reel__frame.is-auto video { opacity: 0; transition: opacity 350ms linear; }
-  .reel__frame.is-running video { opacity: 1; }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .reel__frame { animation: reel-open linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
-      @keyframes reel-open { from { transform: scale(0.62); } to { transform: none; } }
-    }
-  }
-  .reel__bar { position: absolute; left: var(--margin); bottom: clamp(0.8rem, 2.4vw, 2.4rem); display: flex; gap: 0.5rem; }
-  .reel__bar[hidden] { display: none; }
-  .reel__bar button { min-height: 2.75rem; padding: 0.55rem 1.15rem; border-radius: 999px; background: #0b0b0b; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; transition: background-color 200ms, color 200ms; }
-  .reel__bar .reel__sound { background: #fff; color: #0b0b0b; }
-  .reel__bar button:hover { background: #2a2a2a; }
-  .reel__bar .reel__sound:hover { background: #dcdcdc; }
-  @media (max-width: 760px) {
-    .reel__bar { position: static; padding: 0.9rem var(--margin) 0; }
-    .reel__bar .reel__sound { background: #0b0b0b; color: #fff; }
-    .reel__bar .reel__sound:hover { background: #2a2a2a; }
-    .reel__bar .reel__pause { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-  }
+  .reel { display: flex; align-items: center; gap: 1.1rem; text-align: left; }
+  .reel__still { position: relative; flex: none; width: clamp(8.5rem, 13vw, 13rem); aspect-ratio: 16 / 9; overflow: hidden; background: #0b0b0b; }
+  .reel__still :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+  .reel__still svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+  .reel__text { font-size: var(--step-0); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; max-width: 18ch; }
+  .reel__text span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+  @media (hover: hover) { .reel:hover .reel__still :global(img) { transform: scale(1.06); } }
+  .reel-box { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0b0b; color: #fff; }
+  .reel-box[open] { display: grid; place-items: center; animation: reel-in 260ms linear; }
+  .reel-box video { width: min(100vw, calc((100dvh - 8rem) * 16 / 9)); aspect-ratio: 16 / 9; background: #0b0b0b; }
+  .reel-box video:focus { outline: none; }
+  .reel-box__close { position: absolute; top: 1rem; right: var(--margin); min-height: 2.75rem; padding: 0.5rem 1.2rem; border-radius: 999px; background: #fff; color: #0b0b0b; font-weight: 600; }
+  @keyframes reel-in { from { opacity: 0; } }
 </style>

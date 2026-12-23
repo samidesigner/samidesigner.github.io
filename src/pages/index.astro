@@ -3,20 +3,12 @@ import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Fly from '../components/Fly.astro';
 import Reel from '../components/Reel.astro';
-import Film from '../components/Film.astro';
-import { profile, projects, byId, projectImage, projectUrl, url, image, slugify } from '../lib/site';
+import Needs from '../components/Needs.astro';
+import { profile, projects, byId, projectUrl, url, image, hasSmall } from '../lib/site';
 
-// Three projects told by their films, on the colour of their own paper.
-const sheets = [['standing', '#fee46a'], ['sill', '#c6d0d3'], ['due', '#e8d7ab']]
-  .map(([id, bg]) => ({ p: byId(id)!, bg })).filter((x) => x.p);
-// Every service leads to the projects that show it.
-const shows: Record<string, string> = { 'Brand identity': 'Brand Identity', 'Social media & campaigns': 'Social Media', 'Print & packaging': 'Print & Packaging', 'Advertising creatives': 'Campaigns', 'UI/UX & web design': 'UI/UX', 'Presentation design': 'Presentations' };
-const services = profile.expertise.map((e) => {
-  const list = projects.filter((p) => p.categories.includes(shows[e.title]));
-  return list.length === 1
-    ? { ...e, href: projectUrl(list[0]), see: `See ${list[0].title}` }
-    : { ...e, href: `${url('work/')}${list.length ? `?category=${slugify(shows[e.title])}` : ''}`, see: list.length ? `See ${list.length} projects` : 'See the work' };
-});
+// The home page is short on purpose: an opening, "What do you need?", four picked
+// projects, client work, contact. Everything else is one tap away on the Work page.
+const picks = ['merle', 'red-tape', 'standing', 'due'].map((id) => byId(id)!).filter(Boolean);
 const client = byId('vitruvia');
 const post = (n: number) => image(`projects/vitruvia/singles-${String(n).padStart(2, '0')}`);
 const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r) => r.map(post));
@@ -25,39 +17,32 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
   <Fly />
 
   <section class="say wrap" aria-label="Introduction">
-    <p class="say__text" data-words>{profile.hero.intro}</p>
-  </section>
-
-  <section class="do" aria-labelledby="do-title">
-    <div class="wrap do__grid">
-      <h2 id="do-title" class="h2 do__head">What I can take off your desk</h2>
-      <ul class="do__list" role="list">
-        {services.map((e) => (
-          <li>
-            <a class="do__item" href={e.href}>
-              <h3>{e.title}</h3>
-              <p>{e.text}</p>
-              <span class="do__see">{e.see}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="do__more">{profile.bio[2].split('. ').slice(0, 2).join('. ')}. <a class="link" href={url('about/')}>More about me</a></p>
+    <p class="say__text">{profile.hero.intro}</p>
+    <div class="say__more">
+      <Reel />
+      <a class="link say__about" href={url('about/')}>More about me</a>
     </div>
   </section>
 
-  <Reel />
+  <Needs />
 
-  <section class="sheets" aria-label="A website, a pitch deck and a report">
-    {sheets.map(({ p, bg }) => (
-      <article class="sheet" style={`--bg:${bg};--film-bg:${bg}`}>
-        <div class="sheet__film"><Film src={`media/${p.id}-film.mp4`} label={`${p.title}, short film without sound`} poster={image(`projects/${p.id}/film-poster`)} /></div>
-        <a class="sheet__foot wrap" href={projectUrl(p)}>
-          <h2 class="sheet__title">{p.title}</h2>
-          <p class="sheet__text">{p.subtitle}. <span>Open project</span></p>
-        </a>
-      </article>
-    ))}
+  <section class="picks wrap" aria-labelledby="picks-title">
+    <div class="picks__top">
+      <h2 id="picks-title" class="h2">Four to start with</h2>
+      <a class="link picks__all" href={url('work/')}>See all {projects.length} projects</a>
+    </div>
+    <ul class="picks__list" role="list">
+      {picks.map((p) => (
+        <li>
+          <a class="pick" href={projectUrl(p)} data-film={hasSmall(`media/${p.id}-film.mp4`) ? url(`media/${p.id}-film-sm.mp4`) : undefined}>
+            <span class="pick__pic" style={`background:${p.accent}`}><Img img={image(`projects/${p.id}/card`)} alt={p.cover.alt} sizes="(min-width: 761px) 56vw, 100vw" /></span>
+            <h3 class="pick__title">{p.title}</h3>
+            <p class="pick__sub">{p.subtitle}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="picks__end"><a class="btn" href={url('work/')}>See all {projects.length} projects</a></p>
   </section>
 
   {client && (
@@ -66,7 +51,7 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
         <div class="wall__rows" aria-hidden="true">
           {rows.map((r, i) => (
             <div class="wall__row" data-shift={i ? '1' : '-1'}>
-              {r.map((im) => <div class="wall__post"><Img img={im} alt="" sizes="(min-width: 900px) 22vw, 52vw" /></div>)}
+              {r.map((im) => <div class="wall__post"><Img img={im} alt="" sizes="(min-width: 900px) 18vw, 52vw" /></div>)}
             </div>
           ))}
         </div>
@@ -77,84 +62,81 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
       </a>
     </section>
   )}
-
-  <section class="index" id="work" aria-labelledby="index-title">
-    <div class="wrap">
-      <h2 id="index-title" class="h2 index__head">All work</h2>
-    </div>
-    <ul class="index__list" role="list">
-      {projects.map((p) => {
-        const im = projectImage(p, { src: p.homeImage || p.card || p.cover.src, alt: '' });
-        return (
-          <li class="index__item">
-            <a class="index__link wrap" href={projectUrl(p)}>
-              <h3 class="index__title">{p.title}</h3>
-              <p class="index__sub">{p.subtitle}</p>
-              <span class="index__pic" style={`background:${p.homeFill || p.accent}`}><Img img={im} alt="" sizes="(min-width: 900px) 34vw, 40vw" /></span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
 </Base>
 
 <script>
-  // The introduction darkens word by word as it is read; the client posts slide with the scroll.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const text = document.querySelector<HTMLElement>('[data-words]');
-    if (text) {
-      const words = text.textContent!.trim().split(/\s+/);
-      text.setAttribute('aria-label', text.textContent!.trim());
-      text.setAttribute('role', 'text');
-      text.innerHTML = words.map((w) => `<span aria-hidden="true">${w}</span>`).join(' ');
-    }
-    const spans = text ? [...text.children] as HTMLElement[] : [];
-    // Browsers with scroll timelines move the rows in CSS (see .wall__row), without any script.
-    const rows = CSS.supports('animation-timeline: view()') ? [] : [...document.querySelectorAll<HTMLElement>('[data-shift]')];
+  // With a mouse, a picked project shows its film while the pointer rests on it.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-film]').forEach((a) => {
+      let video: HTMLVideoElement | null = null, wait = 0;
+      a.addEventListener('pointerenter', () => {
+        wait = window.setTimeout(() => {
+          if (!video) {
+            video = Object.assign(document.createElement('video'), { src: a.dataset.film!, muted: true, loop: true, playsInline: true });
+            video.setAttribute('aria-hidden', 'true');
+            video.addEventListener('playing', () => a.classList.add('is-playing'));
+            a.querySelector('.pick__pic')!.append(video);
+          }
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        }, 160);
+      });
+      a.addEventListener('pointerleave', () => { clearTimeout(wait); a.classList.remove('is-playing'); video?.pause(); });
+    });
+  }
+  // Browsers with scroll timelines move the client posts in CSS (see .wall__row), without any script.
+  const rows = CSS.supports('animation-timeline: view()') || matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : [...document.querySelectorAll<HTMLElement>('[data-shift]')];
+  if (rows.length) {
     let queued = false;
     const paint = () => {
       queued = false;
-      const vh = innerHeight;
-      if (text) {
-        const r = text.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) {
-          const p = (vh * 0.86 - r.top) / (r.height + vh * 0.3) * (spans.length + 6);
-          spans.forEach((s, i) => { s.style.opacity = String(Math.min(1, Math.max(0.16, (p - i) / 5))); });
-        }
-      }
       rows.forEach((el) => {
         const r = el.parentElement!.getBoundingClientRect();
-        if (r.top > vh || r.bottom < 0) return;
-        const p = (vh - r.top) / (vh + r.height);
+        if (r.top > innerHeight || r.bottom < 0) return;
+        const p = (innerHeight - r.top) / (innerHeight + r.height);
         el.style.transform = `translate3d(${(Number(el.dataset.shift) * (p - 0.5) * 34).toFixed(2)}vw,0,0)`;
       });
     };
-    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
     paint();
   }
 </script>
 
 <style>
-  .say { padding-block: clamp(7rem, 24svh, 15rem) clamp(5rem, 16svh, 10rem); }
+  .say { display: grid; gap: clamp(1.8rem, 3vw, 3rem) var(--gutter); padding-block: clamp(5rem, 16svh, 9rem) clamp(4rem, 12svh, 7.5rem); }
   /* The introduction rises into the daylight at the end of the flight. */
-  :global(.fly.is-live) ~ .say { position: relative; z-index: 2; margin-top: -62svh; }
-  .say__text { font-size: clamp(1.9rem, 1rem + 3.9vw, 5.4rem); font-weight: 700; letter-spacing: -0.042em; line-height: 1.02; max-width: 21ch; max-width: min(100%, 25ch); }
+  :global(.fly.is-live) ~ .say { position: relative; z-index: 2; margin-top: -58svh; transition: opacity 420ms linear; }
+  :global(.fly.is-live:not(.is-day)) ~ .say { opacity: 0; transition-duration: 160ms; }
+  :global(.contact) { margin-top: 0; }
+  .say__text { font-size: clamp(1.5rem, 1.05rem + 1.9vw, 3.1rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.14; max-width: 31ch; text-wrap: pretty; }
+  .say__more { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.4rem; }
+  .say__about { font-weight: 500; }
+  @media (min-width: 1101px) {
+    .say { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; }
+    .say__more { flex-direction: column; align-items: flex-start; }
+  }
 
-  /* Each film is a full sheet that the next one slides over. */
-  .sheets { margin-top: clamp(4rem, 8vw, 9rem); }
-  .sheet { background: var(--bg); color: #0b0b0b; display: grid; overflow: hidden; }
-  .sheet__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 3rem; padding-block: 1.2rem 1.6rem; }
-  .sheet__title { font-size: clamp(2.8rem, 6.4vw, 7rem); font-weight: 800; font-stretch: 100%; letter-spacing: -0.05em; line-height: 0.84; transition: font-stretch 520ms var(--ease-out); }
-  .sheet__foot:hover .sheet__title, .sheet__foot:focus-visible .sheet__title { font-stretch: 120%; }
-  .sheet__text { max-width: 30ch; font-size: var(--step-1); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
-  .sheet__text span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; white-space: nowrap; }
-  /* A sheet taller than the screen first scrolls to its end, then waits there for the next one. */
-  @media (min-width: 901px) { .sheet { position: sticky; top: min(0px, calc(100svh - 56.25vw - clamp(5.2rem, 2.8rem + 5.4vw, 8.8rem))); } }
-  @media (max-width: 900px) { .sheet { position: relative; } .sheet :global(.film__toggle) { z-index: 1; bottom: auto; right: var(--margin); top: calc(100% + 0.9rem); } }
-  @media (min-width: 561px) and (max-width: 900px) { .sheet__foot { padding-right: calc(var(--margin) + 4rem); } }
+  .picks { padding-block: clamp(4.5rem, 9vw, 9rem); }
+  .picks__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 2rem; padding-bottom: clamp(1.6rem, 3vw, 3rem); }
+  .picks__all { font-weight: 600; }
+  .picks__list { display: grid; gap: clamp(2.2rem, 3.6vw, 4rem) var(--gutter); }
+  .pick { display: block; }
+  .pick__pic { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 2; }
+  .pick__pic :global(img), .pick__pic :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pick__pic :global(video) { opacity: 0; transition: opacity 260ms linear; }
+  .pick.is-playing .pick__pic :global(video) { opacity: 1; }
+  .pick__title { margin-top: 0.9rem; font-size: var(--step-2); font-weight: 740; letter-spacing: -0.035em; line-height: 1.05; }
+  .pick__sub { margin-top: 0.25rem; font-size: var(--step-0); line-height: 1.4; color: var(--muted); }
+  .pick:hover .pick__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+  .picks__end { margin-top: clamp(2.4rem, 4vw, 4rem); }
+  @media (min-width: 761px) {
+    /* Wide, narrow, narrow, wide: two calm rows that don't read as a template grid. */
+    .picks__list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .picks__list li:nth-child(4n + 1), .picks__list li:nth-child(4n) { grid-column: span 7; }
+    .picks__list li:nth-child(4n + 2), .picks__list li:nth-child(4n + 3) { grid-column: span 5; }
+    .pick__pic { aspect-ratio: auto; height: clamp(17rem, 35vw, 44rem); }
+    .picks__end { display: none; }
+  }
 
   .wall { position: relative; background: #dfe7ef; color: #0f1d5c; overflow: hidden; }
   .wall__link { display: block; padding-block: clamp(3rem, 7vw, 7rem) clamp(2.5rem, 5vw, 5rem); }
@@ -169,55 +151,10 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
       @keyframes wall-shift { from { transform: translate3d(calc(var(--to) * -1), 0, 0); } to { transform: translate3d(var(--to), 0, 0); } }
     }
   }
-  .wall__post { width: clamp(11.5rem, 22vw, 25rem); aspect-ratio: 4 / 5; background: #fff; overflow: hidden; }
+  @media (min-width: 901px) { .wall__row, .wall__row:nth-child(2) { margin-left: -23vw; } }
+  .wall__post { width: clamp(11.5rem, 17.5vw, 25rem); aspect-ratio: 4 / 5; background: #fff; overflow: hidden; }
   .wall__post :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .wall__foot { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding-top: clamp(4rem, 8vw, 8rem); }
-  .wall__title { font-size: clamp(2.6rem, 7.6vw, 9rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.86; max-width: 9ch; }
+  .wall__foot { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding-top: clamp(3.4rem, 5.5vw, 6rem); }
+  .wall__title { font-size: clamp(2.6rem, 6vw, 7rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.86; max-width: 9ch; }
   .wall__text { max-width: 26ch; font-size: var(--step-1); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
-
-  .index { padding-block: clamp(6rem, 11vw, 12rem) clamp(1rem, 4vw, 4rem); }
-  .index__head { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
-  .index__item { border-top: 1.5px solid var(--ink); }
-  .index__item:last-child { border-bottom: 1.5px solid var(--ink); }
-  .index__link { position: relative; display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); column-gap: var(--gutter); align-items: center; min-height: clamp(5.5rem, 8.2vw, 9rem); padding-block: 1rem; }
-  .index__title { position: relative; z-index: 2; font-size: clamp(1.75rem, 4vw, 4.8rem); font-weight: 780; font-stretch: 88%; letter-spacing: -0.045em; line-height: 0.9; transition: font-stretch 520ms var(--ease-out), translate 520ms var(--ease-out); }
-  .index__sub { font-size: var(--step-0); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; max-width: 27ch; }
-  .index__pic { overflow: hidden; }
-  .index__pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-
-  @media (hover: hover) and (min-width: 901px) {
-    .index__pic { position: absolute; z-index: 1; right: var(--margin); top: 50%; width: min(27vw, 32rem); aspect-ratio: 3 / 2; translate: 0 -50%; scale: 0.36; transform-origin: 100% 50%; transition: rotate 620ms var(--ease-out), scale 620ms var(--ease-out); pointer-events: none; }
-    .index__link:hover, .index__link:focus-visible { z-index: 5; }
-    .index__link:hover .index__pic, .index__link:focus-visible .index__pic { rotate: 3deg; scale: 1; }
-    .index__link:hover .index__title, .index__link:focus-visible .index__title { font-stretch: 118%; translate: 0.12em 0; }
-    .index__list:hover .index__link:not(:hover) { opacity: 0.32; }
-    .index__link { transition: opacity 260ms; }
-  }
-  @media (hover: none), (max-width: 900px) {
-    .index__link { grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 32vw, 15rem); row-gap: 0.4rem; padding-block: 1.1rem; }
-    .index__pic { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 4 / 3; }
-    .index__title { align-self: end; }
-    .index__sub { align-self: start; font-size: 0.98rem; }
-  }
-
-  .do { padding-block: 0 clamp(5rem, 10vw, 11rem); }
-  .do__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(2.5rem, 4vw, 4.5rem); }
-  .do__head { grid-column: 1 / span 4; max-width: 8ch; }
-  .do__list { grid-column: 5 / -1; border-bottom: 1.5px solid var(--ink); }
-  .do__item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2.2fr); column-gap: var(--gutter); align-items: baseline; padding-block: clamp(1.1rem, 1.5vw, 1.6rem); border-top: 1.5px solid var(--ink); }
-  .do__item h3 { font-size: var(--step-2); font-weight: 720; letter-spacing: -0.035em; line-height: 1.05; }
-  .do__item p { font-size: var(--step-0); line-height: 1.45; color: var(--muted); max-width: 44ch; }
-  .do__see { justify-self: end; font-weight: 600; letter-spacing: -0.01em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; white-space: nowrap; }
-  .do__more { grid-column: 5 / -1; font-size: var(--step-1); font-weight: 500; line-height: 1.4; letter-spacing: -0.015em; max-width: 40ch; }
-  @media (hover: hover) {
-    .do__item h3 { transition: translate 420ms var(--ease-out); }
-    .do__item:hover h3 { translate: 0.35em 0; }
-    .do__item p { transition: color 250ms; }
-    .do__item:hover p { color: var(--ink); }
-  }
-  @media (max-width: 1100px) { .do__head, .do__list, .do__more { grid-column: 1 / -1; } .do__head { max-width: none; } }
-  @media (max-width: 760px) {
-    .do__item { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.35rem; }
-    .do__item p { grid-column: 1 / -1; grid-row: 2; }
-  }
 </style>

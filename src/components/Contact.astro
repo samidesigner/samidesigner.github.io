@@ -1,5 +1,6 @@
 ---
 import { profile, url } from '../lib/site';
+import { needs } from '../lib/needs';
 const c = profile.contact;
 const [first, ...rest] = c.heading.split(' ');
 const year = new Date().getFullYear();
@@ -8,7 +9,6 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}${c.w
 <footer class="contact tone-dark" id="contact" data-tone="dark">
   <div class="wrap">
     <div class="contact__top">
-      <p class="contact__label">Got a brand, a campaign or a deck in mind?</p>
       <p class="label contact__avail">{profile.availability}</p>
     </div>
     <h2 class="contact__title" data-lines>
@@ -16,7 +16,13 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}${c.w
       <span class="line-mask"><span style="--i:1">{rest.slice(-1)}</span></span>
     </h2>
     <div class="contact__grid">
-      <p class="contact__text" data-reveal>{c.text}</p>
+      <div class="contact__ask" data-reveal>
+        <p class="contact__text">What do you need? Tap it, add a few lines, and I'll reply the same day.</p>
+        <p class="contact__needs">
+          {needs.map((n) => <a href="#contact" data-need={n.label}>{n.label}</a>)}
+          <a href="#contact" data-need="Something else">Something else</a>
+        </p>
+      </div>
       <div class="contact__email" data-reveal style="--d:1">
         <a class="contact__mail" href={`mailto:${c.email}`}>
           <span set:html={c.email.replace('@', '<wbr>@')} />
@@ -34,13 +40,13 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}${c.w
           </button>
         </div>
         <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
-      </div>
-      <ul class="contact__links" role="list" data-reveal style="--d:2">
+      <ul class="contact__links" role="list">
         {profile.social.filter((s) => s.url).map((s) => (
           <li><a class="arrow-link" href={s.url} target="_blank" rel="noopener me"><span class="link">{s.label}</span><span aria-hidden="true">↗</span></a></li>
         ))}
         <li><a class="arrow-link" href={url(profile.resume.file)} download><span class="link">{profile.resume.label}</span><span aria-hidden="true">↓</span></a></li>
       </ul>
+      </div>
     </div>
     <div class="contact__bottom">
       <p class="label">© {year} {profile.name}</p>
@@ -61,13 +67,11 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}${c.w
   }
   .contact .label { color: rgba(255, 255, 255, 0.62); }
   .contact .label--ink { color: var(--on-dark); }
-  .contact__label { font-size: var(--step-1); letter-spacing: -0.015em; color: var(--on-dark); }
-  .contact__time {  }
   .contact__top { align-items: center; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .contact__avail { display: inline-flex; align-items: center; gap: 0.6rem; }
   .contact__title {
-    margin-top: var(--space-l);
-    font-size: clamp(3.6rem, 14.2vw, 17rem);
+    margin-top: clamp(1rem, 2vw, 2rem);
+    font-size: clamp(3.3rem, 10.4vw, 12.5rem);
     font-weight: 800;
     font-stretch: 112%;
     line-height: 0.82;
@@ -80,10 +84,14 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}${c.w
     gap: var(--space-m) var(--gutter);
     margin-top: var(--space-l);
     padding-bottom: var(--space-xl);
-    align-items: end;
+    align-items: start;
   }
-  .contact__text { grid-column: 1 / span 4; color: rgba(255, 255, 255, 0.78); max-width: 34ch; }
-  .contact__email { grid-column: 5 / span 6; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .contact__ask { grid-column: 1 / span 7; }
+  .contact__text { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.015em; line-height: 1.35; max-width: 30ch; }
+  .contact__needs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; max-width: 40rem; }
+  .contact__needs a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.4rem 1.25rem; border-radius: 999px; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; background: #fff; color: #0b0b0b; transition: background-color 180ms; }
+  .contact__needs a:hover { background: #c9c9c9; }
+  .contact__email { grid-column: 8 / span 5; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
   .contact__mail {
     display: inline-flex;
     align-items: center;
@@ -100,13 +108,13 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}${c.w
   .contact__mail svg { flex: none; transition: transform 400ms var(--ease-out); }
   .contact__mail:hover svg { transform: translate(3px, -3px); }
   .contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-  .wa-btn { --bg: #ffffff; --fg: #0b0b0b; }
+  .wa-btn { --bg: transparent; --fg: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); }
   .wa-btn:hover { color: #0b0b0b; }
-  .wa-btn::before { background: #d6d6d6; }
+  .wa-btn::before { background: #ffffff; }
   .copy-btn { --fg: var(--on-dark); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32); }
   .copy-btn.is-copied { --bg: #48d17a; --fg: #0b0b0b; box-shadow: none; }
-  .contact__links { grid-column: 11 / span 2; display: grid; gap: 0.55rem; justify-items: start; }
-  .contact__links a { font-size: var(--step-1); letter-spacing: -0.01em; }
+  .contact__links { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; }
+  .contact__links a { font-size: var(--step-0); letter-spacing: -0.01em; }
   .contact__bottom {
     display: flex;
     justify-content: space-between;
@@ -117,12 +125,9 @@ const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, '')}${c.w
   }
   .back-top:hover { color: var(--accent); }
   @media (max-width: 960px) {
-    .contact__text { grid-column: 1 / -1; }
-    .contact__email { grid-column: 1 / span 8; }
-    .contact__links { grid-column: 9 / span 4; justify-self: end; }
+    .contact__ask, .contact__email { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
-    .contact__email, .contact__links { grid-column: 1 / -1; justify-self: start; }
     .contact__bottom { flex-direction: column; }
   }
 </style>

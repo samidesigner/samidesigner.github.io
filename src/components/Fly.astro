@@ -1,5 +1,6 @@
 ---
-// The opening of the home page: one camera flight through eight projects.
+// The opening of the home page: one short camera flight through three projects.
+// Three is on purpose: enough to impress, over before anyone wonders how long it takes.
 // The engine is src/scripts/fly.ts, the positions are in src/data/fly.json.
 import data from '../data/fly.json';
 import { profile, byId, projectUrl, url } from '../lib/site';
@@ -55,8 +56,8 @@ const letters = (t: string) => [...t];
               <span class="sr-only">{profile.name}, {profile.role}.</span>
             </h1>
             <div class="fly__lead">
-              <p class="fly__sub">{profile.role}. Scroll to fly through the work.</p>
-              <p class="fly__ctas"><a class="btn" href="#work">See all work</a><a class="btn btn--ghost" href="#contact">Start a project</a></p>
+              <p class="fly__sub">{profile.role}. Scroll to step inside.</p>
+              <p class="fly__ctas"><a class="btn" href="#work">See my work</a><a class="btn btn--ghost" href="#contact">Start a project</a></p>
             </div>
             <a class="sr-only" href={projectUrl(s.p)} data-open>{s.p.title}: {s.p.subtitle}</a>
           </div>
@@ -70,7 +71,7 @@ const letters = (t: string) => [...t];
     ))}
     <nav class="fly__nav" aria-label="Jump to a project">
       {scenes.map((s, i) => <button type="button" data-tab aria-current={i === 0 ? 'true' : undefined}><span>{s.p.title}</span></button>)}
-      <a href="#work">All work</a>
+      <a href={url('work/')}>All work</a>
     </nav>
   </div>
 </section>
@@ -114,7 +115,7 @@ const letters = (t: string) => [...t];
   /* With the flight: one sticky screen, everything layered over the canvas. */
   /* The picture is as tall as the screen ever gets on a phone (lvh), so nothing moves or shows
      underneath when the address bar slides away; the words keep clear of the bar (--bar). */
-  .fly.is-live { --bar: calc(100lvh - 100svh); height: calc(var(--n) * 82svh + 100lvh); }
+  .fly.is-live { --bar: calc(100lvh - 100svh); height: calc(var(--n) * 64svh + 100lvh); }
   .is-live .fly__view { position: sticky; top: 0; height: 100lvh; overflow: hidden; background: #b5aaa3; }
   .is-live .fly__poster { display: block; position: absolute; max-width: none; animation: fly-settle 1500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
   .is-live .fly__view::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(farthest-corner, transparent, rgba(0, 0, 0, 0.0375) 50%, rgba(0, 0, 0, 0.085) 75%, rgba(0, 0, 0, 0.15)); }
@@ -149,7 +150,7 @@ const letters = (t: string) => [...t];
   .fly__nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
   .fly[data-foot='light'] .fly__nav { color: #0b0b0b; }
 
-  @media (max-width: 1400px) {
+  @media (max-width: 1100px) {
     /* Narrower screens: the names become short lines, still there to tap. */
     .fly__nav { gap: 0 !important; }
     .fly__nav button { position: relative; width: 1.6rem; height: 2.75rem; padding: 0; opacity: 1; }
@@ -165,7 +166,7 @@ const letters = (t: string) => [...t];
     .fly__scene--first .fly__sub { max-width: none; }
   }
   @media (max-width: 1100px) and (orientation: portrait) {
-    .fly.is-live { height: calc(var(--n) * 70svh + 100lvh); }
+    .fly.is-live { height: calc(var(--n) * 58svh + 100lvh); }
     .is-live .fly__nav { left: calc(var(--margin) - 0.15rem); right: var(--margin); }
     .fly__nav a { margin-left: auto; padding-left: 1rem; }
     .fly__nav button { width: auto; flex: 1 1 0; max-width: 2.2rem; }

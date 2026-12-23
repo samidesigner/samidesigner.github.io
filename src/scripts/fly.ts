@@ -324,6 +324,7 @@ export function initFly(root: HTMLElement) {
     const tone = i === n - 1 && f > 0.62 ? 'light' : f > 0.72 && i < n - 1 ? scenes[i + 1].tone : scenes[i].tone;
     if (html.dataset.hero !== tone) html.dataset.hero = tone;
     root.classList.toggle('is-leaving', i === n - 1 && f > 0.45);
+    root.classList.toggle('is-day', i === n - 1 && f > 0.76);   // bright enough to read the introduction
     const foot = tone === scenes[cur].tone ? scenes[cur].foot ?? tone : tone;
     if (root.dataset.foot !== foot) root.dataset.foot = foot;
     if (cur !== shown) {
@@ -378,7 +379,7 @@ export function initFly(root: HTMLElement) {
     if (slow > 23 && quality > 0.5 && !moving && readyT && now - readyT > 600) { quality *= slow > 34 ? 0.68 : 0.82; slow = 16; resize = true; }
   };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { draw = true; wake(); } else delete html.dataset.hero; }).observe(root);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { draw = true; wake(); } else { root.classList.add('is-day'); delete html.dataset.hero; } }).observe(root);
   document.addEventListener('visibilitychange', () => { draw = true; wake(); });
   addEventListener('resize', () => { resize = true; draw = true; });
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { mouse[0] = (e.clientX / innerWidth - 0.5) * -2; mouse[1] = (e.clientY / innerHeight - 0.5) * -2; }, { passive: true });
