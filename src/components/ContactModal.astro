@@ -1,41 +1,47 @@
 ---
 // The contact form. It opens over any page from every "Contact" and "Start a project"
-// button. The easy question comes first, and the picture on the left answers it with
-// a project. A button with data-need="Packaging" opens it with that choice ticked.
+// button. The easy question comes first, and the panel beside it answers with a project.
+// Its picture is always shown whole, at its own proportions: never crop it to fill the panel. A button with data-need="Packaging" opens it with that choice ticked.
 import { profile, image } from '../lib/site';
 import { needs } from '../lib/needs';
 const c = profile.contact;
 const waNumber = (c.whatsapp || '').replace(/[^0-9]/g, '');
-const small = (im: { srcset: string; src: string }) => im.srcset.split(',').map((x) => x.trim().split(' ')).find(([, w]) => parseInt(w) >= 960)?.[0] ?? im.src;
 const pics = [
-  { need: '', src: small(image('projects/merle/card')), bg: '#e98b17', at: '34% 50%', name: 'Merle' },
-  ...needs.map((n) => ({ need: n.label, src: small(n.img), bg: n.bg, at: n.at, name: n.p.title })),
+  { need: '', img: image('projects/merle/card'), bg: '#e98b17', name: 'Merle', sub: 'Brand, product and campaign for a hearing aid' },
+  ...needs.map((n) => ({ need: n.label, img: n.img, bg: n.bg, name: n.p.title, sub: n.p.subtitle })),
 ];
 ---
 <div class="cm" data-cm hidden>
   <div class="cm__backdrop" data-cm-close></div>
-  <div class="cm__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cm-title" data-cm-panel>
+  <div class="cm__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-describedby="cm-lead" data-cm-panel>
     <button class="cm__close" type="button" aria-label="Close" data-cm-close>
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
     </button>
 
-    <div class="cm__art" aria-hidden="true">
-      {pics.map((p, i) => <img class:list={[{ 'is-on': i === 0 }]} data-need={p.need} data-src={p.src} alt="" style={`background:${p.bg};object-position:${p.at}`} />)}
+    <div class="cm__side" data-cm-side style={`background-color:${pics[0].bg}`}>
+      <div class="cm__intro">
+        <h2 id="cm-title" class="cm__title" tabindex="-1" data-cm-title>Tell me what you're building.</h2>
+        <p id="cm-lead" class="cm__lead">A few lines is enough. I'll reply the same day.</p>
+      </div>
+      <div class="cm__art" aria-hidden="true">
+        {pics.map((p, i) => (
+          <div class:list={['cm__pic', { 'is-on': i === 0 }]} data-need={p.need} data-bg={p.bg}>
+            <p><b>{p.name}</b> {p.sub}</p>
+            <img data-src={p.img.src} data-srcset={p.img.srcset} sizes="(min-width: 1280px) 620px, 50vw" width={p.img.w} height={p.img.h} alt="" />
+          </div>
+        ))}
+      </div>
     </div>
 
     <form class="cm__form" data-cm-form novalidate>
-      <div class="cm__intro">
-        <h2 id="cm-title" class="cm__title" tabindex="-1" data-cm-title>Tell me what you're building.</h2>
-        <p class="cm__lead">A few lines is enough. I'll reply the same day.</p>
-      </div>
-      <fieldset class="cm__needs" data-cm-needs aria-required="true">
+      <fieldset class="cm__needs" data-cm-needs aria-describedby="cm-e-need">
         <legend>What do you need?</legend>
         <div class="cm__chips">
           {[...needs.map((n) => n.label), 'Something else'].map((n) => (
             <label class="cm__chip"><input type="checkbox" name="need" value={n} /><span>{n}</span></label>
           ))}
         </div>
-        <em class="cm__err" aria-live="polite" data-cm-err-needs></em>
+        <em id="cm-e-need" class="cm__err" data-cm-err-needs></em>
       </fieldset>
       <label class="cm__field">
         <span>What is it for? <i>Optional</i></span>
@@ -44,13 +50,13 @@ const pics = [
       <div class="cm__row">
         <label class="cm__field" data-cm-name>
           <span>Your name</span>
-          <input name="name" type="text" autocomplete="name" required aria-required="true" />
-          <em class="cm__err" aria-live="polite" data-cm-err-name></em>
+          <input name="name" type="text" autocomplete="name" enterkeyhint="next" required aria-describedby="cm-e-name" />
+          <em id="cm-e-name" class="cm__err" data-cm-err-name></em>
         </label>
         <label class="cm__field" data-cm-contact>
           <span>Email or WhatsApp number</span>
-          <input name="contact" type="text" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-required="true" />
-          <em class="cm__err" aria-live="polite" data-cm-err></em>
+          <input name="contact" type="text" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required aria-describedby="cm-e-contact" />
+          <em id="cm-e-contact" class="cm__err" data-cm-err></em>
         </label>
       </div>
       <label class="cm__field">
@@ -58,7 +64,7 @@ const pics = [
         <input name="company" type="text" autocomplete="organization" />
       </label>
       <input class="cm__hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <p class="cm__sum" role="alert" data-cm-sum hidden></p>
+      <p class="sr-only" role="alert" data-cm-sum hidden></p>
       <div class="cm__actions">
         <button class="btn cm__send" type="submit" value="direct">
           <span class="cm__spin" aria-hidden="true"></span>
@@ -122,16 +128,21 @@ const pics = [
     const okText = root.querySelector('[data-cm-ok-text]');
     const sum = root.querySelector('[data-cm-sum]');
     const title = root.querySelector('[data-cm-title]');
-    const art = [...root.querySelectorAll('.cm__art img')];
+    const side = root.querySelector('[data-cm-side]');
+    const art = [...root.querySelectorAll('.cm__pic')];
     // The picture follows the last thing ticked.
+    let want = null;
     function picture(need) {
-      const img = art.find((x) => x.dataset.need === need) || art[0];
-      if (!img.src) img.src = img.dataset.src;
-      const put = () => art.forEach((x) => { x.classList.toggle('was-on', x.classList.contains('is-on') && x !== img); x.classList.toggle('is-on', x === img); });
+      const pic = art.find((x) => x.dataset.need === need) || art[0];
+      const img = pic.querySelector('img');
+      side.style.backgroundColor = pic.dataset.bg;
+      want = pic;
+      if (!img.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; }
+      const put = () => { if (want === pic) art.forEach((x) => { x.classList.toggle('was-on', x.classList.contains('is-on') && x !== pic); x.classList.toggle('is-on', x === pic); }); };
       if (img.complete && img.naturalWidth) put(); else img.decode().then(put, put);
     }
-    const shake = (el) => { el.classList.remove('is-error'); void el.offsetWidth; el.classList.add('is-error'); };
-    const clearErr = (el, e) => { el.classList.remove('is-error'); e.textContent = ''; };
+    const shake = (el) => { el.classList.remove('is-error'); void el.offsetWidth; el.classList.add('is-error'); el.querySelectorAll('input').forEach((x) => x.setAttribute('aria-invalid', 'true')); };
+    const clearErr = (el, e) => { el.classList.remove('is-error'); e.textContent = ''; el.querySelectorAll('input').forEach((x) => x.removeAttribute('aria-invalid')); };
     function validate() {
       const fd = new FormData(form);
       const name = String(fd.get('name') || '').trim();
@@ -140,20 +151,20 @@ const pics = [
       const isEmail = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(contact);
       const isPhone = /^\+?[0-9\s\-()]{7,}$/.test(contact) && contact.replace(/\D/g, '').length >= 7;
       let first = null;
+      if (!picked) { needsErr.textContent = 'Pick at least one.'; shake(needsField); first = first || needsField.querySelector('input'); }
+      else clearErr(needsField, needsErr);
       if (!name) { nameErr.textContent = 'Please add your name.'; shake(nameField); first = first || nameField.querySelector('input'); }
       else clearErr(nameField, nameErr);
       if (!contact) { err.textContent = 'Please add your email or WhatsApp number.'; shake(contactField); first = first || contactField.querySelector('input'); }
       else if (!isEmail && !isPhone) { err.textContent = 'That doesn\'t look like an email or phone number.'; shake(contactField); first = first || contactField.querySelector('input'); }
       else clearErr(contactField, err);
-      if (!picked) { needsErr.textContent = 'Pick at least one.'; shake(needsField); first = first || needsField.querySelector('input'); }
-      else clearErr(needsField, needsErr);
       const missing = [];
+      if (!picked) missing.push('what you need');
       if (!name) missing.push('your name');
       if (!contact || (!isEmail && !isPhone)) missing.push(!contact ? 'your email or WhatsApp number' : 'a valid email or phone number');
-      if (!picked) missing.push('what you need (tap one of the options)');
       if (first) {
         sum.textContent = `Almost there. Please add ${missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0]}.`;
-        sum.hidden = false; sum.classList.remove('is-in'); void sum.offsetWidth; sum.classList.add('is-in');
+        sum.hidden = false;
         const target = first.closest('.cm__field, .cm__needs') || first;
         target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
         if (first.type !== 'checkbox') first.focus({ preventScroll: true });
@@ -195,10 +206,11 @@ const pics = [
       if (!root.hidden) return;
       if (need) needsField.querySelectorAll('input').forEach((x) => { x.checked = x.value === need; });
       picture(need || needsField.querySelector('input:checked')?.value || '');
-      clearErr(needsField, needsErr); sum.hidden = true; panel.scrollTo({ top: 0 });
+      clearErr(needsField, needsErr); clearErr(nameField, nameErr); clearErr(contactField, err); sum.hidden = true;
       lastFocus = document.activeElement;
       if (document.documentElement.classList.contains('menu-open')) document.querySelector('[data-menu-btn]')?.click();
       root.hidden = false;
+      panel.scrollTo({ top: 0 });
       document.documentElement.classList.add('cm-open');
       if (!document.querySelector('link[data-w3f]')) { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://api.web3forms.com'; l.crossOrigin = ''; l.dataset.w3f = '1'; document.head.appendChild(l); }
       lenis()?.stop?.();
@@ -285,8 +297,8 @@ const pics = [
           .then((r) => r.text().then((t) => { let j = {}; try { j = JSON.parse(t); } catch (_) { j = { message: `Reply ${r.status}` }; } return { resOk: r.ok, j, status: r.status }; }))
           .then(({ resOk, j, status }) => {
             if (!resOk || String(j.success) === 'false') throw new Error(status === 429 ? 'The form service is busy right now (too many messages in a short time).' : (j.message || `Reply ${status}`));
-            okText.textContent = `Thanks${name ? `, ${name.split(' ')[0]}` : ''}. I'll get back to you as soon as possible at ${contact}.`;
-            form.reset();
+            okText.textContent = `Thanks${name ? `, ${name.split(' ')[0]}` : ''}. I'll reply the same day at ${contact}.`;
+            form.reset(); picture('');
             panel.scrollTo({ top: 0 }); panel.classList.add('is-ok');
             ok.hidden = false;
             requestAnimationFrame(() => requestAnimationFrame(() => ok.classList.add('is-in')));
@@ -321,8 +333,8 @@ const pics = [
   .cm__backdrop { position: absolute; inset: 0; background: rgba(11, 11, 11, 0.62); opacity: 0; transition: opacity 300ms linear; }
   .cm.is-open .cm__backdrop { opacity: 1; }
   .cm__panel {
-    position: relative; width: min(100%, 70rem); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain;
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    position: relative; width: min(100%, 76rem); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     background: #fff; color: #0b0b0b;
     opacity: 0; transform: translateY(28px);
     transition: opacity 220ms linear, transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -330,22 +342,32 @@ const pics = [
   .cm.is-open .cm__panel { opacity: 1; transform: none; }
   .cm.is-closing .cm__panel, .cm.is-closing .cm__backdrop { transition-duration: 220ms; }
 
-  .cm__close { position: absolute; top: 0.9rem; right: 0.9rem; z-index: 3; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; color: #0b0b0b; background: #fff; transition: background-color 200ms, color 200ms; }
+  /* Stays in the corner while the form scrolls. */
+  .cm__close { position: sticky; top: 0.9rem; grid-area: 1 / 1 / -1 / -1; align-self: start; justify-self: end; margin: 0.9rem 0.9rem 0 0; z-index: 4; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; color: #0b0b0b; background: #fff; transition: background-color 200ms, color 200ms; }
   .cm__close:hover { background: #0b0b0b; color: #fff; }
 
-  .cm__art { position: sticky; top: 0; align-self: stretch; min-height: min(44rem, calc(100dvh - 2rem)); overflow: hidden; background: #e98b17; }
-  .cm__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 100% 0); }
-  .cm__art img.was-on { clip-path: inset(0); z-index: 1; }
-  .cm__art img.is-on { clip-path: inset(0); z-index: 2; transition: clip-path 560ms cubic-bezier(0.76, 0, 0.18, 1); }
+  .cm__side { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; transition: background-color 420ms linear; }
+  .cm__intro { padding: clamp(1.6rem, 3vw, 2.8rem) clamp(1.6rem, 3vw, 2.8rem) 0; }
+  .cm__art { display: grid; align-items: end; }
+  .cm__pic { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s 560ms; }
+  .cm__pic p { padding: 0 clamp(1.6rem, 3vw, 2.8rem) 0.9rem; font-size: 1rem; line-height: 1.35; opacity: 0; }
+  .cm__pic b { display: block; font-weight: 700; }
+  .cm__pic img { display: block; width: 100%; height: auto; clip-path: inset(0 0 100% 0); }
+  .cm__pic.was-on { z-index: 1; }
+  .cm__pic.was-on img { clip-path: inset(0); }
+  .cm__pic.is-on { visibility: visible; z-index: 2; transition: none; }
+  .cm__pic.is-on p { opacity: 1; transition: opacity 260ms 160ms linear; }
+  .cm__pic.is-on img { clip-path: inset(0); transition: clip-path 560ms cubic-bezier(0.76, 0, 0.18, 1); }
 
-  .cm__form { display: grid; gap: clamp(1.25rem, 2.6dvh, 1.8rem); align-content: center; padding: clamp(1.6rem, 3.4vw, 3.4rem); }
-  .cm__title { font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); font-weight: 780; line-height: 0.96; letter-spacing: -0.045em; max-width: 13ch; }
+  .cm__form { grid-area: 1 / 2; display: grid; gap: clamp(1.25rem, 2.6dvh, 1.8rem); align-content: center; padding: clamp(1.6rem, 3vw, 2.8rem); }
+  .cm__title { font-size: clamp(2.1rem, 1.2rem + 2.3vw, 3.6rem); font-weight: 780; line-height: 0.96; letter-spacing: -0.045em; max-width: 11ch; }
   .cm__title:focus { outline: none; }
-  .cm__lead { margin-top: 0.7rem; font-size: 1.05rem; color: #55524e; }
+  .cm__lead { margin-top: 0.7rem; font-size: 1.1rem; font-weight: 500; }
 
   .cm__needs { border: 0; padding: 0; margin: 0; min-width: 0; }
   .cm__needs legend, .cm__field > span { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
   .cm__field i { font-style: normal; font-weight: 400; color: #6b6762; margin-left: 0.35em; }
+  .cm__needs legend { padding: 0; }
   .cm__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
   .cm__chip { position: relative; cursor: pointer; }
   .cm__chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -364,9 +386,6 @@ const pics = [
   .cm__err { display: block; font-style: normal; font-size: 0.95rem; font-weight: 500; color: var(--orange); padding-top: 0.4rem; }
   .cm__err:empty { display: none; }
   .cm__needs.is-error .cm__chip span { box-shadow: inset 0 0 0 1.5px var(--orange); }
-  .cm__sum { padding: 0.8rem 1rem; background: #fbe6e0; color: #7c1f0d; font-size: 1rem; line-height: 1.4; }
-  .cm__sum[hidden] { display: none; }
-
   .cm__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; }
   .cm__send { --bg: #0b0b0b; --fg: #fff; --accent: #2f2f2f; --accent-ink: #fff; min-height: 3.4rem; padding-inline: 1.9rem; font-size: 1.1rem; font-weight: 600; }
   .cm__send:disabled { opacity: 0.8; }
@@ -398,7 +417,7 @@ const pics = [
   .cm__ok .btn { --bg: #0b0b0b; --fg: #fff; font-weight: 600; }
   .cm__ok .btn--ghost { --bg: transparent; --fg: #0b0b0b; box-shadow: inset 0 0 0 1.5px #0b0b0b; }
   .cm__ok-link { min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; }
-  .cm__done { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; min-height: 22rem; padding: clamp(1.6rem, 3.4vw, 3.4rem); }
+  .cm__done { grid-area: 1 / 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; min-height: 22rem; padding: clamp(1.6rem, 3.4vw, 3.4rem); }
   .cm__done[hidden] { display: none; }
   .cm__check { width: 64px; height: 64px; color: #14804a; }
   .cm__check circle { stroke-dasharray: 190; stroke-dashoffset: 190; animation: cmDraw 600ms var(--ease-out) forwards; }
@@ -411,23 +430,37 @@ const pics = [
 
   :global(html.cm-open) { overflow: hidden; }
 
-  @media (max-width: 820px) {
-    /* On a phone the form is the page: no picture, nothing behind it. */
+  @media (max-width: 820px), (max-height: 520px) {
+    /* On a phone the form is the page: the colour stays, the picture makes room for the fields. */
     .cm { padding: 0; place-items: stretch; }
-    .cm__panel { grid-template-columns: minmax(0, 1fr); width: 100%; height: 100dvh; max-height: none; }
+    .cm__panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; width: 100%; height: 100dvh; max-height: none; }
     .cm__art { display: none; }
-    .cm__form { align-content: start; padding: 1.2rem var(--margin) calc(1.6rem + env(safe-area-inset-bottom)); }
+    .cm__intro { padding: 1.1rem var(--margin) 1.1rem; }
+    .cm__lead { margin-top: 0.5rem; font-size: 1rem; }
+    .cm__form { grid-area: 2 / 1; align-content: start; gap: 1.15rem; padding: 1.2rem var(--margin) calc(1.6rem + env(safe-area-inset-bottom)); }
     .cm__title { max-width: calc(100% - 3.4rem); }
-    .cm__done { grid-column: 1; }
+    .cm__done { grid-area: 2 / 1; }
+  }
+  @media (min-width: 600px) and (max-width: 820px) and (min-height: 700px) {
+    /* A tablet has room for the picture next to the title. */
+    .cm__side { flex-direction: row; align-items: end; gap: 0; }
+    .cm__intro { flex: 1; padding-bottom: 1.6rem; }
+    .cm__title { max-width: 9ch; }
+    .cm__art { display: grid; flex: none; width: 52%; }
+    .cm__pic p { display: none; }
+    .cm__form { gap: 1.7rem; padding-top: 2.2rem; }
   }
   @media (max-width: 480px) {
     .cm__row { grid-template-columns: minmax(0, 1fr); gap: inherit; }
-    .cm__row { gap: 1.25rem; }
+    .cm__row { gap: 1.15rem; }
+    .cm__chips { gap: 0.45rem; margin-top: 0.55rem; }
+    .cm__field input { padding-block: 0.4rem 0.45rem; }
+    .cm__field textarea { min-height: 2.2em; padding-block: 0.4rem 0.45rem; }
     .cm__send { width: 100%; justify-content: center; }
     .cm__chip span { padding-inline: 0.9rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cm__panel, .cm__backdrop, .cm__art img, .cm__ok-card { transition: none !important; transform: none !important; }
+    .cm__panel, .cm__backdrop, .cm__side, .cm__pic, .cm__pic p, .cm__pic img, .cm__ok-card { transition: none !important; transform: none !important; }
     .cm__check circle, .cm__check path, .cm__ok.is-in .cm__ok-tick circle, .cm__ok.is-in .cm__ok-tick path { animation: none; stroke-dashoffset: 0; }
   }
 </style>

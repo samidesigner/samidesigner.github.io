@@ -130,11 +130,10 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
   .pick:hover .pick__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
   .picks__end { margin-top: clamp(2.4rem, 4vw, 4rem); }
   @media (min-width: 761px) {
-    /* Wide, narrow, narrow, wide: two calm rows that don't read as a template grid. */
-    .picks__list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    /* Wide, narrow, narrow, wide, with the titles on one line. Every picture keeps its own proportions. */
+    .picks__list { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
     .picks__list li:nth-child(4n + 1), .picks__list li:nth-child(4n) { grid-column: span 7; }
     .picks__list li:nth-child(4n + 2), .picks__list li:nth-child(4n + 3) { grid-column: span 5; }
-    .pick__pic { aspect-ratio: auto; height: clamp(17rem, 35vw, 44rem); }
     .picks__end { display: none; }
   }
 
