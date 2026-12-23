@@ -202,8 +202,256 @@
       }
     ],
     "related": [
-      "murro",
-      "knuckle"
+      "knuckle",
+      "overcast"
+    ]
+  },
+  {
+    "id": "elsewhere",
+    "slug": "elsewhere-clinic-app-website",
+    "title": "Elsewhere",
+    "subtitle": "App, website and identity for a clinic with no waiting room",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "UI/UX",
+      "Web Design",
+      "Brand Identity",
+      "Motion"
+    ],
+    "tags": [
+      "App design",
+      "Healthcare",
+      "Booking website",
+      "Wayfinding",
+      "Posters"
+    ],
+    "summary": "You book, you stay at home, and the clinic watches the doctor for you. The app never shows the time of your appointment. It shows the only time you can use: when to put your shoes on.",
+    "role": "Naming, identity, app, website, signs, posters and art direction",
+    "deliverables": [
+      "Wordmark",
+      "Twelve app screens",
+      "Booking website",
+      "Door signs",
+      "Posters",
+      "Film"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 2,
+    "published": true,
+    "accent": "#CF3357",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A clinic corridor with five raspberry chairs against a mint wall, a clock and one open raspberry door."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-07",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Take the waiting room out of the clinic.",
+        "body": [
+          "Elsewhere is a clinic I invented around one question: why sit in a room full of ill people to wait for something your phone could watch for you?",
+          "The patient stays at home. The clinic follows the doctor through the morning, and the app says when to leave."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "The wait was never the problem. The room was. A single empty chair stands on the line."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/elsewhere-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#e2ebe3",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Name and wordmark",
+        "title": "Find the chair.",
+        "text": "It took five tries to stop it looking like a dog. The four that failed are further down.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "The elsewhere wordmark in plum, with the letter h drawn as a raspberry chair, and its app icons."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "Three posters: Everyone is elsewhere, Plenty of seats, please don’t take one, and Come straight in."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Colour",
+        "title": "One means carry on, one means get up.",
+        "text": "Two colours do most of the work. If the screen turns raspberry from across the kitchen, it is time to go.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "Stay, on mint with three chairs, beside Go, on raspberry with an open door."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "row",
+        "size": "phone",
+        "label": "The app",
+        "title": "Twelve screens, one Thursday morning.",
+        "text": "From 08:06 in bed to a nought at the end. The chairs on the screen are the people before you, and they leave one by one.",
+        "images": [
+          {
+            "src": "screen-01",
+            "alt": "08:06. Wait where you like, with a button to book a visit."
+          },
+          {
+            "src": "screen-02",
+            "alt": "08:07. What do you need? Something hurts is selected."
+          },
+          {
+            "src": "screen-03",
+            "alt": "08:07. Who would you like to see? Each doctor shows how late they are running."
+          },
+          {
+            "src": "screen-04",
+            "alt": "08:08. Thursday 14 May, with 11:00 selected."
+          },
+          {
+            "src": "screen-05",
+            "alt": "08:08. Where will you be waiting? Home, an eight minute walk, is selected."
+          },
+          {
+            "src": "screen-06",
+            "alt": "08:09. Stay where you are. The visit is booked for 11:00."
+          },
+          {
+            "src": "screen-07",
+            "alt": "10:21. Leave at 10:46. Two people are before you, shown as two chairs."
+          },
+          {
+            "src": "screen-08",
+            "alt": "10:32. Put the kettle on. The doctor is running late, so now leave at 11:00."
+          },
+          {
+            "src": "screen-09",
+            "alt": "11:00. Leave now, white on a raspberry screen."
+          },
+          {
+            "src": "screen-10",
+            "alt": "11:04. No need to hurry. A route from home to the clinic door."
+          },
+          {
+            "src": "screen-11",
+            "alt": "11:08. Room 3, go straight in."
+          },
+          {
+            "src": "screen-12",
+            "alt": "11:27. Time spent in a waiting room: 0."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "A phone leaning on an old kettle, telling its owner to put the kettle on."
+          },
+          {
+            "src": "slide-08",
+            "alt": "Three app screens side by side: leave at 10:46, put the kettle on, and leave now."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Website",
+        "title": "Five questions and five chairs.",
+        "text": "Every answer takes a chair away. When the last one goes, you are booked.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "The Elsewhere home page, Wait where you like, with five chairs and the first question."
+          },
+          {
+            "src": "slide-10",
+            "alt": "Desktop and phone pages of the website, with one Thursday morning told as a timetable."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "In the building",
+        "title": "If the door is open, it’s for you.",
+        "text": "There is no desk to stop at, so the signs talk like the person who would have sat there. The people, times and address are made up.",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "Room 3 with its raspberry door standing open and the number on the wall."
+          },
+          {
+            "src": "slide-12",
+            "alt": "Door signs numbered 1, 2 and 3, with signs for the toilet, the way out and people who are early."
+          },
+          {
+            "src": "slide-13",
+            "alt": "A screen in the empty reception reads Nobody is waiting here, next to a chair and a plant."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "The chair that stayed has square ends.",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "Four chairs that didn’t make it: one looks like a dog, one is just an h, one is a deckchair and one is too thin."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-15",
+            "alt": "The elsewhere wordmark in white on raspberry. Go on, then. We’ll call you."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "standing",
+      "sill"
     ]
   },
   {
@@ -236,7 +484,7 @@
     ],
     "tools": [],
     "featured": true,
-    "order": 2,
+    "order": 3,
     "published": true,
     "accent": "#DFE6F0",
     "cover": {
@@ -493,6 +741,408 @@
     ]
   },
   {
+    "id": "red-tape",
+    "slug": "red-tape-cricket-club-identity",
+    "title": "Red Tape",
+    "subtitle": "Identity and lettering for a street cricket club",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "Social Media",
+      "Print & Packaging",
+      "Motion"
+    ],
+    "tags": [
+      "Sports",
+      "Lettering",
+      "Badge",
+      "Kit design",
+      "Social posts"
+    ],
+    "summary": "In Karachi, children wrapped tennis balls in electrical tape so they would swing. This club uses the same tape for everything else. The badge, the alphabet, the shirt numbers, the scoreboard and the stumps all come off one roll.",
+    "role": "Naming, identity, lettering, kit, posts, tickets and art direction",
+    "deliverables": [
+      "Badge",
+      "Tape alphabet and numbers",
+      "Shirts",
+      "Social posts",
+      "Ticket roll",
+      "Scoreboard",
+      "Film"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 4,
+    "published": true,
+    "accent": "#B01C29",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A red taped cricket ball on concrete, with a wicket made of red tape on the turquoise wall behind it."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-05",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "One roll of tape, one whole club.",
+        "body": [
+          "The club is invented. The game is not: tape ball began in the streets of Karachi, and it is still played there wherever there is a wall.",
+          "A street club has no ground, no pavilion and no money. So everything it needs had to come from the thing it already owns."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Badge",
+        "title": "The badge is a wicket.",
+        "text": "A real wicket is three stumps and two bails. So is the badge. Taped to a wall at full size, it works as a wicket too.",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "The only red tape we like, spelled in strips of red tape on a turquoise wall."
+          },
+          {
+            "src": "slide-03",
+            "alt": "The badge: three strips for stumps, two for bails, and a taped ball, shown large and at three small sizes."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Lettering",
+        "title": "No curves, because tape does not like them.",
+        "text": "Twenty-six letters and ten numbers, every one built from straight strips with the overlaps left showing.",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "The full alphabet from A to Z, each letter built from strips of red tape."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/red-tape-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#5f857d",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Kit",
+        "title": "Somebody always brings a second roll.",
+        "text": "Eleven shirts need 24 metres, and a roll is usually 20.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "White cricket shirts numbered 4, 10, 7, 11 and 8 drying on a line in front of a turquoise wall."
+          },
+          {
+            "src": "slide-06",
+            "alt": "The numbers 1 to 0 in tape, with the length of tape each one needs."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Posts",
+        "title": "Whoever has the roll makes the post.",
+        "text": "Fixtures, results and excuses, all in the same letters.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "A fully taped red ball next to a yellow tennis ball with a single strip of red tape."
+          },
+          {
+            "src": "slide-08",
+            "alt": "Three social posts: Sunday 5 pm, Won by 4, and Car stopped play."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Tickets",
+        "title": "The ticket comes off a roll too.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "A roll of red tickets unrolling across the ground, printed Admit one, and a friend, in English and Urdu."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Scoreboard",
+        "title": "To change the score you pull a strip off.",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "A scoreboard taped on a wall: Red Tape 84 for 6, 9.2 overs, 17 to win."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "A roller shutter half open with Red Tape taped across it, and a wicket on the wall inside."
+          },
+          {
+            "src": "slide-12",
+            "alt": "The six club rules in white on red, starting with You hit it, you fetch it."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Not too straight, not too silly.",
+        "text": "A letter that is too straight looks like a font. A letter that is too crooked looks like a joke. It took a while to find the bit in the middle.",
+        "images": [
+          {
+            "src": "slide-13",
+            "alt": "The word PLAY taped three times: perfectly straight, slightly crooked, and very crooked."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "Red Tape in white tape on red, with laal tape in Urdu. Cricket club. Bring your own wall."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "knuckle",
+      "long-stay"
+    ]
+  },
+  {
+    "id": "standing",
+    "slug": "standing-law-firm-website",
+    "title": "Standing",
+    "subtitle": "Website and identity for a law firm that speaks plainly",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Web Design",
+      "UI/UX",
+      "Brand Identity",
+      "Motion"
+    ],
+    "tags": [
+      "Website",
+      "Copywriting",
+      "Typography",
+      "Stationery",
+      "Legal"
+    ],
+    "summary": "Lawyers love the word notwithstanding. Cross out the first half and you have the name of the firm. Everything it prints is written twice: once the way the law says it, struck out, and once the way you would say it.",
+    "role": "Naming, identity, website, copy, stationery and art direction",
+    "deliverables": [
+      "Wordmark",
+      "Five page website",
+      "Copywriting",
+      "Business cards",
+      "Letter and envelope",
+      "Film"
+    ],
+    "tools": [
+      "Blender",
+      "HTML and CSS"
+    ],
+    "featured": true,
+    "order": 5,
+    "published": true,
+    "accent": "#FEE36B",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A yellow legal pad full of legal wording with nearly every line crossed out by a black felt pen."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-06",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Cross out everything the client can’t use.",
+        "body": [
+          "Standing is a law firm I invented for anybody who has read a letter from a solicitor twice and still had to ask what it meant.",
+          "The yellow pad, the ruled lines and the felt pen are the whole identity. If a word does not help, it gets a line through it."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "title": "Seventy-two words, and ten of them do the work.",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "One long legal sentence crossed out in four steps until it reads: We will tell you what it costs before we start."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/standing-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#fee46a",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Name and type",
+        "title": "Two voices, one of them crossed out.",
+        "text": "The law talks in STIX Two, which was drawn for footnotes. The firm talks in Wix Madefor, heavy and close.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "The word Notwithstanding on ruled yellow paper with the first half crossed out, leaving standing."
+          },
+          {
+            "src": "slide-04",
+            "alt": "Two typefaces side by side: STIX Two for the law, always crossed out, and Wix Madefor for people."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Website",
+        "title": "The page opens with the long sentence and a pen.",
+        "text": "By the time you have put your glasses on, there is one line left.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The Standing home page: We will tell you what it costs before we start, above a list of what the firm can help with."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "A thick clipped contract beside a single yellow page headed What we both promise."
+          },
+          {
+            "src": "slide-07",
+            "alt": "The What we do page on desktop and phone, with the legal name of each service crossed out beside the plain one."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Prices",
+        "title": "Fixed prices, on a list, with boxes to tick.",
+        "text": "The total follows you down the page. The prices, people and phone numbers are made up.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "A price list with tick boxes, from £85 for one firm letter to £2,400, with the total at the bottom."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "People",
+        "title": "The job title is a sentence.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "The people page on desktop and phone, listing Nadia, Owen, Precious and Tom by first name."
+          },
+          {
+            "src": "slide-10",
+            "alt": "Business cards on a yellow desk that say what each person does: I help you buy the house, I read it before you do."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Contract",
+        "title": "The old contract had 382 words. The new one has 76.",
+        "text": "There is one button on the page, and it takes the old one away.",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "The firm’s own contract shown twice, 382 words with everything crossed out and then the 76 that are left."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Letters",
+        "title": "The first line is the answer.",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "A white envelope addressed in plain words: It’s good news. You can open it standing up."
+          },
+          {
+            "src": "slide-13",
+            "alt": "A letter that opens with You got the house, with the legal version crossed out above it."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Only one of them looks like help.",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "Three ways to cross out a word: a thin line, a black box and a felt pen stroke."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-15",
+            "alt": "Any questions? Good. Ring us with them. On ruled yellow paper."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "elsewhere",
+      "due"
+    ]
+  },
+  {
     "id": "merle",
     "slug": "merle-hearing-aid-brand",
     "title": "Merle",
@@ -529,7 +1179,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 3,
+    "order": 6,
     "published": true,
     "accent": "#E98B17",
     "cover": {
@@ -719,8 +1369,463 @@
     ],
     "related": [
       "pillar",
-      "nuvar",
       "inn"
+    ]
+  },
+  {
+    "id": "overcast",
+    "slug": "overcast-sunscreen-ad-campaign",
+    "title": "Overcast",
+    "subtitle": "Sunscreen ads that faded, except behind the bottle",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Campaigns",
+      "Social Media",
+      "Web Design",
+      "Motion"
+    ],
+    "tags": [
+      "Advertising",
+      "Billboard",
+      "Social ads",
+      "Landing page",
+      "Packaging"
+    ],
+    "summary": "Leave a poster in a shop window and it turns blue. The yellow goes first, then the magenta. In these ads only the part behind the bottle is still the colour it was printed.",
+    "role": "Naming, campaign, packaging, films, web page and art direction",
+    "deliverables": [
+      "Three ads in four formats",
+      "Billboard",
+      "Two six-second films",
+      "Landing page",
+      "Bottle and wordmark"
+    ],
+    "tools": [
+      "Blender",
+      "HTML and CSS"
+    ],
+    "featured": true,
+    "order": 7,
+    "published": true,
+    "accent": "#8CC9D6",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A faded blue strawberry poster with the shape of a bottle still bright red, next to the white Overcast bottle."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-07",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Show what the sun does without showing skin.",
+        "body": [
+          "Overcast is a sunscreen I invented for grey days, which is when people forget it. Every sunscreen ad has a beach in it. This one has a shop window.",
+          "Printed ink fades in a known order, so the picture itself can be the proof. The fade here is simulated, one ink at a time, and the product and its SPF are made up."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "The same strawberries at day 1, 30, 60 and 90, turning from red to pale blue. Yellow goes first."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/overcast-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#dfe3e6",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The ads",
+        "title": "Three messages, one bottle.",
+        "text": "Nobody had to be photographed on a beach.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "Three portrait ads with strawberries, oranges and lemons, each faded blue except for a bottle shape in full colour."
+          },
+          {
+            "src": "slide-04",
+            "alt": "The three posters pasted on a concrete wall under the shadow of leaves."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Formats",
+        "title": "The headline is printed after the fading.",
+        "text": "So it is the only thing on the poster that looks new, at any size.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The three ads in the tall story format."
+          },
+          {
+            "src": "slide-06",
+            "alt": "The three ads as square posts."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Billboard",
+        "title": "A billboard gets no shade at all.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "A billboard against a dark blue sky: This billboard was red. Except where the bottle stood."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Six-second films",
+        "title": "Ninety days in six seconds.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "Frames from the two films, the picture fading from day 1 to day 90 and the bottle being lifted away."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "layout": "full",
+        "bg": "#1d2b57",
+        "loop": true,
+        "clips": [
+          {
+            "src": "media/overcast-square.mp4",
+            "poster": "square-poster",
+            "ratio": "1 / 1",
+            "label": "square film"
+          },
+          {
+            "src": "media/overcast-story.mp4",
+            "poster": "story-poster",
+            "ratio": "9 / 16",
+            "label": "story film"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Landing page",
+        "title": "A page that runs out of ink.",
+        "text": "Stay long enough and the only colour left on it is the bottle.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "The landing page on day 0, bright red, and on day 90, faded blue with the bottle still red."
+          },
+          {
+            "src": "slide-10",
+            "alt": "The landing page on a phone. It fades while you read it."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Pack and wordmark",
+        "title": "The outline is the most useful thing in the campaign.",
+        "text": "So the bottle was drawn to be a good outline first and a bottle second.",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "The white bottle with its yellow cap beside the rounded overcast wordmark and five colours."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Two of these just look like bad printing.",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "Three ways to fade a picture: black and white, turned down, and ink by ink."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-13",
+            "alt": "The overcast wordmark in navy on pale grey. Wear it when it’s dull."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "pillar",
+      "merle"
+    ]
+  },
+  {
+    "id": "sill",
+    "slug": "sill-pitch-deck",
+    "title": "Sill",
+    "subtitle": "A pitch deck that floods while you read it",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Presentations",
+      "Brand Identity",
+      "Motion"
+    ],
+    "tags": [
+      "Pitch deck",
+      "PowerPoint",
+      "Data visualisation",
+      "Startup",
+      "Handout"
+    ],
+    "summary": "A flood alert says the river is at 4.2 metres. Nobody knows what that means for their carpet. Sill tells you when the water will reach your front door, and its deck floods to prove the point.",
+    "role": "Naming, identity, deck, handout and art direction",
+    "deliverables": [
+      "Fifteen slide PowerPoint deck",
+      "Charts and tables",
+      "Handout",
+      "Wordmark",
+      "Film"
+    ],
+    "tools": [
+      "PowerPoint",
+      "Blender"
+    ],
+    "featured": true,
+    "order": 8,
+    "published": true,
+    "accent": "#CFDDE1",
+    "cover": {
+      "src": "slide-01",
+      "alt": "Looking out of an open front door at a street under brown floodwater, with two green boots on the dry side of the sill."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-06",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make investors feel the water.",
+        "body": [
+          "Sill is a flood warning company I invented. Investors read decks at a dry desk, so the deck is a metre and a half of wall, drawn to scale, and the water rises on every slide.",
+          "The figures on flooding are real and come from the World Bank, the UN and the Global Commission on Adaptation. Everything about the company is sample data."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "We don’t tell you the river is at 4.2 metres. We tell you when it reaches your sill."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/sill-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#c9d3d5",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The deck",
+        "title": "Four centimetres on slide two. A hundred and six on slide fourteen.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "All fifteen slides on one sheet, the brown water climbing from the skirting board to the top of the wall."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "row",
+        "size": "wide",
+        "title": "Read it slide by slide.",
+        "text": "Scroll sideways and keep an eye on the skirting board.",
+        "images": [
+          {
+            "src": "deck-01",
+            "alt": "Sill. Tells you when the river will reach your front door."
+          },
+          {
+            "src": "deck-02",
+            "alt": "“The river is at 4.2 metres”. Is that a lot? Water at 4 cm."
+          },
+          {
+            "src": "deck-03",
+            "alt": "1.81 billion people live where it can happen, with a bar chart of 23 and 77 per cent. Water at 10 cm."
+          },
+          {
+            "src": "deck-04",
+            "alt": "A third of the world gets no warning at all, with a ring chart. Water at 17 cm."
+          },
+          {
+            "src": "deck-05",
+            "alt": "Three things you’d want to know: will it reach me, when, and what do I move first. Water at 24 cm."
+          },
+          {
+            "src": "deck-06",
+            "alt": "One day’s notice cuts the damage by 30 per cent. The lights have gone out. Water at 33 cm."
+          },
+          {
+            "src": "deck-07",
+            "alt": "We measure your sill, once, shown as a simple sum. Water at 41 cm."
+          },
+          {
+            "src": "deck-08",
+            "alt": "Then we do the sum all night, so you can sleep, with the message on a phone. Water at 49 cm."
+          },
+          {
+            "src": "deck-09",
+            "alt": "A list, in the order the water comes. Water at 57 cm."
+          },
+          {
+            "src": "deck-10",
+            "alt": "With a time on it, people move, with a bar chart. Water at 66 cm."
+          },
+          {
+            "src": "deck-11",
+            "alt": "Insurers pay, families never do. Water at 75 cm."
+          },
+          {
+            "src": "deck-12",
+            "alt": "41,000 sills measured so far, with a line chart. Water at 85 cm."
+          },
+          {
+            "src": "deck-13",
+            "alt": "Everyone else tells you about the river, a comparison table. Water at 95 cm."
+          },
+          {
+            "src": "deck-14",
+            "alt": "£3.2 million, to measure two million sills. Water at 106 cm."
+          },
+          {
+            "src": "deck-15",
+            "alt": "Same street, same river, two hours’ notice. The water has gone and left a stain."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "title": "At 33 centimetres it meets the sockets.",
+        "text": "So on slide six the lights go out, and the deck stays dark until the last page.",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "Two slides: Three things you’d want to know, in daylight, and One day’s notice cuts the damage by 30 per cent, in the dark."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Scale",
+        "title": "The wall is drawn to scale.",
+        "text": "The pencil lines by the door are a child’s height, birthday by birthday. Nobody has to be told what the last one means.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "A ruler drawn up a wall beside a door, marking the heights of the sockets, the sofa and the fridge."
+          },
+          {
+            "src": "slide-06",
+            "alt": "A staircase with boots, a suitcase, a box and a phone carried above brown water at the bottom step."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Before and after",
+        "title": "Same facts, one of them remembered.",
+        "text": "The first version has all of them. The second has the one you will repeat to somebody at dinner.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "The same facts as a crowded slide with charts and bullet points, then as one sentence and one chart."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Handout",
+        "title": "One page to leave behind.",
+        "text": "The deck opens in PowerPoint with real titles, charts and tables, so every number can still be changed the night before.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "Two dark slides, A list in the order the water comes and £3.2 million to measure two million sills, both half under water."
+          },
+          {
+            "src": "slide-09",
+            "alt": "A one page handout beside the phone message: It reaches your sill at 04:10."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Wordmark and colour",
+        "title": "Everything the company does is about keeping that bar dry.",
+        "text": "Blue looks like a swimming pool. Black looks like oil. Brown has been through three fields and a farmyard.",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "The Sill wordmark standing on a red bar, with the Chivo typeface and four colours."
+          },
+          {
+            "src": "slide-11",
+            "alt": "Floodwater isn’t blue: the same wall with blue, black and brown water."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "The last slide: same street, same river, two hours’ notice, with a water stain on the wall."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "due",
+      "elsewhere"
     ]
   },
   {
@@ -758,7 +1863,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 4,
+    "order": 9,
     "published": true,
     "accent": "#3B2222",
     "cover": {
@@ -896,7 +2001,204 @@
     ],
     "related": [
       "pillar",
-      "murro"
+      "red-tape"
+    ]
+  },
+  {
+    "id": "due",
+    "slug": "due-library-annual-report",
+    "title": "Due",
+    "subtitle": "An annual report told in library date stamps",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Editorial",
+      "Motion"
+    ],
+    "tags": [
+      "Annual report",
+      "Book design",
+      "Infographics",
+      "Data visualisation",
+      "Poster"
+    ],
+    "summary": "For most of a century, the diary of a library was in the back of its books. This annual report is told with the same stamp. One stamp is one day, or a thousand loans, or five people through the door. The only red ones are late.",
+    "role": "Writing, data, design and art direction",
+    "deliverables": [
+      "Thirty-six page report",
+      "Cover",
+      "Infographics",
+      "Poster",
+      "Film"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 10,
+    "published": true,
+    "accent": "#E8D7AB",
+    "cover": {
+      "src": "slide-01",
+      "alt": "The Due annual report on a dark wooden table beside a date stamp and a purple ink pad."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-06",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Turn a year of numbers into something you’d pick up.",
+        "body": [
+          "Annual reports are written so that nobody has to read them. I gave Ellery City Library one that explains itself with the object on its own front desk.",
+          "Ellery is a made-up city, and every figure in the report is sample data. The book says so too."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "A library keeps its diary in the back of its books, beside a slip with twelve stamped dates."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/due-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#e8d7ab",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Cover",
+        "title": "One word made of 1,156 dates.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "Front and back cover on green: the word DUE built out of hundreds of small purple dates."
+          },
+          {
+            "src": "slide-04",
+            "alt": "A close-up of the cover, row after row of slightly crooked date stamps."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The year",
+        "title": "The darker the stamp, the more went out.",
+        "text": "Every day the library was open is on the page. You can find the wet Saturdays.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "A cream spread with 412,806 loans written in date stamps."
+          },
+          {
+            "src": "slide-06",
+            "alt": "The report open on a table at a calendar of the whole year, some dates darker than others."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Infographics",
+        "title": "The charts are made of stamps as well.",
+        "text": "Each one is built from the stamp of the thing it counts.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "January is for good intentions: a chart of twelve columns of stamps, tallest in January."
+          },
+          {
+            "src": "slide-08",
+            "alt": "A library shelf with one book missing and light coming through the gap."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Late",
+        "title": "It had been due in June 1984.",
+        "text": "Nobody charged them. It is the only chapter printed in red.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "41 YEARS in red date stamps on a salmon page."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The book",
+        "title": "Thirty-six pages, five colours of card, two inks.",
+        "text": "And one hole drilled through all of it, so it can hang in a catalogue drawer.",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "What people are here for, by the clock: rows of stamps on green, hour by hour."
+          },
+          {
+            "src": "slide-11",
+            "alt": "All thirty-six pages laid out on a dark table in five colours of card."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Poster",
+        "title": "There are no fines any more.",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "A salmon poster on dark red with a bed made of stamps: It’s under the bed. Bring it back."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "The first try used stamps at their real size.",
+        "text": "It was honest, and nobody could read it.",
+        "images": [
+          {
+            "src": "slide-13",
+            "alt": "The stamps in five colours, the stamp numerals and the Gentium typeface."
+          },
+          {
+            "src": "slide-14",
+            "alt": "Three trials of the cover, with the stamps getting smaller and the word getting clearer."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-15",
+            "alt": "31 DEC 2025 stamped in red on pale blue."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "standing",
+      "sill"
     ]
   },
   {
@@ -937,7 +2239,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 5,
+    "order": 11,
     "published": true,
     "accent": "#17362C",
     "cover": {
@@ -1106,7 +2408,6 @@
     ],
     "related": [
       "merle",
-      "fernwell",
       "long-stay"
     ]
   },
@@ -1146,7 +2447,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 6,
+    "order": 12,
     "published": true,
     "accent": "#262422",
     "cover": {
@@ -1280,491 +2581,7 @@
     ],
     "related": [
       "inn",
-      "merle"
-    ]
-  },
-  {
-    "id": "korrin",
-    "slug": "korrin-ceramics-brand-identity",
-    "title": "Korrin",
-    "subtitle": "Brand identity for a pottery studio",
-    "client": "",
-    "type": "Self-initiated",
-    "year": 2025,
-    "categories": [
-      "Brand Identity",
-      "Print & Packaging",
-      "UI/UX"
-    ],
-    "tags": [
-      "Logo",
-      "Packaging",
-      "Stationery",
-      "Web"
-    ],
-    "summary": "An identity for a pottery studio where no two pieces carry the same mark. The ring stays fixed, the glaze moves, just like the plates themselves.",
-    "role": "Naming, logo, colour and type, packaging, stationery and web",
-    "deliverables": [
-      "Name and changing logo",
-      "Colour and type system",
-      "Boxes and stickers",
-      "Business cards",
-      "Stationery",
-      "Website"
-    ],
-    "tools": [
-      "Illustrator",
-      "Figma"
-    ],
-    "featured": false,
-    "order": 7,
-    "published": true,
-    "accent": "#B4613A",
-    "cover": {
-      "src": "scene-01",
-      "alt": "Korrin plates on linen seen from above, each with the ring mark and its glaze dot in a different place."
-    },
-    "card": "scene-01",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The brief",
-        "title": "Make handmade feel premium, not rustic.",
-        "body": [
-          "Korrin is a pottery studio I created to work on a problem I see often: small craft brands either look homemade or borrow a luxury look that hides the craft.",
-          "The idea came from the plates. No two pieces from a wheel are the same, so the logo isn't either. A fixed ring holds a glaze dot that moves on every order, every box and every card."
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "idea-01",
-            "alt": "Thirty-six versions of the Korrin mark in clay, charcoal, sage and white, each with the glaze dot in a different place."
-          }
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "The ring stays. The glaze moves."
-      },
-      {
-        "type": "gallery",
-        "label": "Mark",
-        "title": "A bowl seen from above.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-02",
-            "alt": "Construction of the Korrin mark: a thick ring and an offset circle on a fine grid."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "System",
-        "title": "Kiln clay, ash and one cool glaze.",
-        "text": "A soft serif with real contrast for names and menus, a tight grotesk for care notes and prices, and a celadon green that only shows up where the glaze does.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-03",
-            "alt": "Korrin colour palette of kiln clay, ash and celadon, with Fraunces and Inter Tight specimens."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "Five colours, all from the kiln.",
-        "colors": [
-          {
-            "name": "Kiln clay",
-            "hex": "#B4613A"
-          },
-          {
-            "name": "Fired clay",
-            "hex": "#8E4527"
-          },
-          {
-            "name": "Bone",
-            "hex": "#F2ECE2"
-          },
-          {
-            "name": "Celadon",
-            "hex": "#A3AE94"
-          },
-          {
-            "name": "Charcoal",
-            "hex": "#221F1B"
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Packaging",
-        "title": "Every box gets its own mark.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "boxes-01",
-            "alt": "Three Korrin boxes in clay, white and charcoal stacked on linen, each printed with a different version of the mark, beside a Fired twice sticker."
-          },
-          {
-            "src": "case-05",
-            "alt": "Korrin shipping box in clay with a round Fired twice sticker and patterned tissue."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Print",
-        "title": "Seven cards, seven marks.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "cards-01",
-            "alt": "A fan of Korrin business cards in bone, clay and sage, each with a different mark."
-          },
-          {
-            "src": "case-04",
-            "alt": "Korrin letterhead, business card, sticker and hang tag on sage."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Online",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-06",
-            "alt": "Korrin website hero with a celadon plate and the line Plates that look better with food on them."
-          }
-        ]
-      }
-    ],
-    "related": [
-      "murro",
-      "fernwell"
-    ]
-  },
-  {
-    "id": "murro",
-    "slug": "murro-tea-packaging",
-    "title": "Murro",
-    "subtitle": "Packaging for a tea company",
-    "client": "",
-    "type": "Self-initiated",
-    "year": 2025,
-    "categories": [
-      "Print & Packaging",
-      "Brand Identity"
-    ],
-    "tags": [
-      "Packaging",
-      "Logo",
-      "Labels"
-    ],
-    "summary": "A tea company where the sun tells you which tea to drink. One mark, three positions of the sun, on tins, gift boxes, posters and a shopfront.",
-    "role": "Concept, name, logo, packaging and campaign",
-    "deliverables": [
-      "Logo and moving sun mark",
-      "Tins and gift box",
-      "Street posters",
-      "Shop sign and awning",
-      "Motion frames"
-    ],
-    "tools": [
-      "Illustrator",
-      "Photoshop"
-    ],
-    "featured": false,
-    "order": 8,
-    "published": true,
-    "accent": "#1F3B2D",
-    "cover": {
-      "src": "case-01",
-      "alt": "Three Murro tea tins on a sunlit shelf, each showing the sun at a different point in its arc."
-    },
-    "card": "case-01",
-    "related": [
-      "pillar",
-      "knuckle"
-    ],
-    "sections": [
-      {
-        "type": "text",
-        "label": "The brief",
-        "title": "Tea people can pick by the time of day.",
-        "body": [
-          "Murro is a tea company I made up to work on a common shelf problem: three blends in near-identical boxes, and shoppers reading small print to tell them apart.",
-          "The answer is one idea. The mark is a sun crossing the sky over a cup, and each tea shows the sun where it sits at that hour: rising for the morning blend, setting for the evening chai, a moon for late Kashmiri tea."
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-02",
-            "alt": "Diagram of the sun's arc with Morning Gold at sunrise, Evening Doodh at sunset and Kashmiri Pink as a moon at the top."
-          }
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "The sun moves. Everything else stays."
-      },
-      {
-        "type": "gallery",
-        "label": "Mark",
-        "title": "Sky, cup rim and counter.",
-        "text": "The outer arc is the sky, the inner arc is the rim of a cup and the bar is the counter it sits on. Only the sun changes position.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-03",
-            "alt": "Construction of the Murro mark on a grid with its circles, angles and horizon line, above the murro wordmark."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "Warm colours from a chai stall.",
-        "text": "Each tea owns one colour. Deep tea-leaf green holds every lid and every line of small print together.",
-        "colors": [
-          {
-            "name": "Turmeric",
-            "hex": "#E0A526"
-          },
-          {
-            "name": "Brick",
-            "hex": "#B5452B"
-          },
-          {
-            "name": "Rose",
-            "hex": "#D98C7A"
-          },
-          {
-            "name": "Cream",
-            "hex": "#F1E6CF"
-          },
-          {
-            "name": "Tea leaf",
-            "hex": "#1F3B2D"
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Packaging",
-        "title": "Tins that read from across the shop.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-04",
-            "alt": "A tall Evening Doodh tin in brick red with the sun setting on the right of its mark."
-          },
-          {
-            "src": "case-05",
-            "alt": "Murro gift box seen from above with three tin lids, each embossed with a different sun position, beside the box lid and a card."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "In the street",
-        "title": "Morning. Evening. Late.",
-        "text": "Three posters, one for each hour, with a single word and the sun where it belongs.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-07",
-            "alt": "Three Murro posters pasted on a grey wall: Morning in turmeric, Evening in brick and Late in rose."
-          },
-          {
-            "src": "case-06",
-            "alt": "Murro shopfront with a green and cream striped awning, the sun mark sign and shelves of tins in both windows."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Motion",
-        "title": "One day in five frames.",
-        "text": "In motion the sun travels along the arc from 6 am to 10 pm, so the logo itself tells the time.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-08",
-            "alt": "Five frames of the Murro mark on green, with the sun moving from sunrise to a moon at night."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nuvar",
-    "slug": "nuvar-fintech-brand-and-app",
-    "title": "Nuvar",
-    "subtitle": "Fintech brand identity and app design",
-    "client": "",
-    "type": "Self-initiated",
-    "year": 2026,
-    "categories": [
-      "Brand Identity",
-      "UI/UX",
-      "Campaigns"
-    ],
-    "tags": [
-      "Fintech",
-      "App design",
-      "Logo",
-      "Out-of-home"
-    ],
-    "summary": "A payments brand for freelancers and small studios. One continuous line runs from the moment an invoice is sent to the coral dot where the money lands.",
-    "role": "Naming, brand identity, app UI and campaign",
-    "deliverables": [
-      "Name and logo",
-      "Colour and type system",
-      "Mobile app screens",
-      "Icon set",
-      "Print and out-of-home"
-    ],
-    "tools": [],
-    "featured": false,
-    "order": 9,
-    "published": true,
-    "accent": "#0F3D3A",
-    "cover": {
-      "src": "case-01",
-      "alt": "A hand holding a phone showing a Nuvar payment received screen for 1,850 euros."
-    },
-    "card": "case-01",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The idea",
-        "title": "Treat a one-person business like a company.",
-        "body": [
-          "Nuvar helps freelancers and small studios send invoices, get paid in more than 40 currencies and receive the money without chasing anyone. Most finance brands either talk down to small businesses or hide behind blue gradients.",
-          "Nuvar speaks to them as what they are: companies, even when the company is one person. Calm, direct and a little bit warm."
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "A company, even when the company is one person."
-      },
-      {
-        "type": "gallery",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-03",
-            "alt": "Nuvar logo in mint on deep teal."
-          },
-          {
-            "src": "case-04",
-            "alt": "Construction of the Nuvar N: one continuous line ending in a coral dot."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "System",
-        "title": "Coral only when something good happens.",
-        "text": "Deep teal and fresh mint set a calm tone. Coral is saved for success states, the moment a payment arrives. Sora and Inter keep the interface clear at small sizes.",
-        "layout": "grid",
-        "cols": 2,
-        "images": [
-          {
-            "src": "case-05",
-            "alt": "Nuvar colour palette: deep teal, mint, coral, paper and ink."
-          },
-          {
-            "src": "case-06",
-            "alt": "Nuvar typefaces: Sora and Inter."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "Five colours, one job each.",
-        "colors": [
-          {
-            "name": "Deep teal",
-            "hex": "#15312E"
-          },
-          {
-            "name": "Mint",
-            "hex": "#C0F3DD"
-          },
-          {
-            "name": "Coral",
-            "hex": "#E88973"
-          },
-          {
-            "name": "Paper",
-            "hex": "#F4F3EC"
-          },
-          {
-            "name": "Ink",
-            "hex": "#101415"
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Product",
-        "title": "The app, the card and the street.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-07",
-            "alt": "Three Nuvar app screens: balance, payment received and new invoice, on mint."
-          },
-          {
-            "src": "case-08",
-            "alt": "Nuvar app in hand, creating a new invoice."
-          },
-          {
-            "src": "case-09",
-            "alt": "A Nuvar card held between fingers."
-          },
-          {
-            "src": "case-10",
-            "alt": "Nuvar business cards and a tote bag."
-          },
-          {
-            "src": "case-11",
-            "alt": "Nuvar poster in a bus shelter and a billboard: Get paid like a company."
-          },
-          {
-            "src": "case-12",
-            "alt": "Nuvar social posts talking to freelancers like businesses."
-          },
-          {
-            "src": "case-13",
-            "alt": "Nuvar icon set drawn with the same round stroke as the mark."
-          },
-          {
-            "src": "case-14",
-            "alt": "Nuvar payment received screen on a phone held in one hand."
-          },
-          {
-            "src": "case-02",
-            "alt": "Nuvar project overview with scope and details."
-          }
-        ]
-      }
-    ],
-    "related": [
-      "fernwell",
-      "creaeza"
+      "red-tape"
     ]
   },
   {
@@ -1798,7 +2615,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 10,
+    "order": 13,
     "published": true,
     "accent": "#CFE3EC",
     "cover": {
@@ -2026,166 +2843,6 @@
     ]
   },
   {
-    "id": "fernwell",
-    "slug": "fernwell-coffee-roasters",
-    "title": "Fernwell Coffee Roasters",
-    "subtitle": "Brand identity for a small-batch roastery",
-    "client": "",
-    "type": "Self-initiated",
-    "year": 2026,
-    "categories": [
-      "Brand Identity",
-      "Print & Packaging"
-    ],
-    "tags": [
-      "Logo",
-      "Packaging",
-      "Coffee",
-      "Typography"
-    ],
-    "summary": "A calm, crafted identity for a Bristol coffee roastery, built around a fern that unfolds slowly, the way good coffee is roasted.",
-    "role": "Brand identity, packaging and art direction",
-    "deliverables": [
-      "Logo and symbol",
-      "Colour and type system",
-      "Packaging",
-      "Print and signage",
-      "Website and social"
-    ],
-    "tools": [],
-    "featured": false,
-    "order": 11,
-    "published": true,
-    "accent": "#1F3B2D",
-    "cover": {
-      "src": "case-01",
-      "alt": "Fernwell coffee bag on a pale studio surface."
-    },
-    "card": "case-01",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The idea",
-        "title": "No beans, no cups, no steam.",
-        "body": [
-          "Fernwell is a small-batch roastery concept in Bristol. Specialty shelves tend to look the same, so the brief was an identity that feels calm, crafted and confident without leaning on the usual coffee clichés.",
-          "The mark grows from the fern, a plant that opens one frond at a time. The frond sits inside an arched window, a nod to the old warehouse window the roastery looks out from."
-        ]
-      },
-      {
-        "type": "statement",
-        "quote": "A fern that opens one frond at a time."
-      },
-      {
-        "type": "gallery",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-03",
-            "alt": "Fernwell horizontal logo in oat on deep forest green."
-          },
-          {
-            "src": "case-04",
-            "alt": "Construction of the fern symbol inside an arched window, with size variations."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Colour and type",
-        "title": "Forest and oat do the heavy lifting.",
-        "text": "Deep forest green and warm oat carry the whole system. Apricot appears only to mark each origin. Gloock brings a little warmth to headlines, and Familjen Grotesk keeps everything else quiet and clear.",
-        "layout": "grid",
-        "cols": 2,
-        "images": [
-          {
-            "src": "case-05",
-            "alt": "Fernwell colour palette: forest, fern, oat, roast and apricot."
-          },
-          {
-            "src": "case-06",
-            "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
-          }
-        ]
-      },
-      {
-        "type": "palette",
-        "label": "Colour",
-        "title": "The palette in full.",
-        "colors": [
-          {
-            "name": "Forest",
-            "hex": "#2D4537"
-          },
-          {
-            "name": "Oat",
-            "hex": "#EEE8D8"
-          },
-          {
-            "name": "Apricot",
-            "hex": "#E19A63"
-          },
-          {
-            "name": "Fern",
-            "hex": "#96A978"
-          },
-          {
-            "name": "Roast",
-            "hex": "#241912"
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Applications",
-        "title": "Bags, cups, cards and the street.",
-        "layout": "stack",
-        "images": [
-          {
-            "src": "case-07",
-            "alt": "Fernwell Ethiopia coffee bag."
-          },
-          {
-            "src": "case-08",
-            "alt": "Fernwell takeaway cup."
-          },
-          {
-            "src": "case-09",
-            "alt": "Fernwell business cards on a dark wooden surface."
-          },
-          {
-            "src": "case-10",
-            "alt": "Fernwell fern pattern on green with the stacked logo."
-          },
-          {
-            "src": "case-11",
-            "alt": "Fernwell tote bag and cup."
-          },
-          {
-            "src": "case-12",
-            "alt": "Fernwell poster in a bus shelter: Coffee worth slowing down for."
-          },
-          {
-            "src": "case-13",
-            "alt": "Fernwell social feed with product photos, roast notes and a price card."
-          },
-          {
-            "src": "case-14",
-            "alt": "Fernwell website on a phone held in two hands."
-          },
-          {
-            "src": "case-02",
-            "alt": "Fernwell project overview with scope and details."
-          }
-        ]
-      }
-    ],
-    "related": [
-      "nuvar",
-      "valencia"
-    ]
-  },
-  {
     "id": "creaeza",
     "slug": "creaeza-built-around-it-campaign",
     "title": "Creaeza",
@@ -2215,7 +2872,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 12,
+    "order": 14,
     "published": true,
     "accent": "#151514",
     "cover": {
@@ -2437,7 +3094,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 13,
+    "order": 15,
     "published": true,
     "accent": "#E8E0D2",
     "cover": {
@@ -2631,7 +3288,651 @@
     ],
     "related": [
       "creaeza",
+      "e-active"
+    ]
+  },
+  {
+    "id": "korrin",
+    "slug": "korrin-ceramics-brand-identity",
+    "title": "Korrin",
+    "subtitle": "Brand identity for a pottery studio",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2025,
+    "categories": [
+      "Brand Identity",
+      "Print & Packaging",
+      "UI/UX"
+    ],
+    "tags": [
+      "Logo",
+      "Packaging",
+      "Stationery",
+      "Web"
+    ],
+    "summary": "An identity for a pottery studio where no two pieces carry the same mark. The ring stays fixed, the glaze moves, just like the plates themselves.",
+    "role": "Naming, logo, colour and type, packaging, stationery and web",
+    "deliverables": [
+      "Name and changing logo",
+      "Colour and type system",
+      "Boxes and stickers",
+      "Business cards",
+      "Stationery",
+      "Website"
+    ],
+    "tools": [
+      "Illustrator",
+      "Figma"
+    ],
+    "featured": false,
+    "order": 16,
+    "published": false,
+    "accent": "#B4613A",
+    "cover": {
+      "src": "scene-01",
+      "alt": "Korrin plates on linen seen from above, each with the ring mark and its glaze dot in a different place."
+    },
+    "card": "scene-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make handmade feel premium, not rustic.",
+        "body": [
+          "Korrin is a pottery studio I created to work on a problem I see often: small craft brands either look homemade or borrow a luxury look that hides the craft.",
+          "The idea came from the plates. No two pieces from a wheel are the same, so the logo isn't either. A fixed ring holds a glaze dot that moves on every order, every box and every card."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "idea-01",
+            "alt": "Thirty-six versions of the Korrin mark in clay, charcoal, sage and white, each with the glaze dot in a different place."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "The ring stays. The glaze moves."
+      },
+      {
+        "type": "gallery",
+        "label": "Mark",
+        "title": "A bowl seen from above.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Construction of the Korrin mark: a thick ring and an offset circle on a fine grid."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "System",
+        "title": "Kiln clay, ash and one cool glaze.",
+        "text": "A soft serif with real contrast for names and menus, a tight grotesk for care notes and prices, and a celadon green that only shows up where the glaze does.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Korrin colour palette of kiln clay, ash and celadon, with Fraunces and Inter Tight specimens."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Five colours, all from the kiln.",
+        "colors": [
+          {
+            "name": "Kiln clay",
+            "hex": "#B4613A"
+          },
+          {
+            "name": "Fired clay",
+            "hex": "#8E4527"
+          },
+          {
+            "name": "Bone",
+            "hex": "#F2ECE2"
+          },
+          {
+            "name": "Celadon",
+            "hex": "#A3AE94"
+          },
+          {
+            "name": "Charcoal",
+            "hex": "#221F1B"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "Every box gets its own mark.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "boxes-01",
+            "alt": "Three Korrin boxes in clay, white and charcoal stacked on linen, each printed with a different version of the mark, beside a Fired twice sticker."
+          },
+          {
+            "src": "case-05",
+            "alt": "Korrin shipping box in clay with a round Fired twice sticker and patterned tissue."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Print",
+        "title": "Seven cards, seven marks.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "cards-01",
+            "alt": "A fan of Korrin business cards in bone, clay and sage, each with a different mark."
+          },
+          {
+            "src": "case-04",
+            "alt": "Korrin letterhead, business card, sticker and hang tag on sage."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Online",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-06",
+            "alt": "Korrin website hero with a celadon plate and the line Plates that look better with food on them."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "murro",
       "fernwell"
+    ]
+  },
+  {
+    "id": "murro",
+    "slug": "murro-tea-packaging",
+    "title": "Murro",
+    "subtitle": "Packaging for a tea company",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2025,
+    "categories": [
+      "Print & Packaging",
+      "Brand Identity"
+    ],
+    "tags": [
+      "Packaging",
+      "Logo",
+      "Labels"
+    ],
+    "summary": "A tea company where the sun tells you which tea to drink. One mark, three positions of the sun, on tins, gift boxes, posters and a shopfront.",
+    "role": "Concept, name, logo, packaging and campaign",
+    "deliverables": [
+      "Logo and moving sun mark",
+      "Tins and gift box",
+      "Street posters",
+      "Shop sign and awning",
+      "Motion frames"
+    ],
+    "tools": [
+      "Illustrator",
+      "Photoshop"
+    ],
+    "featured": false,
+    "order": 17,
+    "published": false,
+    "accent": "#1F3B2D",
+    "cover": {
+      "src": "case-01",
+      "alt": "Three Murro tea tins on a sunlit shelf, each showing the sun at a different point in its arc."
+    },
+    "card": "case-01",
+    "related": [
+      "pillar",
+      "knuckle"
+    ],
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Tea people can pick by the time of day.",
+        "body": [
+          "Murro is a tea company I made up to work on a common shelf problem: three blends in near-identical boxes, and shoppers reading small print to tell them apart.",
+          "The answer is one idea. The mark is a sun crossing the sky over a cup, and each tea shows the sun where it sits at that hour: rising for the morning blend, setting for the evening chai, a moon for late Kashmiri tea."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-02",
+            "alt": "Diagram of the sun's arc with Morning Gold at sunrise, Evening Doodh at sunset and Kashmiri Pink as a moon at the top."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "The sun moves. Everything else stays."
+      },
+      {
+        "type": "gallery",
+        "label": "Mark",
+        "title": "Sky, cup rim and counter.",
+        "text": "The outer arc is the sky, the inner arc is the rim of a cup and the bar is the counter it sits on. Only the sun changes position.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Construction of the Murro mark on a grid with its circles, angles and horizon line, above the murro wordmark."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Warm colours from a chai stall.",
+        "text": "Each tea owns one colour. Deep tea-leaf green holds every lid and every line of small print together.",
+        "colors": [
+          {
+            "name": "Turmeric",
+            "hex": "#E0A526"
+          },
+          {
+            "name": "Brick",
+            "hex": "#B5452B"
+          },
+          {
+            "name": "Rose",
+            "hex": "#D98C7A"
+          },
+          {
+            "name": "Cream",
+            "hex": "#F1E6CF"
+          },
+          {
+            "name": "Tea leaf",
+            "hex": "#1F3B2D"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "Tins that read from across the shop.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-04",
+            "alt": "A tall Evening Doodh tin in brick red with the sun setting on the right of its mark."
+          },
+          {
+            "src": "case-05",
+            "alt": "Murro gift box seen from above with three tin lids, each embossed with a different sun position, beside the box lid and a card."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "In the street",
+        "title": "Morning. Evening. Late.",
+        "text": "Three posters, one for each hour, with a single word and the sun where it belongs.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "Three Murro posters pasted on a grey wall: Morning in turmeric, Evening in brick and Late in rose."
+          },
+          {
+            "src": "case-06",
+            "alt": "Murro shopfront with a green and cream striped awning, the sun mark sign and shelves of tins in both windows."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Motion",
+        "title": "One day in five frames.",
+        "text": "In motion the sun travels along the arc from 6 am to 10 pm, so the logo itself tells the time.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-08",
+            "alt": "Five frames of the Murro mark on green, with the sun moving from sunrise to a moon at night."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nuvar",
+    "slug": "nuvar-fintech-brand-and-app",
+    "title": "Nuvar",
+    "subtitle": "Fintech brand identity and app design",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "UI/UX",
+      "Campaigns"
+    ],
+    "tags": [
+      "Fintech",
+      "App design",
+      "Logo",
+      "Out-of-home"
+    ],
+    "summary": "A payments brand for freelancers and small studios. One continuous line runs from the moment an invoice is sent to the coral dot where the money lands.",
+    "role": "Naming, brand identity, app UI and campaign",
+    "deliverables": [
+      "Name and logo",
+      "Colour and type system",
+      "Mobile app screens",
+      "Icon set",
+      "Print and out-of-home"
+    ],
+    "tools": [],
+    "featured": false,
+    "order": 18,
+    "published": false,
+    "accent": "#0F3D3A",
+    "cover": {
+      "src": "case-01",
+      "alt": "A hand holding a phone showing a Nuvar payment received screen for 1,850 euros."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "Treat a one-person business like a company.",
+        "body": [
+          "Nuvar helps freelancers and small studios send invoices, get paid in more than 40 currencies and receive the money without chasing anyone. Most finance brands either talk down to small businesses or hide behind blue gradients.",
+          "Nuvar speaks to them as what they are: companies, even when the company is one person. Calm, direct and a little bit warm."
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "A company, even when the company is one person."
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Nuvar logo in mint on deep teal."
+          },
+          {
+            "src": "case-04",
+            "alt": "Construction of the Nuvar N: one continuous line ending in a coral dot."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "System",
+        "title": "Coral only when something good happens.",
+        "text": "Deep teal and fresh mint set a calm tone. Coral is saved for success states, the moment a payment arrives. Sora and Inter keep the interface clear at small sizes.",
+        "layout": "grid",
+        "cols": 2,
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Nuvar colour palette: deep teal, mint, coral, paper and ink."
+          },
+          {
+            "src": "case-06",
+            "alt": "Nuvar typefaces: Sora and Inter."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "Five colours, one job each.",
+        "colors": [
+          {
+            "name": "Deep teal",
+            "hex": "#15312E"
+          },
+          {
+            "name": "Mint",
+            "hex": "#C0F3DD"
+          },
+          {
+            "name": "Coral",
+            "hex": "#E88973"
+          },
+          {
+            "name": "Paper",
+            "hex": "#F4F3EC"
+          },
+          {
+            "name": "Ink",
+            "hex": "#101415"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Product",
+        "title": "The app, the card and the street.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "Three Nuvar app screens: balance, payment received and new invoice, on mint."
+          },
+          {
+            "src": "case-08",
+            "alt": "Nuvar app in hand, creating a new invoice."
+          },
+          {
+            "src": "case-09",
+            "alt": "A Nuvar card held between fingers."
+          },
+          {
+            "src": "case-10",
+            "alt": "Nuvar business cards and a tote bag."
+          },
+          {
+            "src": "case-11",
+            "alt": "Nuvar poster in a bus shelter and a billboard: Get paid like a company."
+          },
+          {
+            "src": "case-12",
+            "alt": "Nuvar social posts talking to freelancers like businesses."
+          },
+          {
+            "src": "case-13",
+            "alt": "Nuvar icon set drawn with the same round stroke as the mark."
+          },
+          {
+            "src": "case-14",
+            "alt": "Nuvar payment received screen on a phone held in one hand."
+          },
+          {
+            "src": "case-02",
+            "alt": "Nuvar project overview with scope and details."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "fernwell",
+      "creaeza"
+    ]
+  },
+  {
+    "id": "fernwell",
+    "slug": "fernwell-coffee-roasters",
+    "title": "Fernwell Coffee Roasters",
+    "subtitle": "Brand identity for a small-batch roastery",
+    "client": "",
+    "type": "Self-initiated",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "Print & Packaging"
+    ],
+    "tags": [
+      "Logo",
+      "Packaging",
+      "Coffee",
+      "Typography"
+    ],
+    "summary": "A calm, crafted identity for a Bristol coffee roastery, built around a fern that unfolds slowly, the way good coffee is roasted.",
+    "role": "Brand identity, packaging and art direction",
+    "deliverables": [
+      "Logo and symbol",
+      "Colour and type system",
+      "Packaging",
+      "Print and signage",
+      "Website and social"
+    ],
+    "tools": [],
+    "featured": false,
+    "order": 19,
+    "published": false,
+    "accent": "#1F3B2D",
+    "cover": {
+      "src": "case-01",
+      "alt": "Fernwell coffee bag on a pale studio surface."
+    },
+    "card": "case-01",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The idea",
+        "title": "No beans, no cups, no steam.",
+        "body": [
+          "Fernwell is a small-batch roastery concept in Bristol. Specialty shelves tend to look the same, so the brief was an identity that feels calm, crafted and confident without leaning on the usual coffee clichés.",
+          "The mark grows from the fern, a plant that opens one frond at a time. The frond sits inside an arched window, a nod to the old warehouse window the roastery looks out from."
+        ]
+      },
+      {
+        "type": "statement",
+        "quote": "A fern that opens one frond at a time."
+      },
+      {
+        "type": "gallery",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-03",
+            "alt": "Fernwell horizontal logo in oat on deep forest green."
+          },
+          {
+            "src": "case-04",
+            "alt": "Construction of the fern symbol inside an arched window, with size variations."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Colour and type",
+        "title": "Forest and oat do the heavy lifting.",
+        "text": "Deep forest green and warm oat carry the whole system. Apricot appears only to mark each origin. Gloock brings a little warmth to headlines, and Familjen Grotesk keeps everything else quiet and clear.",
+        "layout": "grid",
+        "cols": 2,
+        "images": [
+          {
+            "src": "case-05",
+            "alt": "Fernwell colour palette: forest, fern, oat, roast and apricot."
+          },
+          {
+            "src": "case-06",
+            "alt": "Fernwell typefaces: Gloock and Familjen Grotesk."
+          }
+        ]
+      },
+      {
+        "type": "palette",
+        "label": "Colour",
+        "title": "The palette in full.",
+        "colors": [
+          {
+            "name": "Forest",
+            "hex": "#2D4537"
+          },
+          {
+            "name": "Oat",
+            "hex": "#EEE8D8"
+          },
+          {
+            "name": "Apricot",
+            "hex": "#E19A63"
+          },
+          {
+            "name": "Fern",
+            "hex": "#96A978"
+          },
+          {
+            "name": "Roast",
+            "hex": "#241912"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Applications",
+        "title": "Bags, cups, cards and the street.",
+        "layout": "stack",
+        "images": [
+          {
+            "src": "case-07",
+            "alt": "Fernwell Ethiopia coffee bag."
+          },
+          {
+            "src": "case-08",
+            "alt": "Fernwell takeaway cup."
+          },
+          {
+            "src": "case-09",
+            "alt": "Fernwell business cards on a dark wooden surface."
+          },
+          {
+            "src": "case-10",
+            "alt": "Fernwell fern pattern on green with the stacked logo."
+          },
+          {
+            "src": "case-11",
+            "alt": "Fernwell tote bag and cup."
+          },
+          {
+            "src": "case-12",
+            "alt": "Fernwell poster in a bus shelter: Coffee worth slowing down for."
+          },
+          {
+            "src": "case-13",
+            "alt": "Fernwell social feed with product photos, roast notes and a price card."
+          },
+          {
+            "src": "case-14",
+            "alt": "Fernwell website on a phone held in two hands."
+          },
+          {
+            "src": "case-02",
+            "alt": "Fernwell project overview with scope and details."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "nuvar",
+      "valencia"
     ]
   },
   {
@@ -2665,7 +3966,7 @@
       "Figma"
     ],
     "featured": false,
-    "order": 14,
+    "order": 20,
     "published": false,
     "accent": "#2B4BFF",
     "cover": {
@@ -2838,7 +4139,7 @@
       "Photoshop"
     ],
     "featured": false,
-    "order": 15,
+    "order": 21,
     "published": false,
     "accent": "#0B0B0F",
     "cover": {
@@ -3001,7 +4302,7 @@
       "PowerPoint"
     ],
     "featured": false,
-    "order": 16,
+    "order": 22,
     "published": false,
     "accent": "#0A1C26",
     "cover": {
@@ -3161,7 +4462,7 @@
       "Figma"
     ],
     "featured": false,
-    "order": 17,
+    "order": 23,
     "published": false,
     "accent": "#F4A51C",
     "cover": {

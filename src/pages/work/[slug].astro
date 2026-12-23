@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
+import Film from '../../components/Film.astro';
 import { projects, projectImage, projectUrl, url, largest, byId, type Project } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -42,8 +43,10 @@ const crumbs = {
     { '@type': 'ListItem', position: 3, name: p.title, item: canonical },
   ],
 };
-const sizesFor = (layout: string | undefined, cols = 3) =>
-  layout === 'full' ? '100vw'
+const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
+  size === 'wide' ? '(min-width: 900px) 62vw, 86vw'
+  : size === 'phone' ? '(min-width: 900px) 20vw, 62vw'
+  : layout === 'full' ? '100vw'
   : layout === 'stack' ? '(min-width: 1680px) 1580px, 94vw'
   : layout === 'row' ? '(min-width: 900px) 30vw, 70vw'
   : layout === 'tall' ? '(min-width: 900px) 30vw, 46vw'
@@ -104,13 +107,13 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
         )}
 
         {s.type === 'gallery' && s.images && (
-          <ul class:list={['gallery', `gallery--${s.layout || 'grid'}`, `cols-${s.cols || 3}`]} role="list" style={`--cols:${s.cols || 3}`} tabindex={s.layout === 'row' ? 0 : undefined} aria-label={s.layout === 'row' ? `${s.label || p.title} slides, scroll sideways` : undefined}>
+          <ul class:list={['gallery', `gallery--${s.layout || 'grid'}`, `cols-${s.cols || 3}`, s.size && `gallery--${s.size}`]} role="list" style={`--cols:${s.cols || 3}`} tabindex={s.layout === 'row' ? 0 : undefined} aria-label={s.layout === 'row' ? `${s.label || p.title} slides, scroll sideways` : undefined}>
             {s.images.map((ref, i) => {
               const im = projectImage(p, ref);
               return (
                 <li class="gallery__item" data-reveal={s.layout === 'full' ? undefined : ''} style={`--d:${i % 4}`}>
                   <a class="gallery__link" href={largest(im.key)} data-lightbox data-cursor="Zoom">
-                    <Img img={im} alt={im.alt} sizes={sizesFor(s.layout, s.cols)} />
+                    <Img img={im} alt={im.alt} sizes={sizesFor(s.layout, s.cols, s.size)} />
                   </a>
                 </li>
               );
@@ -139,23 +142,15 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
 
         {s.type === 'video' && s.src && s.loop && (
           <figure class="film" style={s.bg && `--film-bg:${s.bg}`}>
-            <div class="film__frame" style={`--ratio:${s.ratio || '16 / 9'}`} data-film>
-              <video
-                controls
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label={`${p.title}, short film without sound`}
-                poster={s.poster ? largest(`projects/${p.id}/${s.poster}`) : undefined}
-              >
-                <source src={url(s.src)} type="video/mp4" />
-              </video>
-              <button type="button" class="film__toggle" data-film-toggle hidden aria-label="Pause film">
-                <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5v9M9.5 2.5v9" stroke="currentColor" stroke-width="1.6"/></svg>
-                <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7-4.5z" fill="currentColor"/></svg>
-              </button>
-            </div>
+            <Film src={s.src} ratio={s.ratio} label={`${p.title}, short film without sound`} poster={s.poster ? largest(`projects/${p.id}/${s.poster}`) : undefined} />
+          </figure>
+        )}
+
+        {s.type === 'video' && s.clips && (
+          <figure class="film film--set" style={s.bg && `--film-bg:${s.bg}`}>
+            {s.clips.map((c) => (
+              <Film src={c.src} ratio={c.ratio} label={`${p.title}, ${c.label || 'short film'} without sound`} poster={c.poster ? largest(`projects/${p.id}/${c.poster}`) : undefined} />
+            ))}
           </figure>
         )}
 
@@ -218,34 +213,6 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   if (head) new IntersectionObserver(([e]) => {
     if (e.isIntersecting) document.documentElement.dataset.hero = head.dataset.projectHead; else delete document.documentElement.dataset.hero;
   }, { rootMargin: '-70px 0px 0px' }).observe(head);
-
-  // Short silent films play by themselves while they are on screen, with a pause button.
-  // Without JavaScript, or with reduced motion, they keep the normal video controls.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLElement>('[data-film]').forEach((frame) => {
-      const video = frame.querySelector('video')!;
-      const btn = frame.querySelector<HTMLButtonElement>('[data-film-toggle]')!;
-      let paused = false; // paused by the visitor, so scrolling must not restart it
-      video.controls = false;
-      video.muted = true;
-      btn.hidden = false;
-      const paint = () => {
-        btn.dataset.state = video.paused ? 'paused' : 'playing';
-        btn.setAttribute('aria-label', video.paused ? 'Play film' : 'Pause film');
-      };
-      video.addEventListener('play', paint);
-      video.addEventListener('pause', paint);
-      paint();
-      btn.addEventListener('click', () => {
-        paused = !video.paused;
-        if (paused) video.pause(); else video.play().catch(() => {});
-      });
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !paused) video.play().catch(() => {});
-        else if (!e.isIntersecting) video.pause();
-      }, { threshold: 0.35 }).observe(frame);
-    });
-  }
 </script>
 
 <style>
@@ -276,20 +243,10 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
   .block--full.block--bare { padding-top: 0; }
   .block--text + .block--full.block--bare { padding-top: var(--space-xl); }
   .film { margin: 0; background: var(--film-bg, #0b0b0b); padding-block: clamp(0px, 5vw, 6rem); }
-  .film__frame { position: relative; width: min(100%, calc(80svh * (var(--ratio)))); margin-inline: auto; }
+  .film :global(.film__frame) { position: relative; width: min(100%, calc(80svh * (var(--ratio)))); margin-inline: auto; }
   .film__frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); background: var(--film-bg, #0b0b0b); }
-  .film__toggle {
-    position: absolute; right: 1rem; bottom: 1rem;
-    width: 2.75rem; height: 2.75rem; border-radius: 50%;
-    display: grid; place-items: center;
-    background: rgba(11, 11, 11, 0.72); color: #fff;
-    transition: background-color var(--t-micro);
-  }
-  .film__toggle[hidden] { display: none; }
-  .film__toggle:hover { background: var(--ink); }
-  .film__toggle .i-play { display: none; }
-  .film__toggle[data-state='paused'] .i-play { display: block; }
-  .film__toggle[data-state='paused'] .i-pause { display: none; }
+  .film--set { display: flex; justify-content: center; align-items: center; gap: clamp(0.75rem, 4vw, 5rem); padding: clamp(1.5rem, 6vw, 7rem) var(--margin); }
+  .film--set :global(.film__frame) { width: auto; margin: 0; flex: 0 1 calc(min(78svh, 50vw) * (var(--ratio))); min-width: 0; }
 
   .project__intro {
     display: grid;
@@ -354,6 +311,8 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     scrollbar-width: thin;
     scrollbar-color: var(--ink) transparent;
   }
+  .gallery--row.gallery--wide { grid-auto-columns: min(62vw, 72rem); }
+  .gallery--row.gallery--phone { grid-auto-columns: clamp(13rem, 20vw, 22rem); }
   .gallery--row .gallery__item { scroll-snap-align: start; }
   .gallery--row:focus-visible { outline-offset: 6px; }
 
@@ -392,6 +351,8 @@ const sizesFor = (layout: string | undefined, cols = 3) =>
     .gallery--grid, .gallery--grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gallery--tall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
     .gallery--row { grid-auto-columns: 74vw; }
+    .gallery--row.gallery--wide { grid-auto-columns: 86vw; }
+    .gallery--row.gallery--phone { grid-auto-columns: 62vw; }
     .block__copy { grid-column: 1 / -1; }
     .next__title, .next__media { grid-column: 1 / -1; }
     .next__media { margin-top: 1.25rem; }

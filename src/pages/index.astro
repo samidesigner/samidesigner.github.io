@@ -2,8 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Fly from '../components/Fly.astro';
-import { profile, projects, byId, projectImage, projectUrl, url, image } from '../lib/site';
+import Reel from '../components/Reel.astro';
+import Film from '../components/Film.astro';
+import { profile, projects, byId, projectImage, projectUrl, url, image, largest } from '../lib/site';
 
+// Three projects told by their films, on the colour of their own paper.
+const sheets = [['standing', '#fee46a'], ['sill', '#c6d0d3'], ['due', '#e8d7ab']]
+  .map(([id, bg]) => ({ p: byId(id)!, bg })).filter((x) => x.p);
 const client = byId('vitruvia');
 const post = (n: number) => image(`projects/vitruvia/singles-${String(n).padStart(2, '0')}`);
 const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r) => r.map(post));
@@ -13,6 +18,20 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
 
   <section class="say wrap" aria-label="Introduction">
     <p class="say__text" data-words>{profile.hero.intro}</p>
+  </section>
+
+  <Reel />
+
+  <section class="sheets" aria-label="A website, a pitch deck and a report">
+    {sheets.map(({ p, bg }) => (
+      <article class="sheet" style={`--bg:${bg};--film-bg:${bg}`}>
+        <div class="sheet__film"><Film src={`media/${p.id}-film.mp4`} label={`${p.title}, short film without sound`} poster={largest(`projects/${p.id}/film-poster`)} /></div>
+        <a class="sheet__foot wrap" href={projectUrl(p)}>
+          <h2 class="sheet__title">{p.title}</h2>
+          <p class="sheet__text">{p.subtitle}. <span>Open project</span></p>
+        </a>
+      </article>
+    ))}
   </section>
 
   {client && (
@@ -107,7 +126,19 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
   :global(.fly.is-live) ~ .say { position: relative; z-index: 2; margin-top: -62svh; }
   .say__text { font-size: clamp(1.9rem, 1rem + 3.9vw, 5.4rem); font-weight: 700; letter-spacing: -0.042em; line-height: 1.02; max-width: 21ch; max-width: min(100%, 25ch); }
 
-  .wall { background: #dfe7ef; color: #0f1d5c; overflow: hidden; }
+  /* Each film is a full sheet that the next one slides over. */
+  .sheets { margin-top: clamp(4rem, 9vw, 10rem); }
+  .sheet { background: var(--bg); color: #0b0b0b; display: grid; overflow: hidden; }
+  .sheet__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 3rem; padding-block: 1.2rem 1.6rem; }
+  .sheet__title { font-size: clamp(2.8rem, 6.4vw, 7rem); font-weight: 800; font-stretch: 100%; letter-spacing: -0.05em; line-height: 0.84; transition: font-stretch 520ms var(--ease-out); }
+  .sheet__foot:hover .sheet__title, .sheet__foot:focus-visible .sheet__title { font-stretch: 120%; }
+  .sheet__text { max-width: 30ch; font-size: var(--step-1); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+  .sheet__text span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; white-space: nowrap; }
+  /* A sheet taller than the screen first scrolls to its end, then waits there for the next one. */
+  @media (min-width: 901px) { .sheet { position: sticky; top: min(0px, calc(100svh - 56.25vw - clamp(5.2rem, 2.8rem + 5.4vw, 8.8rem))); } }
+  @media (max-width: 900px) { .sheet { position: relative; } .sheet :global(.film__toggle) { z-index: 1; bottom: auto; right: var(--margin); top: calc(100% + 0.9rem); } }
+
+  .wall { position: relative; background: #dfe7ef; color: #0f1d5c; overflow: hidden; }
   .wall__link { display: block; padding-block: clamp(3rem, 7vw, 7rem) clamp(2.5rem, 5vw, 5rem); }
   .wall__rows { display: grid; gap: clamp(0.75rem, 1.4vw, 1.5rem); transform: rotate(-4deg) scale(1.06); }
   .wall__row { display: flex; gap: clamp(0.75rem, 1.4vw, 1.5rem); width: max-content; margin-left: -34vw; will-change: transform; }

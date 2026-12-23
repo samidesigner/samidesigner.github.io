@@ -1,0 +1,76 @@
+---
+// The showreel on the home page. It plays silently while it is on screen;
+// "Play with sound" starts it again from the beginning with its soundtrack.
+import { url, largest } from '../lib/site';
+---
+<section class="reel" aria-label="Showreel">
+  <div class="reel__frame" data-reel>
+    <video controls muted loop playsinline preload="none" poster={largest('reel/poster')} aria-label="Showreel, 37 seconds. Eleven projects, ending with the name Sami Ullah spelled in their lettering.">
+      <source src={url('media/showreel.mp4')} type="video/mp4" />
+    </video>
+    <div class="reel__bar" hidden>
+      <button type="button" class="reel__sound" data-reel-sound aria-pressed="false">Play with sound</button>
+      <button type="button" class="reel__pause" data-reel-pause>Pause</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-reel]');
+  if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const video = box.querySelector('video')!;
+    const sound = box.querySelector<HTMLButtonElement>('[data-reel-sound]')!;
+    const pause = box.querySelector<HTMLButtonElement>('[data-reel-pause]')!;
+    let stopped = false; // stopped by the visitor, so scrolling must not restart it
+    video.controls = false;
+    video.muted = true;
+    box.querySelector<HTMLElement>('.reel__bar')!.hidden = false;
+    const paint = () => {
+      sound.textContent = video.muted ? 'Play with sound' : 'Sound off';
+      sound.setAttribute('aria-pressed', String(!video.muted));
+      pause.textContent = video.paused ? 'Play' : 'Pause';
+    };
+    const play = () => video.play().catch(() => { video.muted = true; return video.play().catch(() => {}); });
+    ['play', 'pause', 'volumechange'].forEach((n) => video.addEventListener(n, paint));
+    sound.addEventListener('click', () => {
+      if (video.muted) { video.currentTime = 0; video.muted = false; stopped = false; play(); } else video.muted = true;
+    });
+    const toggle = () => { stopped = !video.paused; if (stopped) video.pause(); else play(); };
+    pause.addEventListener('click', toggle);
+    video.addEventListener('click', toggle);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !stopped) play(); else if (!e.isIntersecting) video.pause(); }, { threshold: 0.3 }).observe(box);
+    paint();
+
+    // The film opens out to the edges of the screen as it arrives.
+    let queued = false;
+    const grow = () => {
+      queued = false;
+      const r = box.parentElement!.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < 0) return;
+      const t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.85)));
+      box.style.setProperty('--in', ((1 - t) * (1 - t)).toFixed(4));
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(grow); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    grow();
+  }
+</script>
+
+<style>
+  .reel { overflow: hidden; }
+  .reel__frame { position: relative; clip-path: inset(calc(var(--in, 0) * 22%) calc(var(--in, 0) * 26%)); }
+  .reel video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b0b0b; }
+  .reel__bar { position: absolute; left: var(--margin); bottom: clamp(0.8rem, 2.4vw, 2.4rem); display: flex; gap: 0.5rem; }
+  .reel__bar[hidden] { display: none; }
+  .reel__bar button { min-height: 2.75rem; padding: 0.55rem 1.15rem; border-radius: 999px; background: #0b0b0b; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; transition: background-color 200ms, color 200ms; }
+  .reel__bar .reel__sound { background: #fff; color: #0b0b0b; }
+  .reel__bar button:hover { background: #2a2a2a; }
+  .reel__bar .reel__sound:hover { background: #dcdcdc; }
+  @media (max-width: 760px) {
+    .reel__bar { position: static; padding: 0.9rem var(--margin) 0; }
+    .reel__bar .reel__sound { background: #0b0b0b; color: #fff; }
+    .reel__bar .reel__sound:hover { background: #2a2a2a; }
+    .reel__bar .reel__pause { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  }
+</style>

@@ -6,14 +6,14 @@ import { projects, categoriesInUse, projectImage, projectUrl, slugify, largest }
 const cats = categoriesInUse();
 const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.images?.length || 0), 0), 0);
 ---
-<Base title="Work" description="Brand identity, social media campaigns, print and UI/UX projects by Sami Ullah, graphic designer in Pakistan.">
+<Base title="Work" description="Brand identity, packaging, ad campaigns, app and website design and pitch decks by Sami Ullah, graphic designer in Pakistan.">
   <section class="archive wrap" data-archive data-view="grid" data-pick="all" aria-labelledby="archive-title">
     <header class="archive__head">
       <h1 id="archive-title" class="h1" data-lines>
         <span class="line-mask"><span style="--i:0">Work</span></span>
       </h1>
       <p class="lead archive__lead" data-reveal style="--d:2">
-        {projects.length} projects and {total} pieces: brand identities, campaign systems, print and UI.
+        {projects.length} projects and {total} pieces: brand identities, packaging, ad campaigns, apps, websites and decks.
       </p>
     </header>
 

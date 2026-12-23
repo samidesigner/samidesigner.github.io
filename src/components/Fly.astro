@@ -1,5 +1,5 @@
 ---
-// The opening of the home page: one camera flight through five projects.
+// The opening of the home page: one camera flight through eight projects.
 // The engine is src/scripts/fly.ts, the positions are in src/data/fly.json.
 import data from '../data/fly.json';
 import { profile, byId, projectUrl, url } from '../lib/site';
@@ -51,7 +51,7 @@ const letters = (t: string) => [...t];
   canvas { display: none; }
   .fly__nav { display: none; }
 
-  /* Without the flight: the same five pictures, one screen each. */
+  /* Without the flight: the same pictures, one screen each. */
   .fly__scene { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
   .fly__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
   .fly__words { position: relative; display: block; padding: 0 var(--margin) clamp(1.4rem, 3.8svh, 2.3rem); max-width: 100%; }
@@ -69,7 +69,7 @@ const letters = (t: string) => [...t];
   .fly__open { margin-left: 0.9em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; white-space: nowrap; }
 
   /* With the flight: one sticky screen, everything layered over the canvas. */
-  .fly.is-live { height: calc(var(--n) * 135svh + 100svh); }
+  .fly.is-live { height: calc(var(--n) * 118svh + 100svh); }
   .is-live .fly__view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .is-live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms linear; }
   .is-live.is-ready canvas { opacity: 1; }
@@ -95,7 +95,7 @@ const letters = (t: string) => [...t];
   .fly__nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
   .fly[data-foot='light'] .fly__nav { color: #0b0b0b; }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1280px) {
     .fly__nav button { display: none; }
     .fly__nav a { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
   }

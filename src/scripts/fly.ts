@@ -2,7 +2,9 @@
 //
 // Every project is one picture (public/fly/<project>-l.webp) with a depth map
 // (-d.webp). Each picture holds an opening: the gap between two salt packs, the
-// lens of a pair of glasses, a seed packet, a train window. Scrolling moves the
+// lens of a pair of glasses, a seed packet, a train window. Openings that are not
+// four-sided (a door left ajar, a bottle) have a mask (-m.webp): the distance to
+// the edge of the opening, grey = the edge, darker = inside. Scrolling moves the
 // camera through that opening into the next picture. The last one is a car park
 // with real perspective, driven through until the daylight fills the screen.
 //
@@ -13,7 +15,7 @@ type Vec = [number, number];
 interface Frame { c: Vec; span: number }
 interface Scene {
   project: string; w: number; h: number; tone: string; foot?: string; fit?: Vec; wide: Frame; tall: Frame;
-  door?: { quad: number[]; r: number }; swing?: boolean; from?: number; open?: Vec;
+  door?: { quad: number[]; r: number; mask?: boolean; box?: number[] }; swing?: boolean; from?: number; open?: Vec;
   tunnel?: { at: Vec; far: number };
 }
 
@@ -24,11 +26,11 @@ const FRAG = `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec2 uRes, uMouse, uP;            // uP: where the opening sits on screen, px from centre
-uniform sampler2D uA, uB, uAd, uBd;
+uniform sampler2D uA, uB, uAd, uBd, uAm;
 uniform vec2 uAs, uBs;                    // picture sizes in picture px
 uniform vec2 uAc, uBc, uBo;               // camera centre in the picture; screen offset of B
 uniform float uAk, uBk;                   // picture px per screen px
-uniform float uHasB, uOpen, uBlur, uSwing, uTime, uTun, uFar, uLight, uTunB, uTunnel, uShade;
+uniform float uHasB, uOpen, uMask, uBlur, uSwing, uTime, uTun, uFar, uLight, uTunB, uTunnel, uShade;
 uniform vec2 uVp, uBvp;
 uniform mat3 uDoor, uLeaf;                // picture px -> opening 0..1 ; screen px -> swinging leaf 0..1
 uniform vec4 uQuad01, uQuad23;
@@ -61,6 +63,7 @@ vec3 tunnel(sampler2D t, vec2 size, vec2 q, vec2 vp, float go){
   return c*mix(1., pow(f,1.6), .8);
 }
 float door(vec2 q, out vec2 u){
+  if(uMask>.5){ u=vec2(.5); return (texture(uAm,clamp(q/uAs,0.,1.)).r*255.-127.5)/255.*128./uAk; }
   vec3 h = uDoor*vec3(q,1.); u = h.xy/h.z;
   vec2 b = uDs.xy*.5; float r = uDs.z*min(uDs.x,uDs.y);
   vec2 d = abs((u-.5)*uDs.xy)-b+r;
@@ -155,7 +158,7 @@ export function initFly(root: HTMLElement) {
   /* ---------- pictures ---------- */
   const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 1300 || innerWidth < 700;
   const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
-  const tex: ({ c: WebGLTexture; d: WebGLTexture } | null)[] = scenes.map(() => null);
+  const tex: ({ c: WebGLTexture; d: WebGLTexture; m: WebGLTexture | null } | null)[] = scenes.map(() => null);
   const jobs: (Promise<void> | null)[] = scenes.map(() => null);
   const upload = async (url: string) => {
     const r = await fetch(url); if (!r.ok) throw new Error(url);
@@ -173,8 +176,8 @@ export function initFly(root: HTMLElement) {
   };
   const load = (i: number) => {
     if (i >= scenes.length) return Promise.resolve();
-    return (jobs[i] ??= Promise.all([upload(`${base}${scenes[i].project}-${small ? 's' : 'l'}.webp`), upload(`${base}${scenes[i].project}-d.webp`)])
-      .then(([c, d]) => { tex[i] = { c, d }; draw = true; }));
+    return (jobs[i] ??= Promise.all([upload(`${base}${scenes[i].project}-${small ? 's' : 'l'}.webp`), upload(`${base}${scenes[i].project}-d.webp`), scenes[i].door?.mask ? upload(`${base}${scenes[i].project}-m.webp`) : null])
+      .then(([c, d, m]) => { tex[i] = { c, d, m }; draw = true; }));
   };
 
   /* ---------- camera ---------- */
@@ -211,7 +214,9 @@ export function initFly(root: HTMLElement) {
     const breathe = 1 - 0.035 * norm(f, 0, 0.6) * (s.tunnel ? 0 : 1);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.c); gl.uniform1i(L('uA'), 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, A.d); gl.uniform1i(L('uAd'), 1);
-    gl.uniform1i(L('uB'), 2); gl.uniform1i(L('uBd'), 3);
+    gl.uniform1i(L('uB'), 2); gl.uniform1i(L('uBd'), 3); gl.uniform1i(L('uAm'), 4);
+    if (A.m) { gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, A.m); }
+    f1('uMask', A.m ? 1 : 0);
     f2('uRes', [W, H]); f2('uMouse', look); f2('uAs', [s.w, s.h]); f1('uTime', (now / 1000) % 10);
     f1('uHasB', 0); f1('uSwing', 0); f1('uLight', 0); f1('uTunnel', s.tunnel ? 1 : 0); f1('uTun', 0); f1('uShade', 1);
     let z = 0;
@@ -239,7 +244,17 @@ export function initFly(root: HTMLElement) {
       f1('uOpen', s.open![1] ? smooth(norm(f, s.open![0], s.open![1])) : 1);
       f1('uShade', 1 - norm(e, 0.55, 0.9));
       if (B) {
-        const rb = rest(next), grow = Math.exp(Math.log(s.from!) * (1 - e));
+        const rb = rest(next);
+        let grow = Math.exp(Math.log(s.from!) * (1 - e));
+        if (!next.tunnel) {
+          // Never so small that the edge of the next picture shows inside the opening.
+          const b = s.door!.box ?? [Math.min(q[0], q[6]), Math.min(q[1], q[3]), Math.max(q[2], q[4]), Math.max(q[5], q[7])];
+          const need = (edge: number, screen: number, have: number) => (Math.min(edge, screen) * 1.03) / (have / rb.k);
+          grow = Math.max(grow,
+            need((cx - b[0]) / k, W / 2 + P[0], rb.c[0]), need((b[2] - cx) / k, W / 2 - P[0], next.w - rb.c[0]),
+            need((cy - b[1]) / k, H / 2 + P[1], rb.c[1]), need((b[3] - cy) / k, H / 2 - P[1], next.h - rb.c[1]));
+          grow = Math.min(grow, Math.max(1, lerp(1.2, 1, norm(e, 0.6, 1))));
+        }
         gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, B.c);
         gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, B.d);
         f1('uHasB', 1); f2('uBs', [next.w, next.h]); f2('uBc', rb.c); f1('uBk', rb.k / grow); f2('uBo', P);
@@ -282,7 +297,7 @@ export function initFly(root: HTMLElement) {
     const tone = i === n - 1 && f > 0.62 ? 'light' : f > 0.72 && i < n - 1 ? scenes[i + 1].tone : intro > 0.35 && i === 0 ? 'dark' : scenes[i].tone;
     if (html.dataset.hero !== tone) html.dataset.hero = tone;
     root.classList.toggle('is-leaving', i === n - 1 && f > 0.45);
-    const foot = tone === scenes[i].tone ? scenes[i].foot ?? tone : tone === scenes[cur].tone ? scenes[cur].foot ?? tone : tone;
+    const foot = tone === scenes[cur].tone ? scenes[cur].foot ?? tone : tone;
     if (root.dataset.foot !== foot) root.dataset.foot = foot;
     if (cur !== shown) {
       shown = cur;

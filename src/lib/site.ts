@@ -17,6 +17,8 @@ export interface Section {
   src?: string;
   poster?: string;
   ratio?: string;
+  size?: 'phone' | 'wide'; // column width of a sideways row: phone screens or slides
+  clips?: { src: string; poster?: string; ratio?: string; label?: string }[]; // short silent films side by side
   loop?: boolean; // short silent film that plays by itself while on screen
   bg?: string; // colour behind a full-width film
   quote?: string;
@@ -98,7 +100,7 @@ export function projectUrl(p: Project) {
 }
 
 export function categoriesInUse(): string[] {
-  const preferred = ['Brand Identity', 'Social Media', 'Campaigns', 'Print & Packaging', 'UI/UX', 'Motion'];
+  const preferred = ['Brand Identity', 'Campaigns', 'Social Media', 'Print & Packaging', 'Editorial', 'UI/UX', 'Web Design', 'Presentations', 'Motion'];
   const used = new Set(projects.flatMap((p) => p.categories));
   return [...preferred.filter((c) => used.has(c)), ...[...used].filter((c) => !preferred.includes(c))];
 }

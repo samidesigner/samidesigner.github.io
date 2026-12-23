@@ -62,7 +62,7 @@ Copy an existing project block in `src/data/projects.json`, paste it at the end 
 | `slug` | The web address: `/work/<slug>/` |
 | `title`, `subtitle` | Shown on cards and the project page |
 | `client`, `type`, `year`, `role` | Facts on the project page |
-| `categories` | Used for the filters. Use: Brand Identity, Social Media, Campaigns, Print & Packaging, UI/UX, Motion |
+| `categories` | Used for the filters. Use: Brand Identity, Social Media, Campaigns, Print & Packaging, UI/UX, Web Design, Presentations, Editorial, Motion |
 | `summary` | Two sentences under the cover |
 | `deliverables`, `tools` | Lists. Leave `[]` to hide |
 | `featured` | `true` shows it on the home page |
@@ -74,11 +74,11 @@ Copy an existing project block in `src/data/projects.json`, paste it at the end 
 | `sections` | The story: text blocks, galleries and videos, in order |
 | `related` | IDs of up to two similar projects |
 
-Gallery layouts: `grid` (with `cols` 2, 3 or 4), `row` (slides that scroll sideways, good for carousels), `stack` (full-width images, good for presentation boards), `tall` (three tall pieces like standees), `full` (boards that run edge to edge with no gap, used for the full case studies; set `"coverFull": true` on the project to run the cover edge to edge too).
+Gallery layouts: `grid` (with `cols` 2, 3 or 4), `row` (slides that scroll sideways, good for carousels), `stack` (full-width images, good for presentation boards), `tall` (three tall pieces like standees), `full` (boards that run edge to edge with no gap, used for the full case studies; set `"coverFull": true` on the project to run the cover edge to edge too). A `row` can also take `"size": "phone"` for app screens or `"size": "wide"` for slides.
 
-Films: a `video` section with `"loop": true` plays silently by itself while on screen and has a pause button. Without `loop` it shows normal controls, so use that when the sound matters.
+Films: a `video` section with `"loop": true` plays silently by itself while on screen and has a pause button. Without `loop` it shows normal controls, so use that when the sound matters. To show two or more short films side by side, list them under `clips` in one section.
 
-Hidden projects: set `"published": false` to take a project off the site without deleting it.
+Hidden projects: set `"published": false` to take a project off the site without deleting it. Its old link then leads to the Work page.
 
 **Always write a short description (`alt`) for every image.** It helps blind visitors and search engines.
 
@@ -108,7 +108,9 @@ Everything is in `src/data/profile.json`:
 - `social`: LinkedIn, Behance… Add Instagram the same way: `{ "label": "Instagram", "url": "https://instagram.com/yourname" }`. Links with an empty URL are hidden.
 - `availability`: the line with the green dot.
 - `hero`: the statement on the opening screen and the introduction that follows it.
-- **Opening screen:** a camera flight through five projects. Each scene is one picture in `public/fly/` (`<project>-l.webp`, a smaller `-s.webp` for phones, and `-d.webp`, a depth map for the slight movement with the pointer). `src/data/fly.json` holds the order, the framing on wide and tall screens, and the opening the camera flies through, in pixels of the picture. The drawing itself is in `src/scripts/fly.ts`. Browsers without WebGL 2, and visitors who prefer reduced motion, see the same pictures one after another. A new scene needs a picture with an opening in it, so ask for help with that one.
+- **Opening screen:** a camera flight through eight projects. Each scene is one picture in `public/fly/` (`<project>-l.webp`, a smaller `-s.webp` for phones, and `-d.webp`, a depth map for the slight movement with the pointer). `src/data/fly.json` holds the order, the framing on wide and tall screens, and the opening the camera flies through, in pixels of the picture. Openings that aren't a simple shape also have a mask (`-m.webp`) and `"mask": true`. The drawing itself is in `src/scripts/fly.ts`. Browsers without WebGL 2, and visitors who prefer reduced motion, see the same pictures one after another. A new scene needs a picture with an opening in it, so ask for help with that one.
+- **Showreel:** the film after the introduction is `public/media/showreel.mp4`, and its still picture is `assets/reel/poster.webp`. Replace both under the same names.
+- **Three large films on the home page:** the projects are named at the top of `src/pages/index.astro`.
 - `bio`, `approach`, `expertise`, `tools`, `experience`, `education`: the About page.
 - `site.title`, `site.description`: what Google and LinkedIn show.
 

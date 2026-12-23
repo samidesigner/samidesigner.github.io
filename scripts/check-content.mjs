@@ -34,7 +34,7 @@ if (Array.isArray(projects)) {
     ids.add(p.id); slugs.add(p.slug);
     if (p.slug && !/^[a-z0-9-]+$/.test(p.slug)) errors.push(`${where}: slug may only contain lowercase letters, numbers and hyphens`);
     if (!p.published) continue;
-    const names = [p.cover?.src, p.card, ...(p.hero || [])];
+    const names = [p.cover?.src, p.card, p.homeImage, ...(p.hero || [])];
     for (const s of p.sections || []) {
       for (const r of s.images || []) {
         const n = typeof r === 'string' ? r : r.src;
@@ -42,12 +42,16 @@ if (Array.isArray(projects)) {
         if (typeof r === 'string' || !r.alt) warnings.push(`${where}: image "${n}" has no description (alt)`);
       }
       if (s.poster) names.push(s.poster);
+      for (const c of s.clips || []) {
+        if (c.poster) names.push(c.poster);
+        if (!existsSync(path.join(ROOT, 'public', c.src))) errors.push(`${where}: video public/${c.src} not found`);
+      }
       if (s.type === 'video' && s.src && !existsSync(path.join(ROOT, 'public', s.src))) errors.push(`${where}: video public/${s.src} not found`);
     }
     for (const n of new Set(names.filter(Boolean))) {
       if (!(await hasImage(p.id, n))) errors.push(`${where}: image "${n}" not found in assets/projects/${p.id}/`);
     }
-    for (const r of p.related || []) if (!projects.some((x) => x.id === r)) warnings.push(`${where}: related project "${r}" does not exist`);
+    for (const r of p.related || []) if (!projects.some((x) => x.id === r && x.published)) warnings.push(`${where}: related project "${r}" does not exist or is hidden`);
   }
 }
 if (profile) {

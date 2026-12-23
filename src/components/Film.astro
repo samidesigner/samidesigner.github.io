@@ -1,0 +1,61 @@
+---
+// A short silent film that plays by itself while it is on screen, with a pause button.
+// Without JavaScript, or with reduced motion, it keeps the normal video controls.
+import { url } from '../lib/site';
+interface Props { src: string; poster?: string; ratio?: string; label: string }
+const { src, poster, ratio = '16 / 9', label } = Astro.props;
+---
+<div class="film__frame" style={`--ratio:${ratio}`} data-film>
+  <video controls muted loop playsinline preload="none" aria-label={label} poster={poster}>
+    <source src={url(src)} type="video/mp4" />
+  </video>
+  <button type="button" class="film__toggle" data-film-toggle hidden aria-label="Pause film">
+    <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 2.5v9M9.5 2.5v9" stroke="currentColor" stroke-width="1.6"/></svg>
+    <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7-4.5z" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-film]').forEach((frame) => {
+      const video = frame.querySelector('video')!;
+      const btn = frame.querySelector<HTMLButtonElement>('[data-film-toggle]')!;
+      let paused = false; // paused by the visitor, so scrolling must not restart it
+      video.controls = false;
+      video.muted = true;
+      btn.hidden = false;
+      const paint = () => {
+        btn.dataset.state = video.paused ? 'paused' : 'playing';
+        btn.setAttribute('aria-label', video.paused ? 'Play film' : 'Pause film');
+      };
+      video.addEventListener('play', paint);
+      video.addEventListener('pause', paint);
+      paint();
+      btn.addEventListener('click', () => {
+        paused = !video.paused;
+        if (paused) video.pause(); else video.play().catch(() => {});
+      });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !paused) video.play().catch(() => {});
+        else if (!e.isIntersecting) video.pause();
+      }, { threshold: 0.35 }).observe(frame);
+    });
+  }
+</script>
+
+<style>
+  .film__frame { position: relative; }
+  .film__frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); background: var(--film-bg, #0b0b0b); }
+  .film__toggle {
+    position: absolute; right: 1rem; bottom: 1rem;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(11, 11, 11, 0.72); color: #fff;
+    transition: background-color var(--t-micro);
+  }
+  .film__toggle[hidden] { display: none; }
+  .film__toggle:hover { background: var(--ink); }
+  .film__toggle .i-play { display: none; }
+  .film__toggle[data-state='paused'] .i-play { display: block; }
+  .film__toggle[data-state='paused'] .i-pause { display: none; }
+</style>
