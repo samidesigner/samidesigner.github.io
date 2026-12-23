@@ -1,5 +1,5 @@
 // Motion layer. Every effect here is an extra on top of a page that already
-// works: smooth scrolling, the light/dark tone shift, rolling button labels
+// works: smooth scrolling, the header tone, rolling button labels
 // and card tilt.
 // Nothing runs for people who prefer reduced motion, and touch devices get
 // only the effects that make sense without a mouse.
@@ -17,7 +17,7 @@ declare global {
 /* ---------- Smooth scroll ---------- */
 function initSmoothScroll() {
   if (reduceMotion || !finePointer) return;
-  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -80 } });
+  const lenis = new Lenis({ lerp: 0.115, wheelMultiplier: 1, anchors: { offset: -80 } });
   window.__lenis = lenis;
   const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
@@ -28,24 +28,11 @@ function initSmoothScroll() {
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 }
 
-/* ---------- Light / dark tone follows the section in view ---------- */
+/* ---------- The header turns light while it is over a dark section ---------- */
 function initTone() {
-  const sections = [...document.querySelectorAll<HTMLElement>('[data-tone]')];
-  if (!sections.length) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const mid = window.innerHeight * 0.55;
-    let tone = 'light';
-    for (const s of sections) {
-      const r = s.getBoundingClientRect();
-      if (r.top <= mid && r.bottom >= mid) { tone = s.dataset.tone || 'light'; break; }
-    }
-    if (root.dataset.tone !== tone) root.dataset.tone = tone;
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  const dark = document.querySelector<HTMLElement>('[data-tone="dark"]');
+  if (!dark) return;
+  new IntersectionObserver(([e]) => { root.toggleAttribute('data-over-dark', e.isIntersecting); }, { rootMargin: '0px 0px -95% 0px' }).observe(dark);
 }
 
 /* ---------- Rolling labels: the text slides up and a copy slides in ---------- */

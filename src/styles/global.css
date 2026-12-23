@@ -186,6 +186,7 @@ ol[role='list'] {
   font-stretch: 100%;
   line-height: 0.96;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 .h3 {
   font-size: var(--step-3);
@@ -300,6 +301,23 @@ ol[role='list'] {
   align-items: center;
   gap: 0.5em;
 }
+/* Room for a thumb: the link keeps its look, the area you can tap is taller. */
+@media (pointer: coarse) {
+  .arrow-link,
+  .back-top,
+  .contact__mail {
+    position: relative;
+  }
+  .arrow-link::after,
+  .back-top::after,
+  .contact__mail::after {
+    content: '';
+    position: absolute;
+    inset: 50% -0.25rem auto;
+    height: 2.75rem;
+    transform: translateY(-50%);
+  }
+}
 
 /* ---------- Media ---------- */
 .media {
@@ -387,30 +405,30 @@ ol[role='list'] {
 @view-transition {
   navigation: auto;
 }
+/* Quick and quiet: the old page fades, the new one is there. When a project is opened
+   (or left again) its picture travels between the two pages; see src/scripts/main.ts. */
 ::view-transition-group(*) {
-  animation-duration: var(--t-page);
-  animation-timing-function: var(--ease-out);
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-in-out);
 }
 ::view-transition-old(root) {
-  animation: vt-out 260ms var(--ease-in-out) both;
+  animation: vt-out 160ms linear both;
 }
 ::view-transition-new(root) {
-  animation: vt-in var(--t-page) var(--ease-out) both;
+  animation: vt-in 320ms 60ms linear both;
 }
-::view-transition-image-pair(*) {
-  isolation: isolate;
+::view-transition-old(vt-hero),
+::view-transition-new(vt-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
 }
 @keyframes vt-out {
-  to {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
+  to { opacity: 0; }
 }
 @keyframes vt-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
+  from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

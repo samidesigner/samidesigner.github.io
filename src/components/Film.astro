@@ -1,12 +1,17 @@
 ---
 // A short silent film that plays by itself while it is on screen, with a pause button.
+// Its still picture loads like any other image and the film fades in over it once it is
+// really playing, so there is never an empty box. Phones get the lighter "-sm" file.
 // Without JavaScript, or with reduced motion, it keeps the normal video controls.
-import { url } from '../lib/site';
-interface Props { src: string; poster?: string; ratio?: string; label: string }
-const { src, poster, ratio = '16 / 9', label } = Astro.props;
+import { url, hasSmall, type ImageData } from '../lib/site';
+import Img from './Img.astro';
+interface Props { src: string; poster?: ImageData; ratio?: string; label: string; sizes?: string }
+const { src, poster, ratio = '16 / 9', label, sizes = '100vw' } = Astro.props;
 ---
 <div class="film__frame" style={`--ratio:${ratio}`} data-film>
-  <video controls muted loop playsinline preload="none" aria-label={label} poster={poster}>
+  {poster && <Img img={poster} alt="" sizes={sizes} class="film__still" />}
+  <video controls muted loop playsinline preload="none" aria-label={label}>
+    {hasSmall(src) && <source src={url(src.replace(/\.mp4$/, '-sm.mp4'))} type="video/mp4" media="(max-width: 760px)" />}
     <source src={url(src)} type="video/mp4" />
   </video>
   <button type="button" class="film__toggle" data-film-toggle hidden aria-label="Pause film">
@@ -17,6 +22,11 @@ const { src, poster, ratio = '16 / 9', label } = Astro.props;
 
 <script>
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const near = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      near.unobserve(e.target);
+      e.target.querySelector('video')!.preload = 'auto';
+    }), { rootMargin: '90% 0px' });
     document.querySelectorAll<HTMLElement>('[data-film]').forEach((frame) => {
       const video = frame.querySelector('video')!;
       const btn = frame.querySelector<HTMLButtonElement>('[data-film-toggle]')!;
@@ -24,10 +34,12 @@ const { src, poster, ratio = '16 / 9', label } = Astro.props;
       video.controls = false;
       video.muted = true;
       btn.hidden = false;
+      frame.classList.add('is-auto');
       const paint = () => {
         btn.dataset.state = video.paused ? 'paused' : 'playing';
         btn.setAttribute('aria-label', video.paused ? 'Play film' : 'Pause film');
       };
+      video.addEventListener('playing', () => frame.classList.add('is-running'), { once: true });
       video.addEventListener('play', paint);
       video.addEventListener('pause', paint);
       paint();
@@ -35,17 +47,21 @@ const { src, poster, ratio = '16 / 9', label } = Astro.props;
         paused = !video.paused;
         if (paused) video.pause(); else video.play().catch(() => {});
       });
+      near.observe(frame);
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting && !paused) video.play().catch(() => {});
         else if (!e.isIntersecting) video.pause();
-      }, { threshold: 0.35 }).observe(frame);
+      }, { threshold: 0.25 }).observe(frame);
     });
   }
 </script>
 
 <style>
-  .film__frame { position: relative; }
-  .film__frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); background: var(--film-bg, #0b0b0b); }
+  .film__frame { position: relative; background: var(--film-bg, #0b0b0b); }
+  .film__frame video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); }
+  .film__frame :global(.film__still) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .film__frame.is-auto video { opacity: 0; transition: opacity 350ms linear; }
+  .film__frame.is-running video { opacity: 1; }
   .film__toggle {
     position: absolute; right: 1rem; bottom: 1rem;
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
@@ -54,7 +70,7 @@ const { src, poster, ratio = '16 / 9', label } = Astro.props;
     transition: background-color var(--t-micro);
   }
   .film__toggle[hidden] { display: none; }
-  .film__toggle:hover { background: var(--ink); }
+  .film__toggle:hover { background: #0b0b0b; }
   .film__toggle .i-play { display: none; }
   .film__toggle[data-state='paused'] .i-play { display: block; }
   .film__toggle[data-state='paused'] .i-pause { display: none; }

@@ -1,37 +1,11 @@
 /* ==========================================================================
-   Motion layer: page curtain, tone shift, rolling buttons, scroll progress and card tilt.
+   Motion layer: dark sections, rolling buttons, scroll-driven extras and card tilt.
+   Page transitions are in global.css.
    Everything here switches off for people who prefer reduced motion.
    ========================================================================== */
 
-/* ---------- Colour tokens that can animate ----------
-   Registering the tokens lets the whole page fade between the light paper
-   theme and the dark ink theme as you scroll into a dark section. */
-@property --paper { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-@property --paper-2 { syntax: '<color>'; inherits: true; initial-value: #f1f1ef; }
-@property --paper-3 { syntax: '<color>'; inherits: true; initial-value: #e2e2df; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #0b0b0b; }
-@property --ink-2 { syntax: '<color>'; inherits: true; initial-value: #2b2b2a; }
-@property --muted { syntax: '<color>'; inherits: true; initial-value: #686866; }
-@property --line { syntax: '<color>'; inherits: true; initial-value: rgba(11, 11, 11, 0.14); }
-@property --line-strong { syntax: '<color>'; inherits: true; initial-value: rgba(11, 11, 11, 0.34); }
-@property --accent { syntax: '<color>'; inherits: true; initial-value: #d8320c; }
-@property --accent-ink { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-
-:root {
-  --night: #0b0b0b;
-  transition:
-    --paper 800ms var(--ease-in-out),
-    --paper-2 800ms var(--ease-in-out),
-    --paper-3 800ms var(--ease-in-out),
-    --ink 800ms var(--ease-in-out),
-    --ink-2 800ms var(--ease-in-out),
-    --muted 800ms var(--ease-in-out),
-    --line 800ms var(--ease-in-out),
-    --line-strong 800ms var(--ease-in-out),
-    --accent 800ms var(--ease-in-out),
-    --accent-ink 800ms var(--ease-in-out);
-}
-:root[data-tone='dark'],
+/* ---------- Dark sections carry their own colours ---------- */
+:root { --night: #0b0b0b; }
 .tone-dark {
   --paper: #0b0b0b;
   --paper-2: #191919;
@@ -43,22 +17,6 @@
   --line-strong: rgba(255, 255, 255, 0.34);
   --accent: #ff6a3d;
   --accent-ink: #0b0b0b;
-}
-:root[data-tone='dark'] { color-scheme: dark; }
-
-/* ---------- Page transitions: a curtain wipes the new page in ---------- */
-::view-transition-old(root) {
-  animation: vt-old 800ms cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-::view-transition-new(root) {
-  animation: vt-new 800ms cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-@keyframes vt-old {
-  to { transform: translateY(-14vh) scale(0.96); filter: brightness(0.45); }
-}
-@keyframes vt-new {
-  from { clip-path: inset(100% 0 0 0); transform: translateY(8vh); }
-  to { clip-path: inset(0 0 0 0); transform: none; }
 }
 
 /* ---------- Rolling labels on buttons and nav ---------- */

@@ -100,7 +100,21 @@ const fontCss = `
 
     <link rel="preload" href={url('fonts/mona-sans.woff2')} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontCss}></style>
-    <script is:inline>(function(){var d=document.documentElement;d.classList.replace('no-js','js')})();</script>
+    <script is:inline>(function(){var d=document.documentElement;d.classList.replace('no-js','js')})();
+      // Going back from a project: its picture returns to its place in the list.
+      addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+        var m = new URL(navigation.activation.from.url || 'http://x/').pathname.match(/\/work\/[^/]+\/$/);
+        if (!m || document.querySelector('.project')) return;
+        var imgs = [].filter.call(document.querySelectorAll('main a[href$="' + m[0] + '"] img'), function (i) { var r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; });
+        if (!imgs[0]) return;
+        imgs[0].style.viewTransitionName = 'vt-hero';
+        e.viewTransition.finished.then(function () { imgs[0].style.viewTransitionName = ''; });
+      });</script>
+    <script is:inline type="speculationrules" set:html={JSON.stringify({
+      prerender: [{ where: { and: [{ href_matches: `${url('')}*` }, { not: { href_matches: url('') } }, { not: { href_matches: `${url('')}*.*` } }, { not: { selector_matches: '[data-lightbox], [download], [target]' } }] }, eagerness: 'moderate' }],
+      prefetch: [{ where: { href_matches: url('') }, eagerness: 'moderate' }],
+    })} />
     <slot name="head" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>

@@ -18,8 +18,10 @@ function initHeader() {
     header.classList.toggle('is-scrolled', y > 24);
     const menuOpen = document.documentElement.classList.contains('menu-open');
     if (!menuOpen && !header.contains(document.activeElement)) {
-      header.classList.toggle('is-hidden', y > 320 && y > lastY + 4);
-      if (y < lastY - 4) header.classList.remove('is-hidden');
+      // Over the opening flight there is no bar to get in the way, so the menu stays.
+      const over = !!document.querySelector('.fly.is-live') && !!document.documentElement.dataset.hero;
+      if (over || y < lastY - 4 || y < 320) header.classList.remove('is-hidden');
+      else if (y > lastY + 4) header.classList.add('is-hidden');
     }
     lastY = y;
     ticking = false;
@@ -265,6 +267,37 @@ function initBackLinks() {
   );
 }
 
+/* ---------- Pages open at once, and a project's picture travels with you ---------- */
+function initTravel() {
+  const projectLink = (t: EventTarget | null) => (t as HTMLElement | null)?.closest?.<HTMLAnchorElement>('a[href*="/work/"]');
+  document.addEventListener('click', (e) => {
+    const a = projectLink(e.target);
+    const img = a?.querySelector('img');
+    if (!a || !img || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+    document.querySelectorAll<HTMLElement>('[style*="vt-hero"]').forEach((el) => { el.style.viewTransitionName = 'none'; });
+    img.style.viewTransitionName = 'vt-hero';
+  });
+  // Coming back with the browser's back button shows this same page again: forget the name.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    const cover = document.querySelector<HTMLElement>('.project__hero img');
+    document.querySelectorAll<HTMLElement>('main img[style*="view-transition-name"]').forEach((el) => { el.style.viewTransitionName = el === cover ? 'vt-hero' : ''; });
+  });
+  // Chrome prepares the next page by itself (see the speculation rules in Base.astro).
+  // Elsewhere, fetch it as soon as a finger or pointer lands on the link.
+  if ((HTMLScriptElement as unknown as { supports?: (t: string) => boolean }).supports?.('speculationrules')) return;
+  const seen = new Set([location.pathname]);
+  const warm = (e: Event) => {
+    const a = (e.target as HTMLElement | null)?.closest?.<HTMLAnchorElement>('a[href]');
+    if (!a || a.origin !== location.origin || !a.pathname.endsWith('/') || seen.has(a.pathname)) return;
+    seen.add(a.pathname);
+    fetch(a.pathname, { priority: 'low' } as RequestInit).catch(() => {});
+  };
+  document.addEventListener('pointerover', warm, { passive: true });
+  document.addEventListener('touchstart', warm, { passive: true });
+}
+
+initTravel();
 initBackLinks();
 initHeader();
 initMenu();

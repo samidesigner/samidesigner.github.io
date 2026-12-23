@@ -7,8 +7,8 @@ const rel = path.startsWith(base) ? path.slice(base.length) : path;
 const links = [
   { href: 'work/', label: 'Work', active: rel.startsWith('/work') },
   { href: 'about/', label: 'About', active: rel.startsWith('/about') },
-  { href: '#contact', label: 'Contact', active: false },
 ];
+const menu = [...links, { href: '#contact', label: 'Contact', active: false }];
 ---
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
@@ -25,13 +25,11 @@ const links = [
             </a>
           </li>
         ))}
+        <li><a class="nav__link" href={url(profile.resume.file)} download>{profile.resume.label}</a></li>
       </ul>
     </nav>
     <div class="site-header__end">
-      <a class="btn btn--small cv-btn" href={url(profile.resume.file)} download data-magnetic>
-        <span>{profile.resume.label}</span>
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v8M2.5 5.5 6 9l3.5-3.5M1.5 11h9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-      </a>
+      <a class="btn btn--small contact-btn" href="#contact"><span>Contact</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
         <span class="sr-only">Menu</span>
         <span class="menu-btn__lines" aria-hidden="true"><i></i><i></i></span>
@@ -43,7 +41,7 @@ const links = [
   <nav class="wrap mobile-menu__inner" aria-label="Mobile">
     <ul role="list">
       <li style="--i:0"><a href={url('')} aria-current={rel === '/' ? 'page' : undefined}>Home</a></li>
-      {links.map((l, i) => (
+      {menu.map((l, i) => (
         <li style={`--i:${i + 1}`}>
           <a href={l.href.startsWith('#') ? l.href : url(l.href)} aria-current={l.active ? 'page' : undefined}>{l.label}</a>
         </li>
@@ -62,7 +60,8 @@ const links = [
     inset: 0 0 auto;
     z-index: 50;
     view-transition-name: site-header;
-    transition: transform 420ms var(--ease-out), background-color 300ms, box-shadow 300ms;
+    color: var(--ink);
+    transition: transform 420ms var(--ease-out), background-color 300ms, box-shadow 300ms, color 300ms;
   }
   .site-header.is-scrolled {
     background: color-mix(in srgb, var(--paper) 86%, transparent);
@@ -70,6 +69,10 @@ const links = [
     backdrop-filter: blur(14px) saturate(1.2);
     box-shadow: 0 1px 0 var(--line);
   }
+  @media (max-width: 860px), (hover: none) {
+    .site-header.is-scrolled { background: color-mix(in srgb, var(--paper) 97%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  :global(html[data-over-dark]:not(.menu-open)) .site-header { --ink: #ffffff; --paper: #0b0b0b; --line: rgba(255, 255, 255, 0.16); --line-strong: rgba(255, 255, 255, 0.5); }
   /* Over a dark opening scene the header turns light until the page is scrolled. */
   :global(html[data-hero='dark']:not(.menu-open)) .site-header { --ink: #ffffff; --paper: #0b0b0b; --line-strong: rgba(255, 255, 255, 0.5); --accent-ink: #fff; color: var(--ink); }
   :global(html[data-hero='dark']:not(.menu-open)) .site-header .nav__link.is-active::before { background: currentColor; }
@@ -83,7 +86,7 @@ const links = [
     gap: 1rem;
     height: 4.5rem;
   }
-  .brand { --mono-bg: var(--ink); --mono-fg: var(--paper); --mono-dot: var(--accent); display: inline-flex; align-items: center; gap: 0.7rem; font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; }
+  .brand { --mono-bg: var(--ink); --mono-fg: var(--paper); --mono-dot: var(--accent); display: inline-flex; align-items: center; gap: 0.7rem; font-weight: 600; letter-spacing: -0.02em; font-size: 1.05rem; white-space: nowrap; }
   .brand :global(svg) { transition: transform 500ms var(--ease-out); }
   .brand:hover :global(svg) { transform: rotate(-8deg); }
   .brand :global(.mono-dot) { transition: transform 500ms var(--ease-out); transform-origin: 34.7px 33.3px; transform-box: view-box; }
@@ -144,11 +147,15 @@ const links = [
   .mobile-menu li a[aria-current='page'] { color: var(--accent); }
   .mobile-menu__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
 
+  .contact-btn { min-height: 2.75rem; padding-inline: 1.25rem; font-size: 0.98rem; font-weight: 600; }
   @media (max-width: 860px) {
-    .nav, .cv-btn { display: none; }
+    .nav { display: none; }
     .menu-btn { display: grid; }
   }
   @media (max-width: 380px) {
+    .brand { gap: 0.5rem; }
     .brand__name { font-size: 0.98rem; }
+    .site-header__end { gap: 0.5rem; }
+    .contact-btn { padding-inline: 0.95rem; font-size: 0.95rem; }
   }
 </style>

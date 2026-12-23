@@ -7,7 +7,43 @@ const scenes = data.map((s) => ({ ...s, p: byId(s.project)! })).filter((s) => s.
 const letters = (t: string) => [...t];
 ---
 <section class="fly" data-fly={JSON.stringify(scenes.map(({ p, ...s }) => s))} data-base={url('fly/')} aria-label="Selected projects" style={`--n:${scenes.length}`}>
+  <script is:inline>
+    // Runs before anything is painted: decides whether the flight can run, and frames a picture for a
+    // screen of W x H. Shared by the still picture below and by the camera in src/scripts/fly.ts.
+    window.__flySmall = innerWidth < 700 || Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 1300;
+    window.__flyRest = function (s, W, H) {
+      var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); }, mix = function (a, b, t) { return a + (b - a) * t; };
+      var t = clamp((W / H - 0.62) / 0.75, 0, 1);          // 0 upright phone, 1 wide screen
+      var k = Math.exp(mix(Math.log(s.tall.span), Math.log(s.wide.span), t)) / W;
+      if (s.fit) k = Math.max(k, (s.fit[1] - s.fit[0]) / (0.76 * H));   // short screens: keep the whole object clear of the menu and names
+      if (!s.tunnel) k = Math.min(k, s.w / W, s.h / H);
+      var c = [mix(s.tall.c[0], s.wide.c[0], t), mix(s.tall.c[1], s.wide.c[1], t)];
+      if (s.fit) c[1] = Math.max(c[1], s.fit[1] - 0.37 * k * H);
+      if (!s.tunnel) { c[0] = clamp(c[0], (k * W) / 2, s.w - (k * W) / 2); c[1] = clamp(c[1], (k * H) / 2, s.h - (k * H) / 2); }
+      return { c: c, k: k };
+    };
+    if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.currentScript.parentElement.classList.add('is-live', 'is-first');
+      document.documentElement.dataset.hero = 'light';
+    }
+  </script>
   <div class="fly__view">
+    <img class="fly__poster" alt="" width={scenes[0].w} height={scenes[0].h} fetchpriority="high" decoding="async" />
+    <script is:inline>
+      (function () {
+        var img = document.currentScript.previousElementSibling, view = img.parentElement, root = view.parentElement;
+        if (!root.classList.contains('is-live')) return;
+        var s = JSON.parse(root.dataset.fly)[0];
+        var place = function () {
+          var W = view.clientWidth, H = view.clientHeight, r = window.__flyRest(s, W, H);
+          img.style.width = s.w / r.k + 'px'; img.style.height = s.h / r.k + 'px';
+          img.style.left = W / 2 - r.c[0] / r.k + 'px'; img.style.top = H / 2 - r.c[1] / r.k + 'px';
+          img.style.transformOrigin = r.c[0] / s.w * 100 + '% ' + r.c[1] / s.h * 100 + '%';
+        };
+        place(); addEventListener('resize', place);
+        img.src = root.dataset.base + s.project + (window.__flySmall ? '-s.webp' : '-l.webp');
+      })();
+    </script>
     <canvas aria-hidden="true" data-cursor="Open"></canvas>
     {scenes.map((s, i) => (
       <div class:list={['fly__scene', `is-${s.tone}`, { 'fly__scene--first': i === 0 }]} data-cap>
@@ -18,7 +54,10 @@ const letters = (t: string) => [...t];
               {profile.hero.statement.replace(/\*/g, '').split(' ').map((w, k) => <Fragment><span class="fly__word"><span style={`--i:${k}`}>{w}</span></span>{' '}</Fragment>)}
               <span class="sr-only">{profile.name}, {profile.role}.</span>
             </h1>
-            <p class="fly__sub">{profile.role}. Scroll to fly through the work.</p>
+            <div class="fly__lead">
+              <p class="fly__sub">{profile.role}. Scroll to fly through the work.</p>
+              <p class="fly__ctas"><a class="btn" href="#work">See all work</a><a class="btn btn--ghost" href="#contact">Start a project</a></p>
+            </div>
             <a class="sr-only" href={projectUrl(s.p)} data-open>{s.p.title}: {s.p.subtitle}</a>
           </div>
         ) : (
@@ -30,7 +69,7 @@ const letters = (t: string) => [...t];
       </div>
     ))}
     <nav class="fly__nav" aria-label="Jump to a project">
-      {scenes.map((s, i) => <button type="button" data-tab aria-current={i === 0 ? 'true' : undefined}>{s.p.title}</button>)}
+      {scenes.map((s, i) => <button type="button" data-tab aria-current={i === 0 ? 'true' : undefined}><span>{s.p.title}</span></button>)}
       <a href="#work">All work</a>
     </nav>
   </div>
@@ -39,16 +78,16 @@ const letters = (t: string) => [...t];
 <script>
   import { initFly } from '../scripts/fly';
   const el = document.querySelector<HTMLElement>('.fly');
-  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.classList.add('is-live');
-    if (!initFly(el)) el.classList.remove('is-live');
+  if (el?.classList.contains('is-live') && !initFly(el)) {
+    el.classList.remove('is-live');
+    delete document.documentElement.dataset.hero;
   }
 </script>
 
 <style>
   .fly { position: relative; color: #fff; background: #10263d; }
   .fly__view { position: relative; }
-  canvas { display: none; }
+  canvas, .fly__poster { display: none; }
   .fly__nav { display: none; }
 
   /* Without the flight: the same pictures, one screen each. */
@@ -56,7 +95,11 @@ const letters = (t: string) => [...t];
   .fly__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
   .fly__words { position: relative; display: block; padding: 0 var(--margin) clamp(1.4rem, 3.8svh, 2.3rem); max-width: 100%; }
   .fly__scene--first .fly__words { padding-bottom: clamp(1.6rem, 5svh, 3rem); }
-  .fly__scene--first .fly__sub { max-width: 19ch; }
+  .fly__scene--first .fly__sub { max-width: 21ch; }
+  .fly__ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.3rem; }
+  .fly__ctas .btn { --bg: #0b0b0b; --fg: #fff; }
+  .fly__ctas .btn--ghost { --bg: rgba(255, 255, 255, 0.0); --fg: #0b0b0b; box-shadow: inset 0 0 0 1.5px #0b0b0b; }
+  .fly__ctas .btn--ghost:hover { color: #fff; }
   .is-light.fly__scene--first { color: #0b0b0b; }
 
   .fly__claim { font-size: clamp(2.55rem, min(4.7vw, 8.6svh), 6.2rem); font-weight: 750; font-stretch: 88%; line-height: 0.93; letter-spacing: -0.035em; max-width: 8.4ch; text-wrap: balance; }
@@ -69,50 +112,85 @@ const letters = (t: string) => [...t];
   .fly__open { margin-left: 0.9em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; white-space: nowrap; }
 
   /* With the flight: one sticky screen, everything layered over the canvas. */
-  .fly.is-live { height: calc(var(--n) * 118svh + 100svh); }
-  .is-live .fly__view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .is-live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms linear; }
+  /* The picture is as tall as the screen ever gets on a phone (lvh), so nothing moves or shows
+     underneath when the address bar slides away; the words keep clear of the bar (--bar). */
+  .fly.is-live { --bar: calc(100lvh - 100svh); height: calc(var(--n) * 82svh + 100lvh); }
+  .is-live .fly__view { position: sticky; top: 0; height: 100lvh; overflow: hidden; background: #b5aaa3; }
+  .is-live .fly__poster { display: block; position: absolute; max-width: none; animation: fly-settle 1500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .is-live .fly__view::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(farthest-corner, transparent, rgba(0, 0, 0, 0.0375) 50%, rgba(0, 0, 0, 0.085) 75%, rgba(0, 0, 0, 0.15)); }
+  .is-live.is-ready .fly__poster, .is-live.is-ready .fly__view::before { visibility: hidden; transition: visibility 0s 400ms; }
+  @keyframes fly-settle { from { transform: scale(1.07); } }
+  .is-live canvas { display: block; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; transition: opacity 300ms linear; touch-action: manipulation; }
   .is-live.is-ready canvas { opacity: 1; }
+  /* Without the flight the captions sit straight on the pictures, so they get the same soft shade. */
+  .fly:not(.is-live) .fly__scene:not(.fly__scene--first)::before { content: ''; position: absolute; inset: 55% 0 0; z-index: 1; background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); }
+  .fly:not(.is-live) .fly__words { z-index: 2; }
   .is-live .fly__still { display: none; }
-  .is-live .fly__scene { position: absolute; inset: auto 0 0; min-height: 0; overflow: visible; pointer-events: none; visibility: hidden; transition: visibility 0s 500ms; }
+  .is-live .fly__scene { position: absolute; z-index: 2; inset: auto 0 var(--bar); min-height: 0; overflow: visible; pointer-events: none; visibility: hidden; transition: visibility 0s 500ms; }
   .is-live .fly__scene.is-on { visibility: visible; transition: none; }
   .is-live .fly__scene.is-on a { pointer-events: auto; }
-  .is-live .fly__scene:not(.fly__scene--first)::before { content: ''; position: absolute; inset: -6rem 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); opacity: 0; transition: opacity 500ms; pointer-events: none; }
+  .is-live .fly__scene:not(.fly__scene--first)::before { content: ''; position: absolute; inset: -6rem 0 calc(var(--bar) * -1); background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); opacity: 0; transition: opacity 500ms; pointer-events: none; }
   .is-live .fly__scene.is-on::before { opacity: calc(1 - var(--gone, 0)); }
   .is-live .fly__words { opacity: calc(1 - var(--gone, 0) * 1.25); transform: translate3d(0, calc(var(--gone, 0) * -9svh), 0) scale(calc(1 + var(--gone, 0) * 0.16)); transform-origin: 0 100%; will-change: transform, opacity; }
 
-  .is-live .fly__title span { transform: translate3d(0, 0.55em, 0) scaleY(1.7); transform-origin: 50% 100%; font-stretch: 75%; opacity: 0; transition: transform 380ms cubic-bezier(0.5, 0, 0.9, 0.5), opacity 260ms linear, font-stretch 380ms; }
-  .is-live .is-on .fly__title span { transform: none; font-stretch: 100%; opacity: 1; transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms linear, font-stretch 1100ms cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 42ms); }
+  .is-live .fly__title span { transform: translate3d(0, 0.55em, 0) scaleY(1.7); transform-origin: 50% 100%; opacity: 0; transition: transform 380ms cubic-bezier(0.5, 0, 0.9, 0.5), opacity 260ms linear; }
+  .is-live .is-on .fly__title span { transform: none; opacity: 1; transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms linear; transition-delay: calc(var(--i) * 28ms); }
   .is-live .fly__word > span { transform: translate3d(0, 112%, 0); transition: transform 400ms cubic-bezier(0.5, 0, 0.9, 0.5); }
   .is-live .is-on .fly__word > span { transform: none; transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 70ms); }
+  .is-live .fly__ctas { opacity: 0; transform: translateY(12px); transition: opacity 250ms, transform 250ms; }
+  .is-live .is-on .fly__ctas { opacity: 1; transform: none; transition: opacity 600ms 420ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 420ms; }
   .is-live .fly__sub { opacity: 0; transform: translateY(12px); transition: opacity 250ms, transform 250ms; }
-  .is-live .is-on .fly__sub { opacity: 1; transform: none; transition: opacity 600ms 380ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 380ms; }
+  .is-live .is-on .fly__sub { opacity: 1; transform: none; transition: opacity 500ms 220ms, transform 800ms cubic-bezier(0.16, 1, 0.3, 1) 220ms; }
 
-  .is-live .fly__nav { position: absolute; z-index: 3; right: var(--margin); bottom: clamp(1.1rem, 3.4svh, 2rem); display: flex; align-items: center; gap: clamp(0.9rem, 1.5vw, 1.7rem); font-size: 0.95rem; font-weight: 550; transition: color 400ms, opacity 300ms, visibility 300ms; }
+  .is-live .fly__nav { position: absolute; z-index: 3; right: var(--margin); bottom: calc(var(--bar) + clamp(1.1rem, 3.4svh, 2rem)); display: flex; align-items: center; gap: clamp(0.9rem, 1.5vw, 1.7rem); font-size: 0.95rem; font-weight: 550; transition: color 400ms, opacity 300ms, visibility 300ms; }
   .is-leaving .fly__nav { opacity: 0; visibility: hidden; }
   .fly__nav > * { padding: 0.6rem 0; opacity: 0.68; transition: opacity 250ms; }
   .fly__nav > *:hover, .fly__nav [aria-current] { opacity: 1; }
   .fly__nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
   .fly[data-foot='light'] .fly__nav { color: #0b0b0b; }
 
-  @media (max-width: 1280px) {
-    .fly__nav button { display: none; }
-    .fly__nav a { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+  @media (max-width: 1400px) {
+    /* Narrower screens: the names become short lines, still there to tap. */
+    .fly__nav { gap: 0 !important; }
+    .fly__nav button { position: relative; width: 1.6rem; height: 2.75rem; padding: 0; opacity: 1; }
+    .fly__nav button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .fly__nav button::after { content: ''; position: absolute; left: 0.15rem; right: 0.15rem; top: 50%; height: 3px; margin-top: -1.5px; background: currentColor; opacity: 0.42; transition: opacity 250ms; }
+    .fly__nav button[aria-current]::after { opacity: 1; }
+    .fly__nav a { margin-left: 1.2rem; opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
   }
   /* Upright screens: the statement sits in the free wall above the rock. */
   @media (max-width: 760px), (max-aspect-ratio: 1 / 1) {
-    .fly__scene--first .fly__words, .is-live .fly__scene--first .fly__words { height: 100svh; padding-top: 5.6rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .fly__claim { max-width: 9ch; font-size: clamp(2.55rem, 8.4vw, 5rem); }
+    .fly__scene--first .fly__words, .is-live .fly__scene--first .fly__words { height: 100svh; padding-top: 5.6rem; padding-bottom: clamp(1.2rem, 3svh, 2rem); display: flex; flex-direction: column; justify-content: space-between; }
+    .fly__claim { max-width: 9ch; font-size: clamp(2.55rem, min(8.4vw, 5.4svh), 5rem); }
     .fly__scene--first .fly__sub { max-width: none; }
   }
-  @media (max-width: 760px) and (orientation: portrait) {
-    .is-live .fly__nav { left: var(--margin); right: auto; }
+  @media (max-width: 1100px) and (orientation: portrait) {
+    .fly.is-live { height: calc(var(--n) * 70svh + 100lvh); }
+    .is-live .fly__nav { left: calc(var(--margin) - 0.15rem); right: var(--margin); }
+    .fly__nav a { margin-left: auto; padding-left: 1rem; }
+    .fly__nav button { width: auto; flex: 1 1 0; max-width: 2.2rem; }
+    .is-live.is-first .fly__nav { opacity: 0; visibility: hidden; }
     .fly__open { display: block; margin: 0.35rem 0 0; }
-    .fly__words, .fly__scene--first .fly__words { padding-bottom: 4.4rem; }
+    .fly__words { padding-bottom: 4.4rem; }
+  }
+  /* Short phones: a wider, smaller statement, so it stays on the wall above the rock. */
+  @media (max-width: 500px) and (max-height: 720px) and (orientation: portrait) {
+    .fly__claim { font-size: clamp(1.85rem, 9.2vw, 2.3rem); max-width: 11.5ch; }
+    .fly__scene--first .fly__words, .is-live .fly__scene--first .fly__words { padding-top: 5rem; padding-bottom: 1rem; }
+    .fly__scene--first .fly__sub { font-size: 0.98rem; max-width: 24ch; }
+    .fly__ctas { margin-top: 0.8rem; flex-wrap: nowrap; }
+    .fly__ctas .btn { min-height: 2.75rem; padding: 0.6rem 1.05rem; font-size: 0.95rem; white-space: nowrap; }
+  }
+  @media (max-width: 500px) and (max-height: 600px) and (orientation: portrait) {
+    .fly__scene--first .fly__sub { font-size: 0.9rem; line-height: 1.2; }
+    .fly__ctas { margin-top: 0.6rem; }
+    .fly__scene--first .fly__words, .is-live .fly__scene--first .fly__words { padding-bottom: 0.7rem; }
   }
   @media (max-height: 460px) and (orientation: landscape) {
     .fly__claim { font-size: 1.95rem; }
     .fly__scene--first .fly__words, .is-live .fly__scene--first .fly__words { height: auto; padding-top: 0; display: block; padding-bottom: 1.2rem; }
-    .fly__scene--first .fly__sub { font-size: 0.9rem; max-width: 19ch; margin-top: 0.6rem; }
+    .fly__scene--first .fly__sub { font-size: 0.9rem; max-width: 21ch; margin-top: 0.6rem; }
+    .fly__ctas { margin-top: 0.7rem; }
+    .fly__ctas .btn { min-height: 2.5rem; padding: 0.6rem 1rem; font-size: 0.95rem; }
   }
 </style>

@@ -10,8 +10,13 @@
 //
 // Positions live in src/data/fly.json, in pixels of the picture. Without WebGL 2,
 // or with reduced motion, none of this runs and the pictures simply stack.
+//
+// The first picture is on the page as an ordinary image from the start, framed by
+// window.__flyRest (in Fly.astro) exactly as the camera frames it, so the canvas
+// can take over without anybody noticing.
 
 type Vec = [number, number];
+declare global { interface Window { __flyRest: (s: Scene, W: number, H: number) => { c: Vec; k: number }; __flySmall: boolean } }
 interface Frame { c: Vec; span: number }
 interface Scene {
   project: string; w: number; h: number; tone: string; foot?: string; fit?: Vec; wide: Frame; tall: Frame;
@@ -35,7 +40,7 @@ uniform vec2 uVp, uBvp;
 uniform mat3 uDoor, uLeaf;                // picture px -> opening 0..1 ; screen px -> swinging leaf 0..1
 uniform vec4 uQuad01, uQuad23;
 uniform vec3 uDs;                         // opening w, h (screen px) and corner radius
-const int N = 9;
+uniform int uN;
 
 float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 
@@ -99,8 +104,8 @@ void main(){
   if(uBlur<.004) c = scene(s);
   else {
     float j = hash(gl_FragCoord.xy+fract(uTime)*61.), tot = 0.;
-    for(int i=0;i<N;i++){
-      float t = (float(i)+j)/float(N);
+    for(int i=0;i<uN;i++){
+      float t = (float(i)+j)/float(uN);
       c += scene(uP+(s-uP)*(1.-uBlur*t)); tot += 1.;
     }
     c /= tot;
@@ -132,6 +137,8 @@ function invert(m: number[]) {
 
 export function initFly(root: HTMLElement) {
   const canvas = root.querySelector('canvas')!;
+  const view = canvas.parentElement!;
+  const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
   const scenes: Scene[] = JSON.parse(root.dataset.fly!);
   const base = root.dataset.base!;
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
@@ -156,13 +163,20 @@ export function initFly(root: HTMLElement) {
   const f2 = (n: string, v: Vec) => gl.uniform2f(L(n), v[0], v[1]);
 
   /* ---------- pictures ---------- */
-  const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 1300 || innerWidth < 700;
+  const small = window.__flySmall;
   const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   const tex: ({ c: WebGLTexture; d: WebGLTexture; m: WebGLTexture | null } | null)[] = scenes.map(() => null);
   const jobs: (Promise<void> | null)[] = scenes.map(() => null);
-  const upload = async (url: string) => {
-    const r = await fetch(url); if (!r.ok) throw new Error(url);
+  // Handing a picture to the graphics card takes a moment, so it waits for a pause
+  // in the scrolling unless the camera is about to need it.
+  const calm = (i: number) => new Promise<void>((done) => {
+    const ask = () => (Math.abs(target - pos) < 0.001 && blur < 0.004) || i <= Math.floor(Math.max(pos, target)) + 1 ? done() : setTimeout(ask, 90);
+    ask();
+  });
+  const upload = async (url: string, i: number) => {
+    const r = await fetch(url, { priority: i <= Math.floor(pos) + 1 ? 'high' : 'low' } as RequestInit); if (!r.ok) throw new Error(url);
     const bmp = await createImageBitmap(await r.blob());
+    await calm(i);
     const t = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
@@ -176,35 +190,45 @@ export function initFly(root: HTMLElement) {
   };
   const load = (i: number) => {
     if (i >= scenes.length) return Promise.resolve();
-    return (jobs[i] ??= Promise.all([upload(`${base}${scenes[i].project}-${small ? 's' : 'l'}.webp`), upload(`${base}${scenes[i].project}-d.webp`), scenes[i].door?.mask ? upload(`${base}${scenes[i].project}-m.webp`) : null])
-      .then(([c, d, m]) => { tex[i] = { c, d, m }; draw = true; }));
+    return (jobs[i] ??= Promise.all([upload(`${base}${scenes[i].project}-${small ? 's' : 'l'}.webp`, i), upload(`${base}${scenes[i].project}-d.webp`, i), scenes[i].door?.mask ? upload(`${base}${scenes[i].project}-m.webp`, i) : null])
+      .then(([c, d, m]) => { tex[i] = { c, d, m }; draw = true; })
+      .catch((e) => { jobs[i] = null; throw e; }));
+  };
+  // Everything else is fetched one picture at a time, nearest first.
+  let queued = false;
+  const loadRest = async () => {
+    if (queued) return;
+    queued = true;
+    let misses = 0;
+    while (misses < 4) {
+      const at = Math.floor(Math.max(pos, 0));
+      const next = scenes.map((_, k) => k).filter((k) => !tex[k]).sort((a, b) => (a < at ? 50 : 0) + Math.abs(a - at) - ((b < at ? 50 : 0) + Math.abs(b - at)))[0];
+      if (next === undefined) break;
+      try { await load(next); } catch { misses++; await new Promise((r) => setTimeout(r, 1200 * misses)); }
+    }
+    queued = false;
   };
 
   /* ---------- camera ---------- */
   let W = 1, H = 1, dpr = 1, quality = 1, draw = true;
   const size = () => {
     dpr = Math.min(devicePixelRatio, small ? 2 : 1.6) * quality;
-    W = Math.max(1, Math.round(canvas.clientWidth * dpr)); H = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    // Very large screens: past about four megapixels nobody sees the difference, but the card feels it.
+    dpr *= Math.min(1, Math.sqrt(4.2e6 / Math.max(1, canvas.clientWidth * canvas.clientHeight * dpr * dpr)));
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (w === W && h === H) return;           // phones report a resize whenever the address bar moves
+    W = w; H = h;
     canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); draw = true;
   };
-  const rest = (s: Scene) => {
-    const t = clamp((W / H - 0.62) / 0.75);          // 0 upright phone, 1 wide screen
-    let k = Math.exp(lerp(Math.log(s.tall.span), Math.log(s.wide.span), t)) / W;
-    if (s.fit) k = Math.max(k, (s.fit[1] - s.fit[0]) / (0.76 * H));   // short screens: keep the whole object clear of the menu and names
-    if (!s.tunnel) k = Math.min(k, s.w / W, s.h / H);
-    const c: Vec = [lerp(s.tall.c[0], s.wide.c[0], t), lerp(s.tall.c[1], s.wide.c[1], t)];
-    if (s.fit) c[1] = Math.max(c[1], s.fit[1] - 0.37 * k * H);
-    if (!s.tunnel) { c[0] = clamp(c[0], (k * W) / 2, s.w - (k * W) / 2); c[1] = clamp(c[1], (k * H) / 2, s.h - (k * H) / 2); }
-    return { c, k };
-  };
+  const rest = (s: Scene) => window.__flyRest(s, W, H);
 
   const n = scenes.length;
   const caps = [...root.querySelectorAll<HTMLElement>('[data-cap]')];
   const tabs = [...root.querySelectorAll<HTMLElement>('[data-tab]')];
   const html = document.documentElement;
   const mouse: Vec = [0, 0], look: Vec = [0, 0];
-  let target = 0, pos = 0, last = performance.now(), blur = 0, prevZ = 0, prevI = -1, intro = 1, introT = 0, shown = -1;
-  const progress = () => clamp(-root.getBoundingClientRect().top / Math.max(1, root.offsetHeight - innerHeight)) * n;
+  let target = 0, pos = 0, last = performance.now(), blur = 0, prevZ = 0, prevI = -1, readyT = 0, shown = -1, step = 1;
+  const progress = () => clamp(-root.getBoundingClientRect().top / Math.max(1, root.offsetHeight - view.offsetHeight)) * n;
 
   const frame = (p: number, now: number) => {
     const i = Math.min(n - 1, Math.floor(p)), f = clamp(p - i), s = scenes[i], A = tex[i];
@@ -276,25 +300,28 @@ export function initFly(root: HTMLElement) {
         }
       }
     }
-    const v = i === prevI ? Math.abs(z - prevZ) : blur;
+    const v = i === prevI ? Math.abs(z - prevZ) / step : blur;      // per 1/60 s, whatever the screen's rate
     prevZ = z; prevI = i;
-    blur = lerp(blur, clamp(v * 1.5, 0, 0.26), 0.35);
-    f1('uBlur', blur < 0.004 ? 0 : blur);
+    blur = lerp(blur, clamp(v * 1.35, 0, 0.22), 1 - Math.pow(0.65, step));
+    f1('uBlur', blur < 0.004 ? 0 : blur); gl.uniform1i(L('uN'), small ? 5 : 8);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     return true;
   };
 
+  let visible = true;
+
   /* ---------- words over the picture ---------- */
   const words = (p: number) => {
+    if (!visible) return;
     const i = Math.min(n - 1, Math.floor(p)), f = p - i;
     const cur = f > 0.72 && i < n - 1 ? i + 1 : i;
     caps.forEach((c, k) => {
       const d = p - k;                                   // 0 at rest, negative while arriving
-      const on = d > -0.13 && d < (k === n - 1 ? 0.42 : 0.3) && !(k === 0 && intro > 0.12);
+      const on = d > -0.13 && d < (k === n - 1 ? 0.42 : 0.3);
       c.classList.toggle('is-on', on);
-      c.style.setProperty('--gone', clamp((d - 0.06) / 0.24).toFixed(3));
+      if (on) c.style.setProperty('--gone', clamp((d - 0.06) / 0.24).toFixed(3));
     });
-    const tone = i === n - 1 && f > 0.62 ? 'light' : f > 0.72 && i < n - 1 ? scenes[i + 1].tone : intro > 0.35 && i === 0 ? 'dark' : scenes[i].tone;
+    const tone = i === n - 1 && f > 0.62 ? 'light' : f > 0.72 && i < n - 1 ? scenes[i + 1].tone : scenes[i].tone;
     if (html.dataset.hero !== tone) html.dataset.hero = tone;
     root.classList.toggle('is-leaving', i === n - 1 && f > 0.45);
     const foot = tone === scenes[cur].tone ? scenes[cur].foot ?? tone : tone;
@@ -302,59 +329,82 @@ export function initFly(root: HTMLElement) {
     if (cur !== shown) {
       shown = cur;
       tabs.forEach((t, k) => (k === cur ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-      load(cur + 1).then(() => load(cur + 2)).catch(() => {});
+      root.classList.toggle('is-first', cur === 0);
     }
-    root.style.setProperty('--p', (p / n).toFixed(4));
   };
 
   /* ---------- loop ---------- */
-  let visible = true, raf = 0, slow = 0, resize = false;
+  let raf = 0, slow = 16, resize = false, raw = -1, moved = 0, dir = 1, hold: number | null = null, soft = 0;
   const tick = (now: number) => {
-    raf = visible && !document.hidden ? requestAnimationFrame(tick) : 0;
+    if (!visible || document.hidden) { raf = 0; return; }   // also keeps the menu's colour from being set again after leaving
+    raf = requestAnimationFrame(tick);
     if (resize) { resize = false; size(); }     // before drawing, so the cleared canvas is never shown
-    const dt = Math.min(64, now - last); last = now;
-    target = progress();
-    pos += (target - pos) * (1 - Math.exp(-dt / 90));
-    if (Math.abs(target - pos) < 0.0004) pos = target;
-    if (intro > 0 && introT) {
-      const t = clamp((now - introT) / 2900);
-      intro = target > 0.02 ? Math.max(0, Math.min(intro, 1 - t) - dt / 500) : 1 - (1 - Math.pow(1 - t, 3.4));
-      if (t >= 1) intro = 0;
-      draw = true;
+    const dt = Math.min(64, now - last); last = now; step = Math.max(0.25, dt / 16.67);
+
+    // Where the page is, and where the camera should go. When the scrolling stops between
+    // two projects, the camera finishes the move (or goes back) by itself.
+    const y = progress();
+    if (raw < 0) raw = y;
+    if (Math.abs(y - raw) > 0.0004) {
+      dir = y > raw ? 1 : -1; moved = now;
+      if (hold !== null && ((dir > 0 && y >= hold) || (dir < 0 && y <= hold) || (hold - y) * dir < 0)) { hold = null; soft = 1; }
+      raw = y;
+    } else if (hold === null && now - moved > 170) {
+      const i = Math.floor(y), f = y - i;
+      if (i < n - 1 && f > 0.24 && f < 0.995) hold = f > (dir > 0 ? 0.42 : 0.78) ? i + 1 : i + 0.12;
     }
-    const breath: Vec = [Math.sin(now / 3100) * 0.16, Math.cos(now / 4300) * 0.12];
-    look[0] += (mouse[0] + breath[0] - look[0]) * 0.055; look[1] += (mouse[1] + breath[1] - look[1]) * 0.055;
-    const p = Math.max(pos, intro * 0.9 * (1 - clamp(pos)));
-    frame(Math.min(p, n - 0.0001), now);
-    words(p);
-    draw = false;
-    // Slower machines get a smaller canvas rather than a stutter.
-    slow = lerp(slow, dt, 0.04);
-    if (slow > 30 && quality > 0.55 && introT && now - introT > 4500) { quality *= 0.82; slow = 16; resize = true; }
+    target = hold ?? y;
+    // Never fly into a picture that has not arrived yet.
+    const at = clamp(Math.floor(pos), 0, n - 1);
+    if (target > at + 0.2 && at < n - 1 && !tex[at + 1]) target = Math.max(pos, at + 0.2);
+
+    soft = Math.max(0, soft - dt / 700);
+    const tau = hold !== null ? 230 : lerp(touch ? 85 : 55, 230, soft);
+    pos += (target - pos) * (1 - Math.exp(-dt / tau));
+    if (Math.abs(target - pos) < 0.0003) pos = target;
+
+    const p = Math.min(pos, n - 0.0001);
+    root.dataset.at = p.toFixed(3);
+    const moving = pos !== target || blur > 0.002;
+    if (!touch) {
+      const breath: Vec = [Math.sin(now / 3100) * 0.16, Math.cos(now / 4300) * 0.12], grip = 1 - Math.pow(0.945, step);
+      look[0] += (mouse[0] + breath[0] - look[0]) * grip; look[1] += (mouse[1] + breath[1] - look[1]) * grip;
+    }
+    // Phones draw only when something moves, which keeps them cool and saves the battery.
+    if (!touch || moving || draw) { draw = false; frame(p, now); words(p); }
+
+    // Slower machines get a smaller canvas rather than a stutter, changed while the picture is still.
+    if (moving) slow = lerp(slow, dt, 0.05);
+    if (slow > 23 && quality > 0.5 && !moving && readyT && now - readyT > 600) { quality *= slow > 34 ? 0.68 : 0.82; slow = 16; resize = true; }
   };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else delete html.dataset.hero; }).observe(root);
-  document.addEventListener('visibilitychange', wake);
-  addEventListener('resize', () => { resize = true; });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { draw = true; wake(); } else delete html.dataset.hero; }).observe(root);
+  document.addEventListener('visibilitychange', () => { draw = true; wake(); });
+  addEventListener('resize', () => { resize = true; draw = true; });
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { mouse[0] = (e.clientX / innerWidth - 0.5) * -2; mouse[1] = (e.clientY / innerHeight - 0.5) * -2; }, { passive: true });
 
   // Names jump straight to a scene; a click on the picture opens the project on screen.
   const goTo = (k: number) => {
-    const y = root.getBoundingClientRect().top + scrollY + (k / n) * (root.offsetHeight - innerHeight) + 1;
+    const y = root.getBoundingClientRect().top + scrollY + (k / n) * (root.offsetHeight - view.offsetHeight) + 1;
     const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number, o?: object) => void } }).__lenis;
-    if (lenis) lenis.scrollTo(y, { duration: 1.5 + Math.abs(k - pos) * 0.5 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    if (lenis) lenis.scrollTo(y, { duration: Math.min(2.6, 1.1 + Math.abs(k - pos) * 0.3) }); else window.scrollTo({ top: y, behavior: 'smooth' });
   };
   tabs.forEach((t, k) => t.addEventListener('click', (e) => { e.preventDefault(); goTo(k); }));
   caps.forEach((c, k) => c.querySelectorAll('a').forEach((a) => a.addEventListener('focus', () => { if (a.matches(':focus-visible') && Math.abs(pos - k) > 0.2) goTo(k); })));
   canvas.addEventListener('click', () => { caps[clamp(Math.round(pos), 0, n - 1)].querySelector<HTMLAnchorElement>('[data-open]')?.click(); });
 
   size();
-  if (progress() > 0.3) intro = 0;
-  const start = Math.floor(progress());
-  Promise.all([load(start), load(Math.min(n - 1, start + 1))]).then(() => {
-    size(); pos = progress();
-    root.classList.add('is-ready'); introT = performance.now(); if (!intro) introT -= 9000;
+  const start = Math.min(n - 1, Math.floor(progress()));
+  pos = progress();
+  words(pos);
+  // The still picture settles first; the canvas then takes its place, frame for frame.
+  const settled = new Promise((r) => setTimeout(r, Math.max(0, 1500 - performance.now())));
+  Promise.all([load(start), settled]).then(() => {
+    resize = false; size(); pos = progress(); draw = true;
+    requestAnimationFrame((t) => { frame(Math.min(pos, n - 0.0001), t); root.classList.add('is-ready'); readyT = t; });
+    return loadRest();
   }).catch(() => { root.classList.remove('is-live'); delete html.dataset.hero; });
+  addEventListener('online', () => { loadRest(); });
   wake();
   return true;
 }

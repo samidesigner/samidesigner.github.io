@@ -1,6 +1,7 @@
 import profileData from '../data/profile.json';
 import projectsData from '../data/projects.json';
 import images from '../data/images.generated.json';
+import { existsSync } from 'node:fs';
 
 export const profile = profileData;
 
@@ -82,6 +83,9 @@ export function largest(key: string): string {
   const d = image(key);
   return url(`img/${key}-${d.widths[d.widths.length - 1]}.webp`);
 }
+
+/** Is there a lighter version of this film for phones ("name-sm.mp4")? */
+export const hasSmall = (src: string) => existsSync(`public/${src.replace(/\.mp4$/, '-sm.mp4')}`);
 
 export function projectImage(p: Project, ref: ImageRef) {
   const r = typeof ref === 'string' ? { src: ref } : ref;

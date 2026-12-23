@@ -109,7 +109,10 @@ Everything is in `src/data/profile.json`:
 - `availability`: the line with the green dot.
 - `hero`: the statement on the opening screen and the introduction that follows it.
 - **Opening screen:** a camera flight through eight projects. Each scene is one picture in `public/fly/` (`<project>-l.webp`, a smaller `-s.webp` for phones, and `-d.webp`, a depth map for the slight movement with the pointer). `src/data/fly.json` holds the order, the framing on wide and tall screens, and the opening the camera flies through, in pixels of the picture. Openings that aren't a simple shape also have a mask (`-m.webp`) and `"mask": true`. The drawing itself is in `src/scripts/fly.ts`. Browsers without WebGL 2, and visitors who prefer reduced motion, see the same pictures one after another. A new scene needs a picture with an opening in it, so ask for help with that one.
-- **Showreel:** the film after the introduction is `public/media/showreel.mp4`, and its still picture is `assets/reel/poster.webp`. Replace both under the same names.
+- **Opening screen, smoothness:** the first picture is on the page as a normal image and the flight takes over once it is ready. When scrolling stops between two projects, the camera finishes the move by itself. Slower machines get a smaller canvas automatically.
+- **Services list:** the texts come from `expertise` in `src/data/profile.json`. Which projects each service links to is set by `shows` at the top of `src/pages/index.astro`.
+- **Films on phones:** next to `name.mp4` there can be a lighter `name-sm.mp4` (about 960 px) in `public/media/`. Phones then use it by themselves. When you replace a film, replace or delete its `-sm` file too, or phones keep showing the old one.
+- **Showreel:** the film after the services list is `public/media/showreel.mp4`, and its still picture is `assets/reel/poster.webp`. Replace both under the same names.
 - **Three large films on the home page:** the projects are named at the top of `src/pages/index.astro`.
 - `bio`, `approach`, `expertise`, `tools`, `experience`, `education`: the About page.
 - `site.title`, `site.description`: what Google and LinkedIn show.

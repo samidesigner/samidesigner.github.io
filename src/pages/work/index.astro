@@ -43,10 +43,10 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
       {projects.map((p, i) => {
         const img = projectImage(p, { src: p.card || p.cover.src, alt: p.cover.alt });
         return (
-          <li class="item" data-cats={p.categories.map(slugify).join(' ')} style={`view-transition-name: card-${p.id}`}>
+          <li class="item" data-cats={p.categories.map(slugify).join(' ')} style={`--vt:card-${p.id}`}>
             <a class="item__link" href={projectUrl(p)} data-cursor="View project" data-preview={img.src}>
               <div class="item__media" style={`--accent-bg:${p.accent}`}>
-                <Img img={img} alt={img.alt} sizes="(min-width: 1100px) 46vw, (min-width: 700px) 46vw, 94vw" vt={`vt-${p.id}`} eager={i < 2} />
+                <Img img={img} alt={img.alt} sizes="(min-width: 1100px) 46vw, (min-width: 700px) 46vw, 94vw" eager={i < 2} />
               </div>
               <div class="item__meta">
                 <h2 class="item__title">{p.title}</h2>
@@ -87,10 +87,9 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
     gap: 1rem;
     margin-top: var(--space-l);
     padding-block: 0.9rem;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--paper) 96%, transparent);
     border-bottom: 1px solid var(--line);
+    transition: top 420ms var(--ease-out), opacity var(--t-reveal) var(--ease-out);
   }
   :global(.site-header:not(.is-hidden)) ~ :global(main) .archive__tools { top: 4.5rem; }
   .filters { display: flex; gap: clamp(1rem, 1.7vw, 1.8rem); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -0.25rem; padding: 0.25rem; }
@@ -130,12 +129,14 @@ const total = projects.reduce((n, p) => n + p.sections.reduce((m, s) => m + (s.i
     margin-top: var(--space-l);
   }
   .item[hidden] { display: none; }
+  /* Cards only move as separate pieces while filtering, not when leaving the page. */
+  :global(html.vt-filter) .item { view-transition-name: var(--vt); }
   /* Unfiltered, the page breathes: one picture across, then a pair. */
   [data-pick='all'][data-view='grid'] .item:nth-child(3n + 1) { grid-column: 1 / -1; }
   .item__link { display: block; }
   .item__media { overflow: hidden; border-radius: var(--radius); background: var(--accent-bg); }
   .item__media :global(img) { width: 100%; height: auto; transition: transform 1000ms var(--ease-out); }
-  .item__link:hover .item__media :global(img) { transform: scale(1.035); }
+  @media (hover: hover) { .item__link:hover .item__media :global(img) { transform: scale(1.035); } }
   .item__meta {
     display: grid;
     grid-template-columns: 1fr auto;
