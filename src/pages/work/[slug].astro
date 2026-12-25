@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
 import Film from '../../components/Film.astro';
-import { projects, projectImage, projectUrl, url, image, largest, hasSmall, byId, type Project } from '../../lib/site';
+import MiniWall from '../../components/MiniWall.astro';
+import { projects, projectImage, projectUrl, url, image, largest, hasSmall, type Project } from '../../lib/site';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
@@ -10,7 +11,6 @@ export function getStaticPaths() {
 const { project: p } = Astro.props as { project: Project };
 const index = projects.findIndex((x) => x.id === p.id);
 const next = projects[(index + 1) % projects.length];
-const related = p.related.map(byId).filter((x): x is Project => !!x && x.id !== next.id).slice(0, 2);
 const cover = projectImage(p, p.cover);
 const nextImg = projectImage(next, { src: next.card || next.cover.src, alt: next.cover.alt });
 const pieces = p.sections.reduce((n, s) => n + (s.images?.length || 0), 0);
@@ -204,17 +204,8 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
       </div>
       <p class="next__sub muted">{next.subtitle}</p>
     </a>
-    {related.length > 0 && (
-      <div class="related">
-        <p class="label">More like this</p>
-        <ul role="list">
-          {related.map((r) => (
-            <li><a class="arrow-link" href={projectUrl(r)}><span class="link">{r.title}</span><span class="muted">{r.subtitle}</span></a></li>
-          ))}
-        </ul>
-      </div>
-    )}
   </nav>
+  <MiniWall current={p.id} />
 </Base>
 
 <script>
@@ -354,10 +345,6 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
   .next__media :global(img) { width: 100%; height: 100%; object-fit: contain; transition: transform 1000ms var(--ease-out); }
   .next__link:hover .next__media :global(img) { transform: scale(1.04); }
   .next__sub { margin-top: 1rem; }
-  .related { margin-top: var(--space-l); display: grid; gap: 0.75rem; }
-  .related ul { display: grid; gap: 0.5rem; }
-  .related a { display: inline-flex; gap: 0.75rem; flex-wrap: wrap; align-items: baseline; font-size: var(--step-1); }
-  .related .muted { font-size: 0.95rem; }
 
   @media (max-width: 1000px) {
     .project__summary, .project__facts { grid-column: 1 / -1; }
@@ -379,4 +366,5 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
   @media (max-width: 420px) {
     .gallery--grid.cols-2 { grid-template-columns: 1fr; }
   }
+  :global(main ~ .contact.contact) { margin-top: 0; }
 </style>

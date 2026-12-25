@@ -1,0 +1,45 @@
+---
+// Every project once more, small, at the end of a project page: one step to any other.
+import Img from './Img.astro';
+import { projects, projectUrl, image } from '../lib/site';
+interface Props { current: string }
+const { current } = Astro.props;
+---
+<nav class="mini" aria-labelledby="mini-title" data-mini>
+  <p class="mini__head wrap"><span id="mini-title">All {projects.length} projects</span> <span class="mini__name" aria-hidden="true" data-mini-name></span></p>
+  <ul class="mini__tiles" role="list">
+    {projects.map((p) => (
+      <li>
+        <a href={projectUrl(p)} aria-label={`${p.title}: ${p.subtitle}`} aria-current={p.id === current ? 'page' : undefined} style={`background:${p.accent}`}>
+          <Img img={image(`projects/${p.id}/${p.card || p.cover.src}`)} alt="" sizes="(min-width: 1000px) 10vw, 24vw" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const mini = document.querySelector<HTMLElement>('[data-mini]');
+  const name = mini?.querySelector<HTMLElement>('[data-mini-name]');
+  if (mini && name) {
+    const show = (e: Event) => { name.textContent = (e.target as HTMLElement).closest('a')?.getAttribute('aria-label')?.replace(': ', ', ') ?? ''; };
+    mini.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') show(e); });
+    mini.addEventListener('focusin', show);
+    mini.addEventListener('pointerleave', () => { name.textContent = ''; });
+  }
+</script>
+
+<style>
+  .mini { margin-top: var(--space-xl); }
+  .mini__head { display: flex; flex-wrap: wrap; gap: 0 1.2rem; padding-bottom: 1rem; font-size: var(--step-1); font-weight: 680; letter-spacing: -0.02em; }
+  .mini__name { color: var(--muted); font-weight: 480; }
+  .mini__tiles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .mini a { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+  .mini a :global(img) { width: 100%; height: 100%; object-fit: cover; transition: opacity 260ms linear; }
+  .mini a[aria-current] :global(img) { opacity: 0.22; }
+  .mini a[aria-current]::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--ink); }
+  .mini a:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+  @media (hover: hover) { .mini__tiles:hover a:not(:hover):not([aria-current]) :global(img) { opacity: 0.5; } }
+  @media (max-width: 999px) { .mini__tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .mini__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

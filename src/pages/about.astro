@@ -1,7 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, url } from '../lib/site';
+import Img from '../components/Img.astro';
+import { profile, url, byId, projectUrl, image } from '../lib/site';
 const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK paint manufacturer', 'Creaeza and its clients'];
+
+// Each way of working, shown on a piece of work. The three pictures share one row in
+// proportion to their shapes, so they are equally high and stay whole.
+const shown = [['elsewhere', 'slide-03', 'Elsewhere: the h is an empty waiting-room chair.'], ['both-ends', 'slide-09', 'Both Ends: every layout is cut in half, for two people.'], ['till-two', 'slide-09', 'Till Two: the clip and the display, flat before they fold.']];
+const rules = profile.approach.map((a, i) => ({ ...a, p: byId(shown[i][0])!, img: image(`projects/${shown[i][0]}/${shown[i][1]}`), note: shown[i][2] }));
 ---
 <Base title="About" description="About Sami Ullah: graphic and UI/UX designer from Pakistan, co-founder of Creaeza and designer at Vitruvia Technologies. Experience, expertise, tools and CV.">
   <section class="about wrap" aria-labelledby="about-title">
@@ -18,15 +24,15 @@ const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK 
   </section>
 
   <section class="rules" aria-labelledby="rules-title">
-    <div class="wrap">
-      <h2 id="rules-title" class="sr-only">How I work</h2>
-      {profile.approach.map((a) => (
-        <div class="rules__item" data-reveal>
-          <h3 class="rules__title">{a.title}</h3>
-          <p class="rules__text">{a.text}</p>
-        </div>
-      ))}
-    </div>
+    <h2 id="rules-title" class="sr-only">How I work</h2>
+    {rules.map((a) => (
+      <div class="rules__item" style={`--r:${(a.img.w / a.img.h).toFixed(4)}`}>
+        <a class="rules__pic" href={projectUrl(a.p)} aria-label={a.note} data-cursor={a.p.title}><Img img={a.img} alt="" sizes="(min-width: 801px) 36vw, 100vw" /></a>
+        <h3 class="rules__title">{a.title}</h3>
+        <p class="rules__text">{a.text}</p>
+        <p class="rules__note">{a.note}</p>
+      </div>
+    ))}
   </section>
 
   <section class="part wrap" aria-labelledby="exp-title">
@@ -36,14 +42,14 @@ const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK 
         <li class="jobs__row" data-reveal>
           <h3 class="jobs__company">{x.company}</h3>
           <div><p class="jobs__role">{x.role}</p><p class="jobs__text">{x.text}</p></div>
-          <p class="jobs__when">{x.period}<br />{x.place}</p>
+          <p class="jobs__when"><span>{x.period}</span> <span>{x.place}</span></p>
         </li>
       ))}
       {profile.education.map((x) => (
         <li class="jobs__row" data-reveal>
           <h3 class="jobs__company">NUML</h3>
           <div><p class="jobs__role">{x.title}, {x.place}</p><p class="jobs__text">{x.text}</p></div>
-          <p class="jobs__when">{x.period}<br />Education</p>
+          <p class="jobs__when"><span>{x.period}</span> <span>Education</span></p>
         </li>
       ))}
     </ol>
@@ -57,32 +63,45 @@ const clients = ['Vitruvia Technologies', 'E Active Medical & Home Care', 'A UK 
 </Base>
 
 <style>
-  .about { padding-top: clamp(8rem, 6rem + 7vw, 13rem); }
-  .about__title { font-size: clamp(3.4rem, 11.4vw, 13.5rem); font-weight: 800; font-stretch: 112%; line-height: 0.84; letter-spacing: -0.052em; margin-left: -0.04em; max-width: 9.5ch; }
+  .about { padding-top: clamp(7rem, 6rem + 3vw, 10rem); }
+  .about__title { font-size: clamp(3.4rem, 9vw, 11rem); font-weight: 800; font-stretch: 112%; line-height: 0.84; letter-spacing: -0.052em; margin-left: -0.04em; max-width: 9.5ch; }
   .about__bio { display: grid; gap: 1.2rem; margin: clamp(3.5rem, 7vw, 8rem) 0 0 auto; width: min(100%, 44rem); font-size: var(--step-1); font-weight: 450; line-height: 1.45; letter-spacing: -0.015em; }
   .about__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 
-  .rules { margin-top: clamp(6rem, 11vw, 12rem); padding-block: clamp(3.5rem, 7vw, 7.5rem); background: #be2418; color: #fff; }
-  .rules__item { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); align-items: end; padding-block: clamp(1.4rem, 2.6vw, 2.8rem); }
-  .rules__title { white-space: nowrap; font-size: clamp(2.05rem, 5.6vw, 6.6rem); font-weight: 780; font-stretch: 88%; line-height: 0.88; letter-spacing: -0.045em; }
-  .rules__text { font-size: var(--step-1); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; max-width: 34ch; }
+  .rules { display: flex; gap: clamp(0.4rem, 0.6vw, 0.75rem); margin-top: clamp(4rem, 7vw, 8rem); padding-inline: clamp(0.4rem, 0.6vw, 0.75rem); }
+  .rules__item { flex: var(--r) 1 0; min-width: 0; }
+  .rules__pic { display: block; overflow: hidden; }
+  .rules__pic :global(img) { width: 100%; height: auto; aspect-ratio: var(--r); transition: transform 700ms var(--ease-out); }
+  @media (hover: hover) { .rules__pic:hover :global(img) { transform: scale(1.03); } }
+  .rules__title { margin-top: 1.4rem; padding-left: 0.4rem; font-size: var(--step-3); font-weight: 750; line-height: 1; letter-spacing: -0.04em; }
+  .rules__text { margin-top: 0.8rem; padding-left: 0.4rem; font-size: var(--step-1); font-weight: 480; line-height: 1.35; letter-spacing: -0.015em; max-width: 30ch; }
+  .rules__note { margin-top: 0.8rem; padding-left: 0.4rem; color: var(--muted); max-width: 34ch; }
 
-  .part { padding-top: clamp(6rem, 11vw, 12rem); }
+  .part { padding-top: clamp(5rem, 8vw, 9rem); }
   .part__head { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
   .jobs__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr); column-gap: var(--gutter); row-gap: 0.5rem; padding-block: clamp(1.4rem, 2.2vw, 2.2rem); border-top: 1.5px solid var(--ink); }
   .jobs__company { font-size: var(--step-3); font-weight: 750; letter-spacing: -0.04em; line-height: 1; max-width: 14ch; }
   .jobs__role { font-size: var(--step-1); font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; }
   .jobs__text { margin-top: 0.4rem; color: var(--muted); max-width: 48ch; }
+  .jobs__when span { display: block; }
   .jobs__when { text-align: right; font-weight: 500; line-height: 1.4; }
 
   .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem var(--gutter); padding-bottom: clamp(3rem, 6vw, 6rem); }
   .lists ul { margin-top: 1rem; display: grid; gap: 0.3rem; font-size: var(--step-1); font-weight: 450; letter-spacing: -0.015em; line-height: 1.3; color: var(--ink-2); }
 
+  @media (min-width: 1100px) {
+    .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); align-items: end; }
+    .about__bio { margin: 0; width: auto; font-size: var(--step-0); font-size: clamp(1.05rem, 1.3vw, 1.5rem); }
+    .about__title { font-size: clamp(3.4rem, 9.6vw, 13rem); }
+  }
+
   @media (max-width: 800px) {
-    .rules__item, .jobs__row, .lists { grid-template-columns: 1fr; row-gap: 0.75rem; }
+    .rules { flex-direction: column; gap: 3rem; padding-inline: 0; }
+    .rules__item { flex: none; }
+    .rules__title, .rules__text, .rules__note { padding-inline: var(--margin); max-width: 38rem; }
+    .jobs__row, .lists { grid-template-columns: 1fr; row-gap: 0.75rem; }
     .lists { row-gap: 2.5rem; }
     .jobs__when { text-align: left; grid-row: 2; }
-    .jobs__when br { display: none; }
-    .jobs__when { word-spacing: 0.05em; }
+    .jobs__when { display: flex; gap: 1em; }
   }
 </style>

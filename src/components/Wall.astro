@@ -2,13 +2,19 @@
 // The first screen: every published project at once, on one wall. The pictures are the
 // 3:2 cards, and every tile is 3:2 (a large one is two tiles wide and two high), so
 // nothing is ever cropped. Pointing at a tile lifts it, names it and plays its film.
-// The six services only light up the matching work; without JavaScript they are links.
+// Choosing a service rearranges the wall: the matching work moves to the front and grows.
+// Every place on the wall is 3:2, so any project fits any place. Without JavaScript the
+// services are links.
 import Img from './Img.astro';
 import { projects, projectUrl, url, image, hasSmall, slugify, profile } from '../lib/site';
 import { needs } from '../lib/needs';
 
 // The large tiles, in the order in which they are given up when there is less room.
 const big = ['pillar', 'other-foot', 'elsewhere', 'merle'];
+// Light films that the wall plays by itself, one after another and once each.
+const tour = ['merle', 'inn', 'red-tape', 'elsewhere', 'knuckle', 'standing', 'sill'];
+const wide = '(min-width: 901px) 30vw, (min-width: 641px) 25vw, 80vw';
+const small = '(min-width: 901px) 21vw, (min-width: 641px) 25vw, 40vw';
 const tiles = projects.map((p) => {
   const film = p.sections.find((s) => s.type === 'video' && s.src === `media/${p.id}-film.mp4`);
   const at = big.indexOf(p.id);
@@ -36,18 +42,21 @@ const tiles = projects.map((p) => {
     <p class="wall__acts">
       <a class="btn" href="#contact" data-wall-start>Start a project</a>
       <a class="link wall__all" href={url('work/')} data-wall-all data-all={`See all ${projects.length}`}>See all {projects.length}</a>
+      <button type="button" class="wall__still" data-wall-still aria-label="Pause the films" title="Pause the films" hidden>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="on" d="M2.5 1h3v12h-3zM8.5 1h3v12h-3z" fill="currentColor"/><path class="off" d="M3 1l10 6-10 6z" fill="currentColor"/></svg>
+      </button>
     </p>
     <p class="wall__needs" role="group" aria-label="Show the work for one service" data-wall-needs>
       <span>What do you need?</span>
-      {needs.map((n) => <a href={n.all?.href ?? n.href} data-cat={slugify(n.category)} data-label={n.label}>{n.label}</a>)}
+      {needs.map((n) => <a href={n.all?.href ?? n.href} data-cat={slugify(n.category)} data-label={n.label} data-lead={n.project} data-bg={n.bg}>{n.label}</a>)}
     </p>
     <p class="sr-only" role="status" data-wall-status></p>
   </div>
-  <ul class="wall__tiles" role="list">
+  <ul class="wall__tiles" role="list" data-wall-tiles data-wide={wide} data-small={small}>
     {tiles.map((t, i) => (
-      <li class:list={['tile', `tile--${t.size}`]} data-cats={t.cats} style={`--c:${t.p.accent}`}>
+      <li class:list={['tile', `tile--${t.size}`]} data-id={t.p.id} data-size={t.size} data-tour={tour.includes(t.p.id) && t.film ? tour.indexOf(t.p.id) : undefined} data-cats={t.cats} style={`--c:${t.p.accent}`}>
         <a class="tile__link" href={projectUrl(t.p)} data-film={t.film} style={`--bg:${t.bg}`}>
-          <span class="tile__pic"><Img img={image(`projects/${t.p.id}/${t.p.card || t.p.cover.src}`)} alt="" sizes={t.size === 's' ? '(min-width: 901px) 21vw, (min-width: 641px) 25vw, 40vw' : '(min-width: 901px) 30vw, (min-width: 641px) 25vw, 80vw'} eager={i < 6} first={i === 0} /></span>
+          <span class="tile__pic"><Img img={image(`projects/${t.p.id}/${t.p.card || t.p.cover.src}`)} alt="" sizes={t.size === 's' ? small : wide} eager={i < 6} first={i === 0} /></span>
           <span class="tile__cap"><strong>{t.p.title}</strong> <span>{t.p.subtitle}</span></span>
         </a>
       </li>
@@ -94,10 +103,36 @@ const tiles = projects.map((p) => {
       });
     }
 
+    /* A tile's film, made when it is first needed. */
+    const films = new Map<HTMLElement, HTMLVideoElement>();
+    const play = (a: HTMLElement, loop: boolean) => {
+      let v = films.get(a);
+      if (!v) {
+        v = Object.assign(document.createElement('video'), { src: a.dataset.film!, muted: true, playsInline: true });
+        v.setAttribute('aria-hidden', 'true');
+        v.addEventListener('playing', () => { if (!v!.paused) a.classList.add('is-playing'); });
+        a.querySelector('.tile__pic')!.append(v);
+        films.set(a, v);
+      }
+      v.loop = loop;
+      v.play().catch(() => {});
+      return v;
+    };
+    const stop = (a: HTMLElement) => {
+      const v = films.get(a);
+      a.classList.remove('is-playing');
+      if (!v) return;
+      v.pause();
+      setTimeout(() => { if (v.paused) v.currentTime = 0; }, 260);
+    };
+
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let over: HTMLElement | null = null;
+
     /* With a mouse: the tile under the pointer grows inside the wall and plays its film. */
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (mouse) {
       wall.querySelectorAll<HTMLElement>('.tile__link').forEach((a) => {
-        let video: HTMLVideoElement | null = null, wait = 0;
+        let wait = 0;
         const li = a.parentElement!;
         a.addEventListener('pointerenter', () => {
           const r = li.getBoundingClientRect(), s = Number(getComputedStyle(li).getPropertyValue('--grow')) - 1;
@@ -109,19 +144,50 @@ const tiles = projects.map((p) => {
           // The caption hangs under the picture, so it has to fit on the screen as well.
           const cap = a.querySelector<HTMLElement>('.tile__cap')?.offsetHeight ?? 0;
           li.style.setProperty('--oy', `${keep(r.top, r.height, innerHeight - cap * (s + 1) - 8)}%`);
-          if (!a.dataset.film || calm) return;
-          wait = window.setTimeout(() => {
-            if (!video) {
-              video = Object.assign(document.createElement('video'), { src: a.dataset.film!, muted: true, loop: true, playsInline: true });
-              video.setAttribute('aria-hidden', 'true');
-              video.addEventListener('playing', () => a.classList.add('is-playing'));
-              a.querySelector('.tile__pic')!.append(video);
-            }
-            video.play().catch(() => {});
-          }, 220);
+          over = a;
+          rest();
+          if (a.dataset.film && !calm) wait = window.setTimeout(() => play(a, true), 220);
         });
-        a.addEventListener('pointerleave', () => { clearTimeout(wait); a.classList.remove('is-playing'); if (video) { video.pause(); video.currentTime = 0; } });
+        a.addEventListener('pointerleave', () => { clearTimeout(wait); over = null; stop(a); go(1600); });
       });
+    }
+
+    /* Left alone, the wall plays its light films quietly: one at a time, once each. */
+    const still = wall.querySelector<HTMLButtonElement>('[data-wall-still]')!;
+    const saving = (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData;
+    const queue = [...wall.querySelectorAll<HTMLElement>('[data-tour]')].sort((a, b) => Number(a.dataset.tour) - Number(b.dataset.tour)).map((t) => t.querySelector<HTMLElement>('.tile__link')!);
+    const touring = mouse && !calm && !saving && innerWidth > 900;
+    let now: HTMLElement | null = null, timer = 0, seenWall = false, off = false;
+    const free = () => touring && !off && !over && !now && seenWall && !document.hidden && queue.length > 0;
+    const rest = () => { clearTimeout(timer); if (now) { const a = now; now = null; if (a !== over) stop(a); } };
+    const go = (delay: number) => {
+      clearTimeout(timer);
+      if (!free()) return;
+      timer = window.setTimeout(() => {
+        if (!free()) return;
+        const i = queue.findIndex((a) => { const r = a.getBoundingClientRect(); return !a.parentElement!.classList.contains('is-off') && r.top > 40 && r.bottom < innerHeight + 20; });
+        if (i < 0) return;
+        const a = now = queue[i];
+        play(a, false).onended = () => {
+          if (now !== a) return;
+          queue.splice(queue.indexOf(a), 1);
+          rest();
+          if (queue.length) go(1100); else still.hidden = true;
+        };
+      }, delay);
+    };
+    if (touring) {
+      still.hidden = false;
+      still.addEventListener('click', () => {
+        off = !off;
+        still.classList.toggle('is-off', off);
+        const label = off ? 'Play the films' : 'Pause the films';
+        still.setAttribute('aria-label', label);
+        still.title = label;
+        if (off) rest(); else go(100);
+      });
+      new IntersectionObserver(([e]) => { seenWall = e.isIntersecting; if (seenWall) go(2600); else rest(); }, { threshold: 0.45 }).observe(wall);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) rest(); else go(1200); });
     }
 
     /* The six services. */
@@ -130,16 +196,48 @@ const tiles = projects.map((p) => {
     const all = wall.querySelector<HTMLAnchorElement>('[data-wall-all]')!;
     const status = wall.querySelector<HTMLElement>('[data-wall-status]')!;
     const home = all.href;
-    let on = '';
+    const list = wall.querySelector<HTMLElement>('[data-wall-tiles]')!;
+    const every = [...list.querySelectorAll<HTMLElement>('.tile')];
+    const works = every.filter((t) => t.dataset.cats);
+    const extras = every.filter((t) => !t.dataset.cats);
+    let on = '', moves: Animation[] = [];
+
+    /* The same tiles in a new order: each one travels from its old place to its new one. */
+    const arrange = (pick?: HTMLElement) => {
+      const from = new Map(every.map((t) => [t, t.getBoundingClientRect()]));
+      moves.forEach((m) => m.cancel());
+      const hit = (t: HTMLElement) => !pick || t.dataset.cats!.split(' ').includes(pick.dataset.cat!);
+      const hits = works.filter(hit).sort((a, b) => Number(b.dataset.id === pick?.dataset.lead) - Number(a.dataset.id === pick?.dataset.lead));
+      const order = [...hits, ...works.filter((t) => !hit(t))];
+      order.forEach((t, i) => {
+        const size = pick ? 'abcd'[i] ?? 's' : t.dataset.size!;
+        t.className = `tile tile--${size}${hit(t) ? '' : ' is-off'}`;
+        const img = t.querySelector('img')!, want = size === 's' ? list.dataset.small! : list.dataset.wide!;
+        if (img.sizes !== want) img.sizes = want;
+      });
+      list.append(...order, ...extras);
+      if (!calm) {
+        moves = every.flatMap((t) => {
+          const a = from.get(t)!, b = t.getBoundingClientRect();
+          if (!b.width || (a.bottom < 0 && b.bottom < 0) || (a.top > innerHeight && b.top > innerHeight)) return [];
+          if (!a.width) return [t.animate([{ opacity: 0 }, {}], { duration: 380 })];
+          if (Math.abs(a.left - b.left) + Math.abs(a.top - b.top) + Math.abs(a.width - b.width) < 1) return [];
+          const m = t.animate([
+            { transformOrigin: '0 0', transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, zIndex: hit(t) ? 4 : 1 },
+            { transformOrigin: '0 0', transform: 'none', zIndex: hit(t) ? 4 : 1 },
+          ], { duration: 720, easing: 'cubic-bezier(0.65, 0, 0.1, 1)' });
+          return [m];
+        });
+      }
+      return hits.length;
+    };
     const paint = () => {
       const pick = picks.find((p) => p.dataset.cat === on);
-      let n = 0;
-      wall.querySelectorAll<HTMLElement>('.tile[data-cats]').forEach((t) => {
-        const hit = !on || t.dataset.cats!.split(' ').includes(on);
-        t.classList.toggle('is-off', !hit);
-        if (hit) n++;
-      });
+      rest();
       wall.classList.toggle('is-picked', !!on);
+      wall.style.backgroundColor = pick?.dataset.bg ?? '';
+      const n = arrange(pick);
+      go(2200);
       picks.forEach((p) => p.setAttribute('aria-pressed', String(p === pick)));
       if (pick) start.dataset.need = pick.dataset.label; else delete start.dataset.need;
       all.href = on ? `${home}?category=${on}` : home;
@@ -156,16 +254,24 @@ const tiles = projects.map((p) => {
 </script>
 
 <style>
-  .wall { position: relative; z-index: 2; padding-top: 4.5rem; background: var(--paper); }
+  .wall { position: relative; z-index: 2; padding-top: 4.5rem; background-color: var(--paper); transition: background-color 520ms linear; }
   .wall__title { font-weight: 760; letter-spacing: -0.045em; line-height: 0.98; text-wrap: balance; }
   .wall__who { line-height: 1.4; text-wrap: pretty; }
   .wall__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
   .wall__all { font-weight: 600; }
   .wall__needs { line-height: 1.75; }
   .wall__needs span { color: var(--muted); margin-right: 0.35em; }
-  .wall__needs a { display: inline-block; margin-right: 0.9em; font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; text-decoration-color: rgba(11, 11, 11, 0.28); }
+  .wall__needs a { display: inline-block; margin-right: 1.2em; font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; text-decoration-color: rgba(11, 11, 11, 0.28); }
   .wall__needs a:hover { text-decoration-color: currentColor; }
-  .wall__needs a[aria-pressed='true'] { background: #0b0b0b; color: #fff; text-decoration: none; box-shadow: -0.35em 0 0 #0b0b0b, 0.35em 0 0 #0b0b0b; }
+  .is-picked .wall__needs span { color: var(--ink); }
+  .wall__still { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-left: -0.6rem; border-radius: 50%; color: var(--ink); opacity: 0.6; }
+  .wall__still[hidden] { visibility: hidden; }
+  .wall__still:hover, .wall__still:focus-visible { opacity: 1; }
+  .wall__still .off, .wall__still.is-off .on { display: none; }
+  .wall__still.is-off .off { display: block; }
+  /* The cross stands in the space between two words, so nothing moves when one is chosen. */
+  .wall__needs a[aria-pressed='true'] { position: relative; background: #0b0b0b; color: #fff; text-decoration: none; box-shadow: -0.35em 0 0 #0b0b0b, 0.98em 0 0 #0b0b0b; }
+  .wall__needs a[aria-pressed='true']::after { content: '×'; content: '×' / ''; position: absolute; left: 100%; margin-left: 0.22em; font-weight: 500; }
 
   .wall__tiles { display: contents; }
   .tile { --grow: 1.62; position: relative; min-width: 0; transition: opacity 320ms linear; }
@@ -180,6 +286,7 @@ const tiles = projects.map((p) => {
   .tile__cap strong { display: block; font-weight: 680; letter-spacing: -0.02em; }
   .tile__cap span { color: var(--muted); }
   .tile--list .tile__link { display: grid; place-content: end start; aspect-ratio: 3 / 2; padding: 1rem; background: #0b0b0b; color: #fff; font-weight: 640; letter-spacing: -0.02em; line-height: 1.15; }
+  .is-picked .tile__cap span { color: #2b2b2b; }
   .tile.is-off { opacity: 0.13; }
   .is-picked .tile--reel, .is-picked .tile--list { opacity: 0.13; }
   :global(html.is-dealing) .tile { visibility: hidden; }
@@ -235,10 +342,14 @@ const tiles = projects.map((p) => {
     .wall__title { font-size: clamp(2.35rem, 1.2rem + 5.2vw, 5rem); max-width: 13ch; margin-left: -0.03em; }
     .wall__who { margin-top: 0.9rem; font-size: var(--step-0); max-width: 38ch; }
     .wall__acts { margin-top: 1.2rem; }
+    .wall__still { display: none; }
     .wall__needs { margin-top: 1.3rem; line-height: 2.2; max-width: 46rem; }
     .wall__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 0.75rem; padding: 0 var(--margin); }
     .tile__cap { padding-top: 0.5rem; font-size: 0.875rem; }
     .tile--reel, .tile--list { display: none; }
+    /* With less room, only the matching work stays. */
+    .tile.is-off, .is-picked .tile--reel.tile { display: none; }
+    .is-picked { padding-bottom: 2rem; }
   }
   @media (hover: none) and (min-width: 760px), (min-width: 760px) and (max-width: 900px) {
     .wall__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--gutter); }
