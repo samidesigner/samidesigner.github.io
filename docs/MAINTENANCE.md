@@ -170,3 +170,7 @@ The repository is public. Never upload:
 - client source files (.ai, .psd, .fig) or anything a client hasn't approved for public use
 - contracts, invoices, passwords or private documents
 - drafts you don't want seen (keep them on your computer, or set `"published": false` only for text that's fine to be public)
+
+## CV
+
+The CV that visitors download is `public/resume/Sami-Ullah-CV.pdf`. Its source is `tools/cv/cv.html`: edit the text, open the file in Chrome, then Print, Save as PDF, A4, no margins, background graphics on, and save it over the PDF. Keep it at two pages, and keep the jobs and dates the same as in `src/data/profile.json`, which the About page uses.
