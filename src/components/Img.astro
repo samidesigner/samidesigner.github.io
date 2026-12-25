@@ -5,11 +5,13 @@ interface Props {
   alt: string;
   sizes?: string;
   eager?: boolean;
+  /** With several eager pictures: only this one goes ahead of the rest. */
+  first?: boolean;
   class?: string;
   vt?: string;
   style?: string;
 }
-const { img, alt, sizes = '100vw', eager = false, class: cls, vt, style } = Astro.props;
+const { img, alt, sizes = '100vw', eager = false, first = eager, class: cls, vt, style } = Astro.props;
 const st = [vt ? `view-transition-name:${vt}` : '', style ?? ''].filter(Boolean).join(';');
 ---
 <img
@@ -21,7 +23,7 @@ const st = [vt ? `view-transition-name:${vt}` : '', style ?? ''].filter(Boolean)
   alt={alt}
   loading={eager ? 'eager' : 'lazy'}
   decoding={eager ? 'sync' : 'async'}
-  fetchpriority={eager ? 'high' : undefined}
+  fetchpriority={first ? 'high' : undefined}
   class={cls}
   style={st || undefined}
 />

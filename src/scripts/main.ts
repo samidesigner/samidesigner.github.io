@@ -18,9 +18,7 @@ function initHeader() {
     header.classList.toggle('is-scrolled', y > 24);
     const menuOpen = document.documentElement.classList.contains('menu-open');
     if (!menuOpen && !header.contains(document.activeElement)) {
-      // Over the opening flight there is no bar to get in the way, so the menu stays.
-      const over = !!document.querySelector('.fly.is-live') && !!document.documentElement.dataset.hero;
-      if (over || y < lastY - 4 || y < 320) header.classList.remove('is-hidden');
+      if (y < lastY - 4 || y < 320) header.classList.remove('is-hidden');
       else if (y > lastY + 4) header.classList.add('is-hidden');
     }
     lastY = y;

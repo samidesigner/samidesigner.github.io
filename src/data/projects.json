@@ -207,6 +207,168 @@
     ]
   },
   {
+    "id": "till-two",
+    "slug": "till-two-energy-drink-cans",
+    "title": "Till Two",
+    "subtitle": "Energy drink cans that tell you when to stop",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Brand Identity",
+      "Campaigns"
+    ],
+    "tags": [
+      "Can design",
+      "Packaging",
+      "Point of sale",
+      "Print files",
+      "Drinks"
+    ],
+    "summary": "Every energy drink tells you to go. This one tells you when it is too late. The colour on each can stops at the last hour you should open it.",
+    "role": "Naming, identity, can design, display, shop pictures and art direction",
+    "deliverables": [
+      "Four cans",
+      "Four-pack clip",
+      "Counter display",
+      "Shop pictures",
+      "Print files"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 2,
+    "published": true,
+    "accent": "#F0B400",
+    "cover": {
+      "src": "slide-01",
+      "alt": "Four aluminium cans in the light of four different hours: 6 am blackcurrant, 10 am blood orange, 2 pm lemon and 8 pm pear and camomile."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "A can that works like a clock.",
+        "body": [
+          "Till Two is a drink I invented. There are four of them, each with less caffeine than the one before, and the last one has none.",
+          "The hours come from a 2023 review of caffeine and sleep studies in Sleep Medicine Reviews. They are a guide for a label, not medical advice. Recipes, nutrition values and barcodes are samples."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "The four labels against the hours of the day. The colour stops at the last hour you should open it."
+          },
+          {
+            "src": "slide-03",
+            "alt": "Four can lids on yellow, each ring-pull turned to a different hour."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The sums",
+        "title": "How early is early enough.",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "A chart of how early is early enough, from 160 milligrams of caffeine down to none."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Counter display",
+        "title": "A shop display with a real clock in it.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "A yellow counter display with a real clock that asks: What time is it?"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Four-pack",
+        "title": "Turn the ring to the hour.",
+        "text": "The marks round each hole make a clock, and the ring-pull is the hand.",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "Four cans held in a yellow clip. The marks round each hole make a clock face."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Print",
+        "title": "Black, one colour, and bare metal.",
+        "text": "White only goes under the small print, so the rest of the can stays aluminium.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "The backs of the four cans, with ingredients, nutrition and barcode."
+          },
+          {
+            "src": "slide-08",
+            "alt": "The print files for the four cans, in black, one colour and white."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Cartons",
+        "title": "Flat, before it folds.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "The clip and the counter display laid flat with their fold lines."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Online shop",
+        "title": "Six pictures that answer the questions people ask.",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "Six shop pictures: the four-pack, the range, a caffeine chart, ingredients, size and the small print."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Two we didn’t make.",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "Two unused can ideas, Five hours left and Low sun."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "till-two-emails",
+      "knuckle"
+    ]
+  },
+  {
     "id": "elsewhere",
     "slug": "elsewhere-clinic-app-website",
     "title": "Elsewhere",
@@ -241,7 +403,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 2,
+    "order": 3,
     "published": true,
     "accent": "#CF3357",
     "cover": {
@@ -450,8 +612,186 @@
       }
     ],
     "related": [
-      "standing",
-      "sill"
+      "ajar",
+      "standing"
+    ]
+  },
+  {
+    "id": "other-foot",
+    "slug": "other-foot-shoe-repair-ads",
+    "title": "Other Foot",
+    "subtitle": "Paid social ads for a shoe repair service",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Campaigns",
+      "Social Media",
+      "Motion",
+      "Print & Packaging"
+    ],
+    "tags": [
+      "Paid social",
+      "Ad campaign",
+      "Stories",
+      "Short films",
+      "Advertising"
+    ],
+    "summary": "Everybody who mends shoes says they are an expert. This one repairs the right boot, leaves the left one alone, and lets you look.",
+    "role": "Naming, concept, copywriting, ads, films and art direction",
+    "deliverables": [
+      "Twelve feed ads",
+      "Story versions",
+      "Two short films with sound",
+      "Printed repair tickets"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 4,
+    "published": true,
+    "accent": "#FBE98A",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A pair of brown boots on yellow. The left is worn and tagged: We left this one. The right has a new sole and is tagged: We put this one right."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Prove it without saying expert.",
+        "body": [
+          "Other Foot is a repair service I invented. Before and after pictures are easy to doubt, because the two photos never match. Here both are in the same photo.",
+          "The words sit on the ticket a repair shop ties to your shoes: one for the left, one for the right. The prices are examples."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Two repair tickets: Everybody says expert. So we left one boot alone."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Message one",
+        "title": "It costs less.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "Four green ads about price, starting with: New boots, £160. New soles, £48."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Message two",
+        "title": "It saves a pair.",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "Four pink ads about waste, starting with: Bin day, Thursday. Work, Friday."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Message three",
+        "title": "You can check.",
+        "text": "Three messages and four views make twelve ads, so the shop can see which reason sells.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "Four yellow ads about proof, starting with: We left this one. We put this one right."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "label": "Films",
+        "title": "Left goes flap. Right goes tap.",
+        "text": "Two short films for stories. In the first one you hear the difference before you see it. They play without sound here.",
+        "layout": "full",
+        "bg": "#A9C9DE",
+        "loop": true,
+        "clips": [
+          {
+            "src": "media/other-foot-listen.mp4",
+            "poster": "listen-poster",
+            "ratio": "9 / 16",
+            "label": "Listen"
+          },
+          {
+            "src": "media/other-foot-looks.mp4",
+            "poster": "looks-poster",
+            "ratio": "9 / 16",
+            "label": "Looks fine"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Stories",
+        "title": "The words stay out of the way.",
+        "text": "Names, captions and buttons cover a lot of a story. Nothing important sits under them.",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "Four of the ads in the tall story format."
+          },
+          {
+            "src": "slide-07",
+            "alt": "One ad with everything an app covers shaded in, next to the same picture as a feed post."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Print",
+        "title": "The tickets are real tickets.",
+        "text": "Ready to print, so the shop can tie them to every pair that goes home.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "The two repair tickets as print files, with cut lines."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Two we didn’t make.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "Two unused ideas: an obituary for brown brogues, and 900 more miles in these."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "label": "Credit",
+        "title": "The boot.",
+        "body": [
+          "The boots start from the 3D scan “Worn Right Redwing Boot” by Reality_3D on Sketchfab (https://sketchfab.com/3d-models/d1cf6b42f8e94f228a687253fefbb931), used under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0). I mirrored it, cleaned and darkened the leather, removed the maker’s mark and modelled a new sole."
+        ]
+      }
+    ],
+    "related": [
+      "overcast",
+      "till-two"
     ]
   },
   {
@@ -484,7 +824,7 @@
     ],
     "tools": [],
     "featured": true,
-    "order": 3,
+    "order": 5,
     "published": true,
     "accent": "#DFE6F0",
     "cover": {
@@ -492,7 +832,7 @@
       "alt": "Three Vitruvia LinkedIn posts: Too few hands, too much paperwork; Connected is easy, reliable is designed; 45.8% less data-entry time."
     },
     "homeFill": "#dfe7ef",
-    "card": "cover",
+    "card": "card",
     "hero": [
       "singles-02",
       "singles-01",
@@ -741,6 +1081,178 @@
     ]
   },
   {
+    "id": "both-ends",
+    "slug": "both-ends-brand-guidelines",
+    "title": "Both Ends",
+    "subtitle": "Brand guidelines for sending money home",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Brand Identity",
+      "Presentations",
+      "Social Media",
+      "UI/UX"
+    ],
+    "tags": [
+      "Brand guidelines",
+      "Figma library",
+      "Fintech",
+      "Templates",
+      "Multilingual"
+    ],
+    "summary": "Payment companies talk to the person sending the money. Somebody is waiting at the other end, so in this brand they get half of every page.",
+    "role": "Naming, identity, guidelines, templates, Figma library and art direction",
+    "deliverables": [
+      "40-page brand guidelines",
+      "Logo",
+      "Colour system",
+      "Figma library",
+      "PowerPoint deck",
+      "Word one-pager",
+      "Email signatures",
+      "Social templates"
+    ],
+    "tools": [
+      "Figma",
+      "Blender",
+      "PowerPoint",
+      "Word"
+    ],
+    "featured": true,
+    "order": 6,
+    "published": true,
+    "accent": "#F3DD8C",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A brick wall painted half yellow for London and half blue for Lahore. It reads £200, both ends, and a school desk stands on the Lahore side."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make room for the person waiting.",
+        "body": [
+          "Both Ends is a payments company I invented for people who send money to family abroad. The left half of every layout is a number. The right half is what that number turns into.",
+          "The people, sums and rates shown here are examples."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Two halves. What was sent, £200.00 from London. What arrived, £200.00 in Lahore."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Guidelines",
+        "title": "Forty pages, every one cut in half.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "All forty pages of the guidelines on one sheet, each split into two colours."
+          },
+          {
+            "src": "slide-04",
+            "alt": "The printed guidelines open on the colour page, next to the closed cover."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Logo",
+        "title": "The space in the logo is the distance.",
+        "text": "One letter n for every 1,000 kilometres between the two people.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The logo set for five routes. The space between both and ends grows from London to Manchester up to London to Sydney."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Colour",
+        "title": "No brand colours. Just what time it is.",
+        "text": "The day has eight colours. Read the clock at each end and you have your pair.",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "Two rows of colour, one for London and one for Lahore, showing which colour belongs to which hour."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "App and card",
+        "title": "The same £200, seen from both sides.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "The sender’s phone and a bank card on a wooden table, the receiver’s phone on red checked cloth with a message in Urdu."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Social posts",
+        "title": "The left is a number. The right is a thing.",
+        "text": "A desk, a pair of glasses, a football, a bag of cement.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "Four social posts: London to Lahore, Leeds to Dhaka, Chicago to Lagos and Berlin to Mumbai."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Templates",
+        "title": "Ready for the people who will actually use it.",
+        "text": "A deck, a one-pager and email signatures that open in PowerPoint and Word.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "Nine slides of the PowerPoint template, each one split into two colours."
+          },
+          {
+            "src": "slide-10",
+            "alt": "A one-page letter in English and Urdu, and two email signatures."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Figma library",
+        "title": "Pick the side, pick the hour, type the sum.",
+        "text": "The words change colour by themselves.",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "The Figma library, with eight colours for each side of the layout."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "sill",
+      "standing"
+    ]
+  },
+  {
     "id": "red-tape",
     "slug": "red-tape-cricket-club-identity",
     "title": "Red Tape",
@@ -776,7 +1288,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 4,
+    "order": 7,
     "published": true,
     "accent": "#B01C29",
     "cover": {
@@ -937,212 +1449,6 @@
     ]
   },
   {
-    "id": "standing",
-    "slug": "standing-law-firm-website",
-    "title": "Standing",
-    "subtitle": "Website and identity for a law firm that speaks plainly",
-    "client": "",
-    "type": "Concept",
-    "year": 2026,
-    "categories": [
-      "Web Design",
-      "UI/UX",
-      "Brand Identity",
-      "Motion"
-    ],
-    "tags": [
-      "Website",
-      "Copywriting",
-      "Typography",
-      "Stationery",
-      "Legal"
-    ],
-    "summary": "Lawyers love the word notwithstanding. Cross out the first half and you have the name of the firm. Everything it prints is written twice: once the way the law says it, struck out, and once the way you would say it.",
-    "role": "Naming, identity, website, copy, stationery and art direction",
-    "deliverables": [
-      "Wordmark",
-      "Five page website",
-      "Copywriting",
-      "Business cards",
-      "Letter and envelope",
-      "Film"
-    ],
-    "tools": [
-      "Blender",
-      "HTML and CSS"
-    ],
-    "featured": true,
-    "order": 5,
-    "published": true,
-    "accent": "#FEE36B",
-    "cover": {
-      "src": "slide-01",
-      "alt": "A yellow legal pad full of legal wording with nearly every line crossed out by a black felt pen."
-    },
-    "coverFull": true,
-    "card": "card",
-    "homeImage": "slide-06",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The brief",
-        "title": "Cross out everything the client can’t use.",
-        "body": [
-          "Standing is a law firm I invented for anybody who has read a letter from a solicitor twice and still had to ask what it meant.",
-          "The yellow pad, the ruled lines and the felt pen are the whole identity. If a word does not help, it gets a line through it."
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "title": "Seventy-two words, and ten of them do the work.",
-        "images": [
-          {
-            "src": "slide-02",
-            "alt": "One long legal sentence crossed out in four steps until it reads: We will tell you what it costs before we start."
-          }
-        ]
-      },
-      {
-        "type": "video",
-        "src": "media/standing-film.mp4",
-        "poster": "film-poster",
-        "ratio": "16 / 9",
-        "layout": "full",
-        "bg": "#fee46a",
-        "loop": true
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Name and type",
-        "title": "Two voices, one of them crossed out.",
-        "text": "The law talks in STIX Two, which was drawn for footnotes. The firm talks in Wix Madefor, heavy and close.",
-        "images": [
-          {
-            "src": "slide-03",
-            "alt": "The word Notwithstanding on ruled yellow paper with the first half crossed out, leaving standing."
-          },
-          {
-            "src": "slide-04",
-            "alt": "Two typefaces side by side: STIX Two for the law, always crossed out, and Wix Madefor for people."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Website",
-        "title": "The page opens with the long sentence and a pen.",
-        "text": "By the time you have put your glasses on, there is one line left.",
-        "images": [
-          {
-            "src": "slide-05",
-            "alt": "The Standing home page: We will tell you what it costs before we start, above a list of what the firm can help with."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-06",
-            "alt": "A thick clipped contract beside a single yellow page headed What we both promise."
-          },
-          {
-            "src": "slide-07",
-            "alt": "The What we do page on desktop and phone, with the legal name of each service crossed out beside the plain one."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Prices",
-        "title": "Fixed prices, on a list, with boxes to tick.",
-        "text": "The total follows you down the page. The prices, people and phone numbers are made up.",
-        "images": [
-          {
-            "src": "slide-08",
-            "alt": "A price list with tick boxes, from £85 for one firm letter to £2,400, with the total at the bottom."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "People",
-        "title": "The job title is a sentence.",
-        "images": [
-          {
-            "src": "slide-09",
-            "alt": "The people page on desktop and phone, listing Nadia, Owen, Precious and Tom by first name."
-          },
-          {
-            "src": "slide-10",
-            "alt": "Business cards on a yellow desk that say what each person does: I help you buy the house, I read it before you do."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Contract",
-        "title": "The old contract had 382 words. The new one has 76.",
-        "text": "There is one button on the page, and it takes the old one away.",
-        "images": [
-          {
-            "src": "slide-11",
-            "alt": "The firm’s own contract shown twice, 382 words with everything crossed out and then the 76 that are left."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Letters",
-        "title": "The first line is the answer.",
-        "images": [
-          {
-            "src": "slide-12",
-            "alt": "A white envelope addressed in plain words: It’s good news. You can open it standing up."
-          },
-          {
-            "src": "slide-13",
-            "alt": "A letter that opens with You got the house, with the legal version crossed out above it."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Process",
-        "title": "Only one of them looks like help.",
-        "images": [
-          {
-            "src": "slide-14",
-            "alt": "Three ways to cross out a word: a thin line, a black box and a felt pen stroke."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-15",
-            "alt": "Any questions? Good. Ring us with them. On ruled yellow paper."
-          }
-        ]
-      }
-    ],
-    "related": [
-      "elsewhere",
-      "due"
-    ]
-  },
-  {
     "id": "merle",
     "slug": "merle-hearing-aid-brand",
     "title": "Merle",
@@ -1179,7 +1485,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 6,
+    "order": 8,
     "published": true,
     "accent": "#E98B17",
     "cover": {
@@ -1373,6 +1679,207 @@
     ]
   },
   {
+    "id": "ajar",
+    "slug": "ajar-trade-show-booth",
+    "title": "Ajar",
+    "subtitle": "A trade show booth with one door left open",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Exhibition",
+      "Brand Identity",
+      "Print & Packaging",
+      "Motion"
+    ],
+    "tags": [
+      "Trade show booth",
+      "Large format print",
+      "Logo",
+      "Wayfinding",
+      "Screen loop"
+    ],
+    "summary": "Ajar tests other companies’ security by trying every handle. So its booth is an office corridor: three doors are locked, and the one that belongs to Gary, who left in March, is not.",
+    "role": "Naming, identity, booth, print files, screen loop and art direction",
+    "deliverables": [
+      "Booth for a 10 by 10 ft space",
+      "Logo",
+      "Full-size print files",
+      "Banner stands",
+      "Staff badges and lanyard",
+      "Handout",
+      "Screen loop",
+      "Countdown posts"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 9,
+    "published": true,
+    "accent": "#7A4A30",
+    "cover": {
+      "src": "slide-01",
+      "alt": "Wooden office doors in a row. The one marked Gary, left in March, stands open and light comes through."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Be the only booth nobody has to read.",
+        "body": [
+          "Ajar is a security testing company I invented. Its whole job fits in one sentence: they find the door you left open.",
+          "At a trade show people walk past and give you three seconds. A row of office doors with one of them open says it faster than a list of services."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "A door plate that reads: They find the door you left open. So the booth is a corridor of locked doors, and one that isn’t."
+          },
+          {
+            "src": "slide-03",
+            "alt": "The booth from the aisle: four office doors under a sign, the third one open, with a reception counter in front."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The space",
+        "title": "Drawn to the show’s own rules.",
+        "text": "A small booth may be eight feet high at the back and only four at the front, so the doors stand at the back and the counter stays low.",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "Side view and floor plan of the booth, 8 feet high at the back and 4 feet at the front."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Logo",
+        "title": "A bolt that didn’t quite close.",
+        "text": "It is the little window on a toilet door. The tail of the d in Locked is still showing.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The Ajar logo: a sliding bolt that has not gone all the way across, next to the locked and half open versions."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The booth",
+        "title": "Even the banner stands are doors.",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "The booth from the front, with the sign: We find the door you left open."
+          },
+          {
+            "src": "slide-07",
+            "alt": "Two banner stands made like doors, with door signs for how the week goes and what we usually find."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Badges",
+        "title": "The team wears door hangers.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "A red door hanger on a handle that reads: Priya tries the handles."
+          },
+          {
+            "src": "slide-09",
+            "alt": "The handout, a red staff badge, a black door hanger and a reception bell on the counter."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Handout",
+        "title": "Something to do on Monday.",
+        "text": "Eight checks a visitor can run at their own office, with a box for locked and a box for ajar.",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "A checklist called Do the round yourself, with eight handles to try before lunch, next to Gary’s door."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "label": "Screen",
+        "title": "The fourth door is a screen.",
+        "text": "It tries one handle after another, gets to Gary’s, and goes round again. Twenty-four seconds, no sound.",
+        "layout": "full",
+        "bg": "#151312",
+        "loop": true,
+        "clips": [
+          {
+            "src": "media/ajar-screen.mp4",
+            "poster": "screen-poster",
+            "ratio": "9 / 16",
+            "label": "screen loop"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Before the show",
+        "title": "Three, two, one, open.",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "Three countdown posts. The door opens a little more each day until it shows Hall B, booth 1417."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Print",
+        "title": "The file the printer gets.",
+        "text": "Full size, 100 pixels to the inch, one inch of bleed, with the cut lines on their own ink.",
+        "images": [
+          {
+            "src": "slide-13",
+            "alt": "The print file for the back wall, 120 by 96 inches, with cut lines and a close-up of the bolt."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Two ideas that stayed drawings.",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "Two early ideas that stayed drawings: a wall of keys with one hook empty, and an office plan on the carpet."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "inn",
+      "elsewhere"
+    ]
+  },
+  {
     "id": "overcast",
     "slug": "overcast-sunscreen-ad-campaign",
     "title": "Overcast",
@@ -1407,7 +1914,7 @@
       "HTML and CSS"
     ],
     "featured": true,
-    "order": 7,
+    "order": 10,
     "published": true,
     "accent": "#8CC9D6",
     "cover": {
@@ -1578,8 +2085,519 @@
       }
     ],
     "related": [
-      "pillar",
+      "other-foot",
       "merle"
+    ]
+  },
+  {
+    "id": "standing",
+    "slug": "standing-law-firm-website",
+    "title": "Standing",
+    "subtitle": "Website and identity for a law firm that speaks plainly",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Web Design",
+      "UI/UX",
+      "Brand Identity",
+      "Motion"
+    ],
+    "tags": [
+      "Website",
+      "Copywriting",
+      "Typography",
+      "Stationery",
+      "Legal"
+    ],
+    "summary": "Lawyers love the word notwithstanding. Cross out the first half and you have the name of the firm. Everything it prints is written twice: once the way the law says it, struck out, and once the way you would say it.",
+    "role": "Naming, identity, website, copy, stationery and art direction",
+    "deliverables": [
+      "Wordmark",
+      "Five page website",
+      "Copywriting",
+      "Business cards",
+      "Letter and envelope",
+      "Film"
+    ],
+    "tools": [
+      "Blender",
+      "HTML and CSS"
+    ],
+    "featured": true,
+    "order": 11,
+    "published": true,
+    "accent": "#FEE36B",
+    "cover": {
+      "src": "slide-01",
+      "alt": "A yellow legal pad full of legal wording with nearly every line crossed out by a black felt pen."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-06",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Cross out everything the client can’t use.",
+        "body": [
+          "Standing is a law firm I invented for anybody who has read a letter from a solicitor twice and still had to ask what it meant.",
+          "The yellow pad, the ruled lines and the felt pen are the whole identity. If a word does not help, it gets a line through it."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "title": "Seventy-two words, and ten of them do the work.",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "One long legal sentence crossed out in four steps until it reads: We will tell you what it costs before we start."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/standing-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#fee46a",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Name and type",
+        "title": "Two voices, one of them crossed out.",
+        "text": "The law talks in STIX Two, which was drawn for footnotes. The firm talks in Wix Madefor, heavy and close.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "The word Notwithstanding on ruled yellow paper with the first half crossed out, leaving standing."
+          },
+          {
+            "src": "slide-04",
+            "alt": "Two typefaces side by side: STIX Two for the law, always crossed out, and Wix Madefor for people."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Website",
+        "title": "The page opens with the long sentence and a pen.",
+        "text": "By the time you have put your glasses on, there is one line left.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The Standing home page: We will tell you what it costs before we start, above a list of what the firm can help with."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "A thick clipped contract beside a single yellow page headed What we both promise."
+          },
+          {
+            "src": "slide-07",
+            "alt": "The What we do page on desktop and phone, with the legal name of each service crossed out beside the plain one."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Prices",
+        "title": "Fixed prices, on a list, with boxes to tick.",
+        "text": "The total follows you down the page. The prices, people and phone numbers are made up.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "A price list with tick boxes, from £85 for one firm letter to £2,400, with the total at the bottom."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "People",
+        "title": "The job title is a sentence.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "The people page on desktop and phone, listing Nadia, Owen, Precious and Tom by first name."
+          },
+          {
+            "src": "slide-10",
+            "alt": "Business cards on a yellow desk that say what each person does: I help you buy the house, I read it before you do."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Contract",
+        "title": "The old contract had 382 words. The new one has 76.",
+        "text": "There is one button on the page, and it takes the old one away.",
+        "images": [
+          {
+            "src": "slide-11",
+            "alt": "The firm’s own contract shown twice, 382 words with everything crossed out and then the 76 that are left."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Letters",
+        "title": "The first line is the answer.",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "A white envelope addressed in plain words: It’s good news. You can open it standing up."
+          },
+          {
+            "src": "slide-13",
+            "alt": "A letter that opens with You got the house, with the legal version crossed out above it."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Only one of them looks like help.",
+        "images": [
+          {
+            "src": "slide-14",
+            "alt": "Three ways to cross out a word: a thin line, a black box and a felt pen stroke."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-15",
+            "alt": "Any questions? Good. Ring us with them. On ruled yellow paper."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "elsewhere",
+      "due"
+    ]
+  },
+  {
+    "id": "till-two-emails",
+    "slug": "till-two-emails-and-page",
+    "title": "Till Two, by the hour",
+    "subtitle": "Five emails and a page that read the clock",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Web Design",
+      "Campaigns",
+      "UI/UX"
+    ],
+    "tags": [
+      "Email design",
+      "Landing page",
+      "HTML email",
+      "Dark mode",
+      "Responsive"
+    ],
+    "summary": "Most emails arrive whenever suits the sender. These arrive at the hour printed on the can, and the one you open late tells you to wait until tomorrow.",
+    "role": "Concept, copywriting, email and page design, and code",
+    "deliverables": [
+      "Five coded HTML emails",
+      "Landing page",
+      "Light and dark versions",
+      "Phone versions"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Blender"
+    ],
+    "featured": true,
+    "order": 12,
+    "published": true,
+    "accent": "#F0B400",
+    "cover": {
+      "src": "slide-01",
+      "alt": "Five emails placed on a timeline from 6 am to 8 pm, each one starting at the hour it arrives."
+    },
+    "coverFull": true,
+    "card": "card",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Send it when it is true.",
+        "body": [
+          "These emails and this page sell Till Two, the energy drink I invented. If the can says 2 pm, the email about it arrives at 2 pm.",
+          "The prices are samples, and the form and basket are not connected to anything."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Each email arrives at the hour printed on the can. Read it late and it tells you to wait till tomorrow."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Emails",
+        "title": "2:00 is the last call. 2:01 is too late.",
+        "text": "The fifth one goes to people who left four cans in the basket. It does not rush them, because three of the cans are already shut.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "Five emails side by side: 6:00, 10:00, 2:00, 2:01 and 8:00."
+          },
+          {
+            "src": "slide-04",
+            "alt": "Four of the emails on a phone, two in light mode and two in dark mode."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Landing page",
+        "title": "One page, all day.",
+        "text": "It reads the visitor’s clock. The colour rises with the hours and cans go grey when theirs has passed. At night everything is shut and it sends you to bed.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "The landing page at 1:40 pm. Lemon can still be opened for another 20 minutes."
+          },
+          {
+            "src": "slide-06",
+            "alt": "The same page at 5:30 am, 8:15 am, 6:30 pm and 10:10 pm."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Code",
+        "title": "Built by hand, under 9 KB each.",
+        "text": "Gmail cuts an email off at 102 KB. The words are live text, so they can be read with the pictures switched off.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "The code of one email next to the size of all five, each under 9 kilobytes."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "Two we didn’t send.",
+        "images": [
+          {
+            "src": "slide-08",
+            "alt": "Two emails that were not sent: a countdown, and the same good morning every day."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "till-two",
+      "standing"
+    ]
+  },
+  {
+    "id": "knuckle",
+    "slug": "knuckle-seed-packaging",
+    "title": "Knuckle",
+    "subtitle": "Packaging and identity for garden seeds",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Brand Identity",
+      "Campaigns",
+      "Motion"
+    ],
+    "tags": [
+      "Packaging",
+      "Illustration",
+      "Logo",
+      "Posters",
+      "Retail"
+    ],
+    "summary": "Nobody carries a ruler to the vegetable patch. On a Knuckle packet the soil is printed at the real sowing depth, so the packet itself is the ruler.",
+    "role": "Naming, wordmark, packaging, illustration, campaign, film and art direction",
+    "deliverables": [
+      "Wordmark",
+      "Nine seed packets",
+      "Cut paper illustrations",
+      "Posters",
+      "Sowing calendar",
+      "Film"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 13,
+    "published": true,
+    "accent": "#3B2222",
+    "cover": {
+      "src": "slide-01",
+      "alt": "Five bright Knuckle seed packets pushed into soil to five different depths, in a ploughed field."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-06",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Make the small print the picture.",
+        "body": [
+          "Every packet of seeds carries one number that matters, and it is always the smallest thing on it. Knuckle is a seed company I invented to fix that.",
+          "The brown strip at the foot of each packet is as tall as the seed is deep. Push the packet in until the picture meets the ground, and that is the depth."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "Nobody carries a ruler to the vegetable patch, in blue on a sky above dark soil."
+          },
+          {
+            "src": "slide-03",
+            "alt": "A finger pushed into soil with sowing depths marked along it, from radish at 1 cm to broad bean at 5 cm."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Name and wordmark",
+        "title": "Gardeners already measure with a finger.",
+        "text": "To the first joint for beetroot, to the second for beans. That is where the name comes from. Seven letters go into the ground to seven depths, and the colour changes when they go under.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-04",
+            "alt": "The knuckle wordmark in red, each letter pushed into the ground to a different depth and turning pink below the line."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/knuckle-film.mp4",
+        "poster": "film-poster",
+        "ratio": "4 / 3",
+        "layout": "full",
+        "bg": "#3B2222",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "label": "Packaging",
+        "title": "Nine packets, drawn to scale.",
+        "text": "The depths are real and the seeds in the soil are drawn at the size they really are. Everything else is cut paper in eleven colours.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "Nine seed packets in a grid: tomato, lettuce, radish, carrot, sunflower, pumpkin, beetroot, pea and broad bean, with the soil strip getting deeper."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "Put them on a shelf in order and the range draws its own chart. You can see what goes deep from across the shop.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-06",
+            "alt": "Shop shelves of Knuckle packets in depth order, so the soil strips step down like a chart."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "text": "The back says it in three words.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "The backs of two packets on a wooden bench with beans and peas, reading Push. Pull. Plant."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Campaign",
+        "title": "The posters go into the ground as well.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "Three posters on a wooden fence: Up to here, Push me in the mud, and Two centimetres. Not three."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "label": "Calendar and type",
+        "title": "Each bar is as thick as its seed is deep.",
+        "text": "Gasoek One does the shouting across the allotment. Schibsted Grotesk handles the small instructions.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "A sowing calendar where each vegetable's bar is as thick as its seed is deep."
+          },
+          {
+            "src": "slide-11",
+            "alt": "The Gasoek One typeface above eleven colours stepped by height."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "title": "Empty packets stay where they were pushed in and become the row labels.",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "Rows of green seedlings in a field, each marked by its empty seed packet standing in the soil."
+          },
+          {
+            "src": "slide-13",
+            "alt": "Now water it, in red on pink above a green seedling."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "till-two",
+      "pillar"
     ]
   },
   {
@@ -1616,7 +2634,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 8,
+    "order": 14,
     "published": true,
     "accent": "#CFDDE1",
     "cover": {
@@ -1824,381 +2842,8 @@
       }
     ],
     "related": [
-      "due",
-      "elsewhere"
-    ]
-  },
-  {
-    "id": "knuckle",
-    "slug": "knuckle-seed-packaging",
-    "title": "Knuckle",
-    "subtitle": "Packaging and identity for garden seeds",
-    "client": "",
-    "type": "Concept",
-    "year": 2026,
-    "categories": [
-      "Print & Packaging",
-      "Brand Identity",
-      "Campaigns",
-      "Motion"
-    ],
-    "tags": [
-      "Packaging",
-      "Illustration",
-      "Logo",
-      "Posters",
-      "Retail"
-    ],
-    "summary": "Nobody carries a ruler to the vegetable patch. On a Knuckle packet the soil is printed at the real sowing depth, so the packet itself is the ruler.",
-    "role": "Naming, wordmark, packaging, illustration, campaign, film and art direction",
-    "deliverables": [
-      "Wordmark",
-      "Nine seed packets",
-      "Cut paper illustrations",
-      "Posters",
-      "Sowing calendar",
-      "Film"
-    ],
-    "tools": [
-      "Blender"
-    ],
-    "featured": true,
-    "order": 9,
-    "published": true,
-    "accent": "#3B2222",
-    "cover": {
-      "src": "slide-01",
-      "alt": "Five bright Knuckle seed packets pushed into soil to five different depths, in a ploughed field."
-    },
-    "coverFull": true,
-    "card": "card",
-    "homeImage": "slide-06",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The brief",
-        "title": "Make the small print the picture.",
-        "body": [
-          "Every packet of seeds carries one number that matters, and it is always the smallest thing on it. Knuckle is a seed company I invented to fix that.",
-          "The brown strip at the foot of each packet is as tall as the seed is deep. Push the packet in until the picture meets the ground, and that is the depth."
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-02",
-            "alt": "Nobody carries a ruler to the vegetable patch, in blue on a sky above dark soil."
-          },
-          {
-            "src": "slide-03",
-            "alt": "A finger pushed into soil with sowing depths marked along it, from radish at 1 cm to broad bean at 5 cm."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Name and wordmark",
-        "title": "Gardeners already measure with a finger.",
-        "text": "To the first joint for beetroot, to the second for beans. That is where the name comes from. Seven letters go into the ground to seven depths, and the colour changes when they go under.",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-04",
-            "alt": "The knuckle wordmark in red, each letter pushed into the ground to a different depth and turning pink below the line."
-          }
-        ]
-      },
-      {
-        "type": "video",
-        "src": "media/knuckle-film.mp4",
-        "poster": "film-poster",
-        "ratio": "4 / 3",
-        "layout": "full",
-        "bg": "#3B2222",
-        "loop": true
-      },
-      {
-        "type": "gallery",
-        "label": "Packaging",
-        "title": "Nine packets, drawn to scale.",
-        "text": "The depths are real and the seeds in the soil are drawn at the size they really are. Everything else is cut paper in eleven colours.",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-05",
-            "alt": "Nine seed packets in a grid: tomato, lettuce, radish, carrot, sunflower, pumpkin, beetroot, pea and broad bean, with the soil strip getting deeper."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "text": "Put them on a shelf in order and the range draws its own chart. You can see what goes deep from across the shop.",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-06",
-            "alt": "Shop shelves of Knuckle packets in depth order, so the soil strips step down like a chart."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "text": "The back says it in three words.",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-07",
-            "alt": "The backs of two packets on a wooden bench with beans and peas, reading Push. Pull. Plant."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Campaign",
-        "title": "The posters go into the ground as well.",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-09",
-            "alt": "Three posters on a wooden fence: Up to here, Push me in the mud, and Two centimetres. Not three."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "label": "Calendar and type",
-        "title": "Each bar is as thick as its seed is deep.",
-        "text": "Gasoek One does the shouting across the allotment. Schibsted Grotesk handles the small instructions.",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-10",
-            "alt": "A sowing calendar where each vegetable's bar is as thick as its seed is deep."
-          },
-          {
-            "src": "slide-11",
-            "alt": "The Gasoek One typeface above eleven colours stepped by height."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "title": "Empty packets stay where they were pushed in and become the row labels.",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-12",
-            "alt": "Rows of green seedlings in a field, each marked by its empty seed packet standing in the soil."
-          },
-          {
-            "src": "slide-13",
-            "alt": "Now water it, in red on pink above a green seedling."
-          }
-        ]
-      }
-    ],
-    "related": [
-      "pillar",
-      "red-tape"
-    ]
-  },
-  {
-    "id": "due",
-    "slug": "due-library-annual-report",
-    "title": "Due",
-    "subtitle": "An annual report told in library date stamps",
-    "client": "",
-    "type": "Concept",
-    "year": 2026,
-    "categories": [
-      "Print & Packaging",
-      "Editorial",
-      "Motion"
-    ],
-    "tags": [
-      "Annual report",
-      "Book design",
-      "Infographics",
-      "Data visualisation",
-      "Poster"
-    ],
-    "summary": "For most of a century, the diary of a library was in the back of its books. This annual report is told with the same stamp. One stamp is one day, or a thousand loans, or five people through the door. The only red ones are late.",
-    "role": "Writing, data, design and art direction",
-    "deliverables": [
-      "Thirty-six page report",
-      "Cover",
-      "Infographics",
-      "Poster",
-      "Film"
-    ],
-    "tools": [
-      "Blender"
-    ],
-    "featured": true,
-    "order": 10,
-    "published": true,
-    "accent": "#E8D7AB",
-    "cover": {
-      "src": "slide-01",
-      "alt": "The Due annual report on a dark wooden table beside a date stamp and a purple ink pad."
-    },
-    "coverFull": true,
-    "card": "card",
-    "homeImage": "slide-06",
-    "sections": [
-      {
-        "type": "text",
-        "label": "The brief",
-        "title": "Turn a year of numbers into something you’d pick up.",
-        "body": [
-          "Annual reports are written so that nobody has to read them. I gave Ellery City Library one that explains itself with the object on its own front desk.",
-          "Ellery is a made-up city, and every figure in the report is sample data. The book says so too."
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-02",
-            "alt": "A library keeps its diary in the back of its books, beside a slip with twelve stamped dates."
-          }
-        ]
-      },
-      {
-        "type": "video",
-        "src": "media/due-film.mp4",
-        "poster": "film-poster",
-        "ratio": "16 / 9",
-        "layout": "full",
-        "bg": "#e8d7ab",
-        "loop": true
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Cover",
-        "title": "One word made of 1,156 dates.",
-        "images": [
-          {
-            "src": "slide-03",
-            "alt": "Front and back cover on green: the word DUE built out of hundreds of small purple dates."
-          },
-          {
-            "src": "slide-04",
-            "alt": "A close-up of the cover, row after row of slightly crooked date stamps."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "The year",
-        "title": "The darker the stamp, the more went out.",
-        "text": "Every day the library was open is on the page. You can find the wet Saturdays.",
-        "images": [
-          {
-            "src": "slide-05",
-            "alt": "A cream spread with 412,806 loans written in date stamps."
-          },
-          {
-            "src": "slide-06",
-            "alt": "The report open on a table at a calendar of the whole year, some dates darker than others."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Infographics",
-        "title": "The charts are made of stamps as well.",
-        "text": "Each one is built from the stamp of the thing it counts.",
-        "images": [
-          {
-            "src": "slide-07",
-            "alt": "January is for good intentions: a chart of twelve columns of stamps, tallest in January."
-          },
-          {
-            "src": "slide-08",
-            "alt": "A library shelf with one book missing and light coming through the gap."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Late",
-        "title": "It had been due in June 1984.",
-        "text": "Nobody charged them. It is the only chapter printed in red.",
-        "images": [
-          {
-            "src": "slide-09",
-            "alt": "41 YEARS in red date stamps on a salmon page."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "The book",
-        "title": "Thirty-six pages, five colours of card, two inks.",
-        "text": "And one hole drilled through all of it, so it can hang in a catalogue drawer.",
-        "images": [
-          {
-            "src": "slide-10",
-            "alt": "What people are here for, by the clock: rows of stamps on green, hour by hour."
-          },
-          {
-            "src": "slide-11",
-            "alt": "All thirty-six pages laid out on a dark table in five colours of card."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Poster",
-        "title": "There are no fines any more.",
-        "images": [
-          {
-            "src": "slide-12",
-            "alt": "A salmon poster on dark red with a bed made of stamps: It’s under the bed. Bring it back."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "label": "Process",
-        "title": "The first try used stamps at their real size.",
-        "text": "It was honest, and nobody could read it.",
-        "images": [
-          {
-            "src": "slide-13",
-            "alt": "The stamps in five colours, the stamp numerals and the Gentium typeface."
-          },
-          {
-            "src": "slide-14",
-            "alt": "Three trials of the cover, with the stamps getting smaller and the word getting clearer."
-          }
-        ]
-      },
-      {
-        "type": "gallery",
-        "layout": "full",
-        "images": [
-          {
-            "src": "slide-15",
-            "alt": "31 DEC 2025 stamped in red on pale blue."
-          }
-        ]
-      }
-    ],
-    "related": [
-      "standing",
-      "sill"
+      "both-ends",
+      "due"
     ]
   },
   {
@@ -2239,7 +2884,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 11,
+    "order": 15,
     "published": true,
     "accent": "#17362C",
     "cover": {
@@ -2412,6 +3057,203 @@
     ]
   },
   {
+    "id": "due",
+    "slug": "due-library-annual-report",
+    "title": "Due",
+    "subtitle": "An annual report told in library date stamps",
+    "client": "",
+    "type": "Concept",
+    "year": 2026,
+    "categories": [
+      "Print & Packaging",
+      "Editorial",
+      "Motion"
+    ],
+    "tags": [
+      "Annual report",
+      "Book design",
+      "Infographics",
+      "Data visualisation",
+      "Poster"
+    ],
+    "summary": "For most of a century, the diary of a library was in the back of its books. This annual report is told with the same stamp. One stamp is one day, or a thousand loans, or five people through the door. The only red ones are late.",
+    "role": "Writing, data, design and art direction",
+    "deliverables": [
+      "Thirty-six page report",
+      "Cover",
+      "Infographics",
+      "Poster",
+      "Film"
+    ],
+    "tools": [
+      "Blender"
+    ],
+    "featured": true,
+    "order": 16,
+    "published": true,
+    "accent": "#E8D7AB",
+    "cover": {
+      "src": "slide-01",
+      "alt": "The Due annual report on a dark wooden table beside a date stamp and a purple ink pad."
+    },
+    "coverFull": true,
+    "card": "card",
+    "homeImage": "slide-06",
+    "sections": [
+      {
+        "type": "text",
+        "label": "The brief",
+        "title": "Turn a year of numbers into something you’d pick up.",
+        "body": [
+          "Annual reports are written so that nobody has to read them. I gave Ellery City Library one that explains itself with the object on its own front desk.",
+          "Ellery is a made-up city, and every figure in the report is sample data. The book says so too."
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-02",
+            "alt": "A library keeps its diary in the back of its books, beside a slip with twelve stamped dates."
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "media/due-film.mp4",
+        "poster": "film-poster",
+        "ratio": "16 / 9",
+        "layout": "full",
+        "bg": "#e8d7ab",
+        "loop": true
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Cover",
+        "title": "One word made of 1,156 dates.",
+        "images": [
+          {
+            "src": "slide-03",
+            "alt": "Front and back cover on green: the word DUE built out of hundreds of small purple dates."
+          },
+          {
+            "src": "slide-04",
+            "alt": "A close-up of the cover, row after row of slightly crooked date stamps."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The year",
+        "title": "The darker the stamp, the more went out.",
+        "text": "Every day the library was open is on the page. You can find the wet Saturdays.",
+        "images": [
+          {
+            "src": "slide-05",
+            "alt": "A cream spread with 412,806 loans written in date stamps."
+          },
+          {
+            "src": "slide-06",
+            "alt": "The report open on a table at a calendar of the whole year, some dates darker than others."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Infographics",
+        "title": "The charts are made of stamps as well.",
+        "text": "Each one is built from the stamp of the thing it counts.",
+        "images": [
+          {
+            "src": "slide-07",
+            "alt": "January is for good intentions: a chart of twelve columns of stamps, tallest in January."
+          },
+          {
+            "src": "slide-08",
+            "alt": "A library shelf with one book missing and light coming through the gap."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Late",
+        "title": "It had been due in June 1984.",
+        "text": "Nobody charged them. It is the only chapter printed in red.",
+        "images": [
+          {
+            "src": "slide-09",
+            "alt": "41 YEARS in red date stamps on a salmon page."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "The book",
+        "title": "Thirty-six pages, five colours of card, two inks.",
+        "text": "And one hole drilled through all of it, so it can hang in a catalogue drawer.",
+        "images": [
+          {
+            "src": "slide-10",
+            "alt": "What people are here for, by the clock: rows of stamps on green, hour by hour."
+          },
+          {
+            "src": "slide-11",
+            "alt": "All thirty-six pages laid out on a dark table in five colours of card."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Poster",
+        "title": "There are no fines any more.",
+        "images": [
+          {
+            "src": "slide-12",
+            "alt": "A salmon poster on dark red with a bed made of stamps: It’s under the bed. Bring it back."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "label": "Process",
+        "title": "The first try used stamps at their real size.",
+        "text": "It was honest, and nobody could read it.",
+        "images": [
+          {
+            "src": "slide-13",
+            "alt": "The stamps in five colours, the stamp numerals and the Gentium typeface."
+          },
+          {
+            "src": "slide-14",
+            "alt": "Three trials of the cover, with the stamps getting smaller and the word getting clearer."
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "layout": "full",
+        "images": [
+          {
+            "src": "slide-15",
+            "alt": "31 DEC 2025 stamped in red on pale blue."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "standing",
+      "sill"
+    ]
+  },
+  {
     "id": "long-stay",
     "slug": "long-stay-festival-identity",
     "title": "Long Stay",
@@ -2447,7 +3289,7 @@
       "Blender"
     ],
     "featured": true,
-    "order": 12,
+    "order": 17,
     "published": true,
     "accent": "#262422",
     "cover": {
@@ -2615,14 +3457,14 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 13,
+    "order": 18,
     "published": true,
     "accent": "#CFE3EC",
     "cover": {
       "src": "cover",
       "alt": "Three E Active carousel covers: Getting home care shouldn't be complicated; Winter is harder on older bodies; Bedsores can appear within hours."
     },
-    "card": "cover",
+    "card": "card",
     "hero": [
       "social-01",
       "social-05",
@@ -2872,14 +3714,14 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 14,
+    "order": 19,
     "published": true,
     "accent": "#151514",
     "cover": {
       "src": "cover",
       "alt": "Three Creaeza campaign posts: Everyone's plugged in, nobody's connected; 48 hours; Built around it."
     },
-    "card": "cover",
+    "card": "card",
     "hero": [
       "campaign-17",
       "campaign-01",
@@ -3094,14 +3936,14 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 15,
+    "order": 20,
     "published": true,
     "accent": "#E8E0D2",
     "cover": {
       "src": "cover",
       "alt": "Carousel covers for Casa Marea, Nácar Studio, Pulso Club and Brunzi."
     },
-    "card": "cover",
+    "card": "card",
     "hero": [
       "pulso-01",
       "casa-marea-01",
@@ -3325,7 +4167,7 @@
       "Figma"
     ],
     "featured": false,
-    "order": 16,
+    "order": 21,
     "published": false,
     "accent": "#B4613A",
     "cover": {
@@ -3489,7 +4331,7 @@
       "Photoshop"
     ],
     "featured": false,
-    "order": 17,
+    "order": 22,
     "published": false,
     "accent": "#1F3B2D",
     "cover": {
@@ -3644,7 +4486,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 18,
+    "order": 23,
     "published": false,
     "accent": "#0F3D3A",
     "cover": {
@@ -3804,7 +4646,7 @@
     ],
     "tools": [],
     "featured": false,
-    "order": 19,
+    "order": 24,
     "published": false,
     "accent": "#1F3B2D",
     "cover": {
@@ -3966,7 +4808,7 @@
       "Figma"
     ],
     "featured": false,
-    "order": 20,
+    "order": 25,
     "published": false,
     "accent": "#2B4BFF",
     "cover": {
@@ -4139,7 +4981,7 @@
       "Photoshop"
     ],
     "featured": false,
-    "order": 21,
+    "order": 26,
     "published": false,
     "accent": "#0B0B0F",
     "cover": {
@@ -4302,7 +5144,7 @@
       "PowerPoint"
     ],
     "featured": false,
-    "order": 22,
+    "order": 27,
     "published": false,
     "accent": "#0A1C26",
     "cover": {
@@ -4462,7 +5304,7 @@
       "Figma"
     ],
     "featured": false,
-    "order": 23,
+    "order": 28,
     "published": false,
     "accent": "#F4A51C",
     "cover": {

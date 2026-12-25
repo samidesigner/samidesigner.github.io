@@ -1,6 +1,6 @@
 ---
 // The showreel, for whoever wants the whole picture quickly. It never plays by itself:
-// a small still opens the film over the page, with sound.
+// a small still here, or the tile on the wall, opens the film over the page, with sound.
 import { url, image, hasSmall } from '../lib/site';
 import Img from './Img.astro';
 const src = 'media/showreel.mp4';
@@ -21,8 +21,8 @@ const src = 'media/showreel.mp4';
 
 <script>
   const box = document.querySelector<HTMLDialogElement>('[data-reel]');
-  const open = document.querySelector<HTMLButtonElement>('[data-reel-open]');
-  if (box && open) {
+  const opens = document.querySelectorAll<HTMLButtonElement>('[data-reel-open]');
+  if (box) opens.forEach((open) => {
     const video = box.querySelector('video')!;
     const lenis = () => (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
     open.addEventListener('pointerenter', () => { video.preload = 'metadata'; }, { once: true });
@@ -33,6 +33,10 @@ const src = 'media/showreel.mp4';
       video.currentTime = 0;
       video.play().catch(() => {});
     });
+  });
+  if (box) {
+    const video = box.querySelector('video')!;
+    const lenis = () => (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
     box.addEventListener('close', () => { video.pause(); document.documentElement.style.overflow = ''; lenis()?.start(); });
     box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
     box.querySelector('[data-reel-close]')!.addEventListener('click', () => box.close());

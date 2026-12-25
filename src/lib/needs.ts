@@ -1,6 +1,6 @@
-// What a visitor can ask for. The same six words are used on the home page
-// ("What do you need?"), in the footer and in the contact form, and each one is
-// answered with a project. `bg` is the paper colour behind it, `at` the part of the
+// What a visitor can ask for. The same six words are used on the home page wall
+// ("What do you need?"), in the footer and in the contact form, and in the form each
+// one is answered with a project. `bg` is the paper colour behind it, `at` the part of the
 // picture to keep when it is cropped.
 import { projects, byId, projectUrl, image, url, slugify, profile } from './site';
 

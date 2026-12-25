@@ -73,10 +73,10 @@ const menu = [...links, { href: '#contact', label: 'Contact', active: false }];
     .site-header.is-scrolled { background: color-mix(in srgb, var(--paper) 97%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   :global(html[data-over-dark]:not(.menu-open)) .site-header { --ink: #ffffff; --paper: #0b0b0b; --line: rgba(255, 255, 255, 0.16); --line-strong: rgba(255, 255, 255, 0.5); }
-  /* Over a dark opening scene the header turns light until the page is scrolled. */
+  /* Over a project's dark title the header turns light. */
   :global(html[data-hero='dark']:not(.menu-open)) .site-header { --ink: #ffffff; --paper: #0b0b0b; --line-strong: rgba(255, 255, 255, 0.5); --accent-ink: #fff; color: var(--ink); }
   :global(html[data-hero='dark']:not(.menu-open)) .site-header .nav__link.is-active::before { background: currentColor; }
-  /* Over the opening flight the header has no bar of its own. */
+  /* Over a project's coloured title the header has no bar of its own. */
   :global(html[data-hero]) .site-header.is-scrolled { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   .site-header.is-hidden { transform: translateY(-100%); }
   .site-header__inner {

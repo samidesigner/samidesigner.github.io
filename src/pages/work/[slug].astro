@@ -43,6 +43,15 @@ const crumbs = {
     { '@type': 'ListItem', position: 3, name: p.title, item: canonical },
   ],
 };
+// Full-width boards alternate: one across, then two side by side. Two boards share a row
+// in proportion to their shapes, so they end up equally high and stay whole.
+const share = (s: { layout?: string; images?: unknown[] }, i: number) => {
+  const n = s.images?.length ?? 0;
+  if (s.layout !== 'full' || n < 2) return false;
+  if (n === 2) return true;
+  const last = i === n - 1;
+  return i % 3 !== 0 && !(i % 3 === 1 && last);
+};
 const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
   size === 'wide' ? '(min-width: 900px) 62vw, 86vw'
   : size === 'phone' ? '(min-width: 900px) 20vw, 62vw'
@@ -101,7 +110,7 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
             <div class="block__copy">
               {s.title && <h2 class="h3 block__title" data-reveal>{s.title}</h2>}
               {s.text && <p class="block__text" data-reveal style="--d:1">{s.text}</p>}
-              {s.body && <div class="prose block__body" data-reveal style="--d:1">{s.body.map((para) => <p>{para}</p>)}</div>}
+              {s.body && <div class="prose block__body" data-reveal style="--d:1">{s.body.map((para) => <p>{para.split(/(https:\/\/[^\s),]+)/).map((bit) => bit.startsWith('https://') ? <a class="link block__url" href={bit} rel="noopener">{bit.replace('https://', '')}</a> : bit)}</p>)}</div>}
             </div>
           </header>
         )}
@@ -111,9 +120,9 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
             {s.images.map((ref, i) => {
               const im = projectImage(p, ref);
               return (
-                <li class="gallery__item" data-reveal={s.layout === 'full' ? undefined : ''} style={`--d:${i % 4}`}>
+                <li class:list={['gallery__item', { 'is-shared': share(s, i) }]} data-reveal={s.layout === 'full' ? undefined : ''} style={`--d:${i % 4};--r:${(im.w / im.h).toFixed(4)}`}>
                   <a class="gallery__link" href={largest(im.key)} data-lightbox data-cursor="Zoom">
-                    <Img img={im} alt={im.alt} sizes={sizesFor(s.layout, s.cols, s.size)} />
+                    <Img img={im} alt={im.alt} sizes={share(s, i) ? '(min-width: 900px) 55vw, 100vw' : sizesFor(s.layout, s.cols, s.size)} />
                   </a>
                 </li>
               );
@@ -188,7 +197,7 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
     <a class="next__link" href={projectUrl(next)} data-cursor="Next">
       <p class="label">Next project</p>
       <div class="next__grid">
-        <h2 class="next__title">{next.title}</h2>
+        <h2 class:list={['next__title', { 'is-long': next.title.length > 10 }]}>{next.title}</h2>
         <div class="next__media" style={`--accent-bg:${next.accent}`}>
           <Img img={nextImg} alt="" sizes="(min-width: 900px) 40vw, 94vw" />
         </div>
@@ -237,6 +246,11 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
   /* Full-width case studies: boards run edge to edge with no gaps between them. */
   .project__hero--full .project__hero-media { border-radius: 0; }
   .block--full .gallery { gap: 0; }
+  @media (min-width: 900px) {
+    .block--full .gallery--full { display: flex; flex-wrap: wrap; }
+    .block--full .gallery__item { flex: 0 0 100%; }
+    .block--full .gallery__item.is-shared { flex: var(--r) 1 0; min-width: 30%; }
+  }
   .block--full .gallery__link { border-radius: 0; }
   .block--full .gallery__link::after { display: none; }
   .block--full .gallery__link:hover :global(img) { transform: none; }
@@ -274,6 +288,7 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
   .block__title { max-width: 20ch; }
   .block__text { color: var(--ink-2); max-width: 60ch; font-size: var(--step-1); line-height: 1.45; letter-spacing: -0.01em; }
   .block--text .block__head { margin-bottom: 0; }
+  .block__url { overflow-wrap: anywhere; }
   .block__body { font-size: var(--step-1); line-height: 1.5; letter-spacing: -0.01em; }
 
   .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--gutter); }
@@ -334,6 +349,7 @@ const sizesFor = (layout: string | undefined, cols = 3, size?: string) =>
     line-height: 0.86;
     transition: color 400ms;
   }
+  .next__title.is-long { font-size: clamp(2.4rem, 5.6vw, 6.6rem); line-height: 0.92; }
   .next__media { grid-column: 8 / -1; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--accent-bg); }
   .next__media :global(img) { width: 100%; height: 100%; object-fit: contain; transition: transform 1000ms var(--ease-out); }
   .next__link:hover .next__media :global(img) { transform: scale(1.04); }

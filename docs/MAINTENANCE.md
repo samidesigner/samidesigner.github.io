@@ -48,7 +48,7 @@ If the tick turns into a red cross, open it: the message at the bottom says exac
    image-01 | Front of the packaging on a white table
    image-02 | Logo in green on cream
    ```
-6. Tick **Published** when it's ready, and **Featured** if it should appear on the home page.
+6. Tick **Published** when it's ready. Every published project appears on the home page wall and on the Work page. **Featured** only affects the "page not found" page.
 7. Click **Download updated projects.json**.
 8. On github.com, open `src/data/projects.json`, click the three dots → **Upload files** in the same folder (or open the file, click the pencil, select all, paste the new content) and commit.
 
@@ -65,7 +65,7 @@ Copy an existing project block in `src/data/projects.json`, paste it at the end 
 | `categories` | Used for the filters. Use: Brand Identity, Social Media, Campaigns, Print & Packaging, UI/UX, Web Design, Presentations, Editorial, Motion |
 | `summary` | Two sentences under the cover |
 | `deliverables`, `tools` | Lists. Leave `[]` to hide |
-| `featured` | `true` shows it on the home page |
+| `featured` | `true` makes it one of the projects suggested on the "page not found" page |
 | `order` | Position. 1 is first |
 | `published` | `false` hides it everywhere |
 | `accent` | Background colour behind the cover, like `#E8E0D2` |
@@ -87,7 +87,7 @@ Hidden projects: set `"published": false` to take a project off the site without
 ## 3. Reorder, feature or hide projects
 
 - **Order:** change the `order` numbers, or use the ↑ ↓ arrows in the Portfolio Manager.
-- **Home page:** every published project is listed there in `order`. Add `"homeImage": "slide-06"` to show a different picture in that list than on the Work page. `"featured": true` only decides which projects the "page not found" page suggests.
+- **Home page:** every published project is on the wall that opens the page, in `order`. Each one needs a 3:2 picture called `card` (2400 x 1600) that shows the design whole, because the tiles are exactly 3:2. `"featured": true` only decides which projects the "page not found" page suggests.
 - **Hide without deleting:** `"published": false`.
 
 ---
@@ -107,10 +107,11 @@ Everything is in `src/data/profile.json`:
 - `contact.whatsapp`: add your number in international format (for example `+923001234567`) to show a WhatsApp link. Leave it `""` to hide it.
 - `social`: LinkedIn, Behance… Add Instagram the same way: `{ "label": "Instagram", "url": "https://instagram.com/yourname" }`. Links with an empty URL are hidden.
 - `availability`: the line with the green dot.
-- `hero`: the statement on the opening screen and the introduction that follows it.
-- **Opening screen:** a short camera flight through three projects. Keep it at three: more made first-time visitors scroll too long before they reached the point. The last scene must be one that ends in daylight (Long Stay), because the introduction rises out of it. Each scene is one picture in `public/fly/` (`<project>-l.webp`, a smaller `-s.webp` for phones, and `-d.webp`, a depth map for the slight movement with the pointer). `src/data/fly.json` holds the order, the framing on wide and tall screens, and the opening the camera flies through, in pixels of the picture. Openings that aren't a simple shape also have a mask (`-m.webp`) and `"mask": true`. The drawing itself is in `src/scripts/fly.ts`. Browsers without WebGL 2, and visitors who prefer reduced motion, see the same pictures one after another. A new scene needs a picture with an opening in it, so ask for help with that one.
+- `hero`: the statement on the first screen and the introduction under it.
+- **First screen:** `src/components/Wall.astro` shows every project at once. Four projects get a large tile (the `big` list at the top of the file). On a computer the wall is 8 columns by 5 rows, or 7 by 6 on squarer screens, and it is laid out for 20 projects: with more or fewer, change the columns, the large tiles or the two extra tiles (showreel and list) so that no holes are left. Phones and tablets adapt by themselves. Do not bring back an opening that depends on scrolling.
 - **Opening screen, smoothness:** the first picture is on the page as a normal image and the flight takes over once it is ready. When scrolling stops between two projects, the camera finishes the move by itself. Slower machines get a smaller canvas automatically.
-- **"What do you need?" on the home page:** the six services, each answered with one project. The words, project, picture and colour are in `src/lib/needs.ts`. The contact form and the buttons in the footer use the same list, so a change there shows everywhere.
+- **"What do you need?":** the six services light up the matching projects on the wall. The words, category, project, picture and colour are in `src/lib/needs.ts`. The contact form and the buttons in the footer use the same list, so a change there shows everywhere.
+- **"Up close":** the detail pictures on the home page are listed at the top of `src/pages/index.astro`, in rows of four.
 - **"Four to start with":** the four projects are named at the top of `src/pages/index.astro`. Every other project is on the Work page.
 - **Contact form:** `src/components/ContactModal.astro`. The picture beside the fields is always shown whole, at its own proportions, so any landscape picture works. Any link to `#contact` opens it. Add `data-need="Packaging"` to a link and the form opens with that choice ticked.
 - **Films on phones:** next to `name.mp4` there can be a lighter `name-sm.mp4` (about 960 px) in `public/media/`. Phones then use it by themselves. When you replace a film, replace or delete its `-sm` file too, or phones keep showing the old one.

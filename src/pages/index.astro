@@ -1,20 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
-import Fly from '../components/Fly.astro';
+import Wall from '../components/Wall.astro';
 import Reel from '../components/Reel.astro';
-import Needs from '../components/Needs.astro';
-import { profile, projects, byId, projectUrl, url, image, hasSmall } from '../lib/site';
+import { profile, byId, projectUrl, url, image, type ImageData } from '../lib/site';
 
-// The home page is short on purpose: an opening, "What do you need?", four picked
-// projects, client work, contact. Everything else is one tap away on the Work page.
-const picks = ['merle', 'red-tape', 'standing', 'due'].map((id) => byId(id)!).filter(Boolean);
+// The home page shows everything at once: all projects on one wall, a short
+// introduction, details up close, client work, contact. Nothing here depends on scrolling.
+const close: [string, string, string][][] = [
+  [['merle', 'slide-14', 'Grey egg boxes with a speckled egg inside.'], ['knuckle', 'slide-05', 'Nine seed packets with a bright picture on each.'], ['both-ends', 'slide-07', 'Two phones and a bank card, half yellow and half blue.'], ['inn', 'slide-09', 'Sleeper train tickets in cream and dark green.']],
+  [['till-two', 'slide-06', 'Four drink cans in a yellow clip.'], ['red-tape', 'slide-09', 'A roll of red tickets unrolling on concrete.'], ['pillar', 'slide-13', 'Salt boxes stacked in a pink crate, seen from above.'], ['ajar', 'slide-09', 'A checklist, a red staff badge and a reception bell.']],
+  [['overcast', 'slide-07', 'A faded billboard against the sky, the bottles still in colour.'], ['standing', 'slide-10', 'White business cards on a yellow legal pad.'], ['other-foot', 'slide-08', 'Two printed repair tickets with cut lines.'], ['due', 'slide-06', 'An open annual report filled with date stamps.']],
+];
+const rows = close.map((r) => r.flatMap(([id, src, alt]) => {
+  const p = byId(id);
+  return p ? [{ p, alt, img: image(`projects/${id}/${src}`) as ImageData }] : [];
+}));
+
 const client = byId('vitruvia');
-const post = (n: number) => image(`projects/vitruvia/singles-${String(n).padStart(2, '0')}`);
-const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r) => r.map(post));
+const posts = [1, 2, 4, 7, 3, 12, 8, 13, 9, 16, 10, 20].map((n) => image(`projects/vitruvia/singles-${String(n).padStart(2, '0')}`));
 ---
-<Base>
-  <Fly />
+<Base bodyClass="home">
+  <Wall />
 
   <section class="say wrap" aria-label="Introduction">
     <p class="say__text">{profile.hero.intro}</p>
@@ -24,136 +31,69 @@ const rows = [[1, 5, 9, 13, 17, 21, 3, 7], [2, 6, 10, 14, 18, 22, 4, 8]].map((r)
     </div>
   </section>
 
-  <Needs />
-
-  <section class="picks wrap" aria-labelledby="picks-title">
-    <div class="picks__top">
-      <h2 id="picks-title" class="h2">Four to start with</h2>
-      <a class="link picks__all" href={url('work/')}>See all {projects.length} projects</a>
-    </div>
-    <ul class="picks__list" role="list">
-      {picks.map((p) => (
-        <li>
-          <a class="pick" href={projectUrl(p)} data-film={hasSmall(`media/${p.id}-film.mp4`) ? url(`media/${p.id}-film-sm.mp4`) : undefined}>
-            <span class="pick__pic" style={`background:${p.accent}`}><Img img={image(`projects/${p.id}/card`)} alt={p.cover.alt} sizes="(min-width: 761px) 56vw, 100vw" /></span>
-            <h3 class="pick__title">{p.title}</h3>
-            <p class="pick__sub">{p.subtitle}</p>
-          </a>
-        </li>
+  <section class="near" aria-labelledby="near-title">
+    <h2 id="near-title" class="h2 wrap">Up close</h2>
+    <div class="near__rows">
+      {rows.map((r) => (
+        <ul class="near__row" role="list">
+          {[r.slice(0, 2), r.slice(2)].map((pair) => (
+            <li class="near__pair" style={`--r:${pair.reduce((n, { img }) => n + img.w / img.h, 0).toFixed(4)}`}>
+              {pair.map(({ p, alt, img }) => (
+                <a href={projectUrl(p)} aria-label={`${p.title}: ${alt}`} data-cursor={p.title} style={`--r:${(img.w / img.h).toFixed(4)}`}><Img img={img} alt="" sizes="(min-width: 761px) 34vw, 62vw" /></a>
+              ))}
+            </li>
+          ))}
+        </ul>
       ))}
-    </ul>
-    <p class="picks__end"><a class="btn" href={url('work/')}>See all {projects.length} projects</a></p>
+    </div>
   </section>
 
   {client && (
-    <section class="wall" aria-labelledby="wall-title">
-      <a class="wall__link" href={projectUrl(client)} data-cursor="Open project">
-        <div class="wall__rows" aria-hidden="true">
-          {rows.map((r, i) => (
-            <div class="wall__row" data-shift={i ? '1' : '-1'}>
-              {r.map((im) => <div class="wall__post"><Img img={im} alt="" sizes="(min-width: 900px) 18vw, 52vw" /></div>)}
-            </div>
-          ))}
+    <section class="client" aria-labelledby="client-title">
+      <a class="client__link wrap" href={projectUrl(client)} data-cursor="Open project">
+        <div class="client__text">
+          <h2 id="client-title" class="client__title">{client.title}</h2>
+          <p>{client.subtitle}. All of it real client work.</p>
+          <p class="client__more"><span class="link">See the project</span></p>
         </div>
-        <div class="wall__foot wrap">
-          <h2 id="wall-title" class="wall__title">{client.title}</h2>
-          <p class="wall__text">{client.subtitle}. All of it real client work.</p>
+        <div class="client__posts" aria-hidden="true">
+          {posts.map((im) => <Img img={im} alt="" sizes="(min-width: 901px) 12vw, 31vw" />)}
         </div>
       </a>
     </section>
   )}
 </Base>
 
-<script>
-  // With a mouse, a picked project shows its film while the pointer rests on it.
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLElement>('[data-film]').forEach((a) => {
-      let video: HTMLVideoElement | null = null, wait = 0;
-      a.addEventListener('pointerenter', () => {
-        wait = window.setTimeout(() => {
-          if (!video) {
-            video = Object.assign(document.createElement('video'), { src: a.dataset.film!, muted: true, loop: true, playsInline: true });
-            video.setAttribute('aria-hidden', 'true');
-            video.addEventListener('playing', () => a.classList.add('is-playing'));
-            a.querySelector('.pick__pic')!.append(video);
-          }
-          video.currentTime = 0;
-          video.play().catch(() => {});
-        }, 160);
-      });
-      a.addEventListener('pointerleave', () => { clearTimeout(wait); a.classList.remove('is-playing'); video?.pause(); });
-    });
-  }
-  // Browsers with scroll timelines move the client posts in CSS (see .wall__row), without any script.
-  const rows = CSS.supports('animation-timeline: view()') || matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : [...document.querySelectorAll<HTMLElement>('[data-shift]')];
-  if (rows.length) {
-    let queued = false;
-    const paint = () => {
-      queued = false;
-      rows.forEach((el) => {
-        const r = el.parentElement!.getBoundingClientRect();
-        if (r.top > innerHeight || r.bottom < 0) return;
-        const p = (innerHeight - r.top) / (innerHeight + r.height);
-        el.style.transform = `translate3d(${(Number(el.dataset.shift) * (p - 0.5) * 34).toFixed(2)}vw,0,0)`;
-      });
-    };
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-    paint();
-  }
-</script>
-
 <style>
-  .say { display: grid; gap: clamp(1.8rem, 3vw, 3rem) var(--gutter); padding-block: clamp(5rem, 16svh, 9rem) clamp(4rem, 12svh, 7.5rem); }
-  /* The introduction rises into the daylight at the end of the flight. */
-  :global(.fly.is-live) ~ .say { position: relative; z-index: 2; margin-top: -58svh; transition: opacity 420ms linear; }
-  :global(.fly.is-live:not(.is-day)) ~ .say { opacity: 0; transition-duration: 160ms; }
-  :global(.contact) { margin-top: 0; }
-  .say__text { font-size: clamp(1.5rem, 1.05rem + 1.9vw, 3.1rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.14; max-width: 31ch; text-wrap: pretty; }
+  :global(main ~ .contact.contact) { margin-top: 0; }
+  /* The wall runs edge to edge, so on a very wide screen everything else keeps to the same edges. */
+  :global(.home .wrap) { max-width: none; }
+
+  .say { display: grid; gap: clamp(1.8rem, 3vw, 3rem) var(--gutter); padding-block: clamp(3rem, 4.6vw, 5rem) clamp(4rem, 8vw, 8rem); }
+  .say__text { font-size: clamp(1.45rem, 1.05rem + 1.7vw, 2.8rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.16; max-width: 38ch; text-wrap: pretty; }
   .say__more { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.4rem; }
-  .say__about { font-weight: 500; }
-  @media (min-width: 1101px) {
-    .say { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; }
-    .say__more { flex-direction: column; align-items: flex-start; }
-  }
+  .say__about { font-weight: 600; }
+  /* The showreel already has its own tile on the wall at these sizes. */
+  @media (hover: hover) and (min-width: 1240px), (max-width: 640px) { .say__more :global(.reel) { display: none; } }
 
-  .picks { padding-block: clamp(4.5rem, 9vw, 9rem); }
-  .picks__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 2rem; padding-bottom: clamp(1.6rem, 3vw, 3rem); }
-  .picks__all { font-weight: 600; }
-  .picks__list { display: grid; gap: clamp(2.2rem, 3.6vw, 4rem) var(--gutter); }
-  .pick { display: block; }
-  .pick__pic { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 2; }
-  .pick__pic :global(img), .pick__pic :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .pick__pic :global(video) { opacity: 0; transition: opacity 260ms linear; }
-  .pick.is-playing .pick__pic :global(video) { opacity: 1; }
-  .pick__title { margin-top: 0.9rem; font-size: var(--step-2); font-weight: 740; letter-spacing: -0.035em; line-height: 1.05; }
-  .pick__sub { margin-top: 0.25rem; font-size: var(--step-0); line-height: 1.4; color: var(--muted); }
-  .pick:hover .pick__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
-  .picks__end { margin-top: clamp(2.4rem, 4vw, 4rem); }
-  @media (min-width: 761px) {
-    /* Wide, narrow, narrow, wide, with the titles on one line. Every picture keeps its own proportions. */
-    .picks__list { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
-    .picks__list li:nth-child(4n + 1), .picks__list li:nth-child(4n) { grid-column: span 7; }
-    .picks__list li:nth-child(4n + 2), .picks__list li:nth-child(4n + 3) { grid-column: span 5; }
-    .picks__end { display: none; }
-  }
+  /* Every row fills the width and every picture keeps its own shape. */
+  .near h2 { padding-bottom: clamp(1.2rem, 2.2vw, 2.2rem); }
+  .near__rows, .near__row, .near__pair { display: flex; gap: clamp(0.4rem, 0.6vw, 0.75rem); }
+  .near__rows { flex-direction: column; padding-inline: clamp(0.4rem, 0.6vw, 0.75rem); }
+  .near__pair, .near__pair a { flex: var(--r) 1 0; min-width: 0; }
+  .near__pair a { display: block; overflow: hidden; }
+  .near__pair :global(img) { width: 100%; height: auto; aspect-ratio: var(--r); transition: transform 700ms var(--ease-out); }
+  @media (hover: hover) { .near__pair a:hover :global(img) { transform: scale(1.03); } }
+  @media (max-width: 760px) { .near__row { flex-direction: column; } .near__pair { flex: none; } }
 
-  .wall { position: relative; background: #dfe7ef; color: #0f1d5c; overflow: hidden; }
-  .wall__link { display: block; padding-block: clamp(3rem, 7vw, 7rem) clamp(2.5rem, 5vw, 5rem); }
-  .wall__rows { display: grid; gap: clamp(0.75rem, 1.4vw, 1.5rem); transform: rotate(-4deg) scale(1.06); }
-  .wall__row { display: flex; gap: clamp(0.75rem, 1.4vw, 1.5rem); width: max-content; margin-left: -34vw; will-change: transform; }
-  .wall__row:nth-child(2) { margin-left: -46vw; }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .wall__rows { view-timeline: --wall block; }
-      .wall__row { --to: -17vw; animation: wall-shift linear both; animation-timeline: --wall; }
-      .wall__row:nth-child(2) { --to: 17vw; }
-      @keyframes wall-shift { from { transform: translate3d(calc(var(--to) * -1), 0, 0); } to { transform: translate3d(var(--to), 0, 0); } }
-    }
-  }
-  @media (min-width: 901px) { .wall__row, .wall__row:nth-child(2) { margin-left: -23vw; } }
-  .wall__post { width: clamp(11.5rem, 17.5vw, 25rem); aspect-ratio: 4 / 5; background: #fff; overflow: hidden; }
-  .wall__post :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .wall__foot { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding-top: clamp(3.4rem, 5.5vw, 6rem); }
-  .wall__title { font-size: clamp(2.6rem, 6vw, 7rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.86; max-width: 9ch; }
-  .wall__text { max-width: 26ch; font-size: var(--step-1); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+  .client { margin-top: clamp(4.5rem, 9vw, 9rem); background: #dfe7ef; color: #0f1d5c; }
+  .client__link { display: grid; gap: clamp(1.8rem, 3.4vw, 3.6rem) var(--gutter); padding-block: clamp(3rem, 6vw, 6rem); }
+  .client__title { font-size: clamp(2.1rem, 2.9vw, 3.6rem); font-weight: 780; letter-spacing: -0.05em; line-height: 0.95; }
+  .client__text p { margin-top: 1.1rem; max-width: 27ch; font-size: var(--step-1); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+  .client__text .client__more { font-weight: 640; font-size: var(--step-0); }
+  .client__posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.4rem, 0.8vw, 0.9rem); }
+  .client__posts :global(img) { width: 100%; height: auto; }
+  @media (min-width: 641px) { .client__posts { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .client__posts :global(img:nth-child(n + 10)) { display: none; } }
+  @media (min-width: 1101px) { .client__link { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } .client__text { display: flex; flex-direction: column; } .client__text .client__more { margin-top: auto; } }
 </style>

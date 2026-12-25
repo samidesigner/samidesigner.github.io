@@ -104,7 +104,7 @@ export function projectUrl(p: Project) {
 }
 
 export function categoriesInUse(): string[] {
-  const preferred = ['Brand Identity', 'Campaigns', 'Social Media', 'Print & Packaging', 'Editorial', 'UI/UX', 'Web Design', 'Presentations', 'Motion'];
+  const preferred = ['Brand Identity', 'Print & Packaging', 'Campaigns', 'Social Media', 'Exhibition', 'Editorial', 'UI/UX', 'Web Design', 'Presentations', 'Motion'];
   const used = new Set(projects.flatMap((p) => p.categories));
   return [...preferred.filter((c) => used.has(c)), ...[...used].filter((c) => !preferred.includes(c))];
 }
