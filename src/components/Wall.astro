@@ -31,17 +31,18 @@ const tiles = projects.map((p) => {
   <script is:inline>
     // The tiles are dealt out once per visit, so they wait for that before they are shown.
     (function () { try {
-      if (sessionStorage.getItem('dealt') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (document.documentElement.classList.contains('in-room') || sessionStorage.getItem('dealt') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var h = document.documentElement; h.classList.add('is-dealing');
       setTimeout(function () { h.classList.remove('is-dealing'); }, 2600);
     } catch (e) {} })();
   </script>
   <div class="wall__text">
-    <h1 class="wall__title">{profile.hero.statement}</h1>
+    <h2 class="wall__title">{profile.hero.statement}</h2>
     <p class="wall__who">I’m Sami Ullah, a graphic and UI/UX designer. Every picture here is a project you can open.</p>
     <p class="wall__acts">
       <a class="btn" href="#contact" data-wall-start>Start a project</a>
       <a class="link wall__all" href={url('work/')} data-wall-all data-all={`See all ${projects.length}`}>See all {projects.length}</a>
+      <button type="button" class="link wall__room" data-front="room">Walk the gallery</button>
       <button type="button" class="wall__still" data-wall-still aria-label="Pause the films" title="Pause the films" hidden>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="on" d="M2.5 1h3v12h-3zM8.5 1h3v12h-3z" fill="currentColor"/><path class="off" d="M3 1l10 6-10 6z" fill="currentColor"/></svg>
       </button>
@@ -53,10 +54,10 @@ const tiles = projects.map((p) => {
     <p class="sr-only" role="status" data-wall-status></p>
   </div>
   <ul class="wall__tiles" role="list" data-wall-tiles data-wide={wide} data-small={small}>
-    {tiles.map((t, i) => (
+    {tiles.map((t) => (
       <li class:list={['tile', `tile--${t.size}`]} data-id={t.p.id} data-size={t.size} data-tour={tour.includes(t.p.id) && t.film ? tour.indexOf(t.p.id) : undefined} data-cats={t.cats} style={`--c:${t.p.accent}`}>
         <a class="tile__link" href={projectUrl(t.p)} data-film={t.film} style={`--bg:${t.bg}`}>
-          <span class="tile__pic"><Img img={image(`projects/${t.p.id}/${t.p.card || t.p.cover.src}`)} alt="" sizes={t.size === 's' ? small : wide} eager={i < 6} first={i === 0} /></span>
+          <span class="tile__pic"><Img img={image(`projects/${t.p.id}/${t.p.card || t.p.cover.src}`)} alt="" sizes={t.size === 's' ? small : wide} /></span>
           <span class="tile__cap"><strong>{t.p.title}</strong> <span>{t.p.subtitle}</span></span>
         </a>
       </li>
@@ -259,6 +260,9 @@ const tiles = projects.map((p) => {
   .wall__who { line-height: 1.4; text-wrap: pretty; }
   .wall__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
   .wall__all { font-weight: 600; }
+  .wall__room { display: none; font-weight: 600; }
+  :global(.can-room) .wall__room { display: inline-block; }
+  :global(.in-room) .wall { display: none !important; }
   .wall__needs { line-height: 1.75; }
   .wall__needs span { color: var(--muted); margin-right: 0.35em; }
   .wall__needs a { display: inline-block; margin-right: 1.2em; font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; text-decoration-color: rgba(11, 11, 11, 0.28); }
@@ -299,7 +303,7 @@ const tiles = projects.map((p) => {
     .wall__who { font-size: clamp(0.94rem, 3.1cqi, 1.3rem); margin-top: clamp(0.7rem, 3.4cqb, 1.4rem); max-width: 44ch; }
     .wall__acts { margin-top: clamp(0.8rem, 4cqb, 1.6rem); }
     .wall__needs { font-size: clamp(0.9rem, 2.9cqi, 1.2rem); margin-top: auto; }
-    .tile__cap { position: absolute; left: 0; right: 0; top: 100%; padding: 0.4rem 0.5rem 0.5rem; background: #fff; font-size: 0.66rem; opacity: 0; }
+    .tile__cap { position: absolute; left: 0; right: 0; top: 100%; padding: 0.4rem 0.5rem 0.5rem; background: var(--paper); font-size: 0.66rem; opacity: 0; }
     .tile:is(.tile--a, .tile--b, .tile--c, .tile--d) .tile__cap { font-size: 1rem; padding: 0.6rem 0.8rem 0.75rem; }
     .tile__link { position: relative; transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform 380ms var(--ease-out); }
     .tile:hover, .tile:focus-within { z-index: 5; opacity: 1; }

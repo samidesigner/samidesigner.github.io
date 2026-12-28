@@ -1,10 +1,13 @@
 ---
 import Monogram from './Monogram.astro';
 import { url, profile } from '../lib/site';
+// "#gallery" is the front page with the gallery open, also for someone who chose the wall of all projects before.
+const to = (h: string) => (h === '#gallery' ? url('') + h : h.startsWith('#') ? h : url(h));
 const path = Astro.url.pathname;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rel = path.startsWith(base) ? path.slice(base.length) : path;
 const links = [
+  { href: '#gallery', label: 'Gallery', active: rel === '/' || rel === '' },
   { href: 'work/', label: 'Work', active: rel.startsWith('/work') },
   { href: 'about/', label: 'About', active: rel.startsWith('/about') },
 ];
@@ -20,7 +23,7 @@ const menu = [...links, { href: '#contact', label: 'Contact', active: false }];
       <ul role="list">
         {links.map((l) => (
           <li>
-            <a href={l.href.startsWith('#') ? l.href : url(l.href)} class:list={['nav__link', { 'is-active': l.active }]} aria-current={l.active ? 'page' : undefined}>
+            <a href={to(l.href)} class:list={['nav__link', { 'is-active': l.active }]} aria-current={l.active ? 'page' : undefined}>
               {l.label}
             </a>
           </li>
@@ -40,10 +43,9 @@ const menu = [...links, { href: '#contact', label: 'Contact', active: false }];
   <div class="mobile-menu" id="mobile-menu" data-menu hidden>
   <nav class="wrap mobile-menu__inner" aria-label="Mobile">
     <ul role="list">
-      <li style="--i:0"><a href={url('')} aria-current={rel === '/' ? 'page' : undefined}>Home</a></li>
       {menu.map((l, i) => (
-        <li style={`--i:${i + 1}`}>
-          <a href={l.href.startsWith('#') ? l.href : url(l.href)} aria-current={l.active ? 'page' : undefined}>{l.label}</a>
+        <li style={`--i:${i}`}>
+          <a href={to(l.href)} aria-current={l.active ? 'page' : undefined}>{l.label}</a>
         </li>
       ))}
     </ul>
@@ -69,13 +71,14 @@ const menu = [...links, { href: '#contact', label: 'Contact', active: false }];
     backdrop-filter: blur(14px) saturate(1.2);
     box-shadow: 0 1px 0 var(--line);
   }
+  /* In the gallery the room itself fades out behind the header. */
+  :global(html.in-room:not(.menu-open)) .site-header:not(.is-scrolled) { box-shadow: none; }
   @media (max-width: 860px), (hover: none) {
     .site-header.is-scrolled { background: color-mix(in srgb, var(--paper) 97%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   :global(html[data-over-dark]:not(.menu-open)) .site-header { --ink: #ffffff; --paper: #0b0b0b; --line: rgba(255, 255, 255, 0.16); --line-strong: rgba(255, 255, 255, 0.5); }
   /* Over a project's dark title the header turns light. */
   :global(html[data-hero='dark']:not(.menu-open)) .site-header { --ink: #ffffff; --paper: #0b0b0b; --line-strong: rgba(255, 255, 255, 0.5); --accent-ink: #fff; color: var(--ink); }
-  :global(html[data-hero='dark']:not(.menu-open)) .site-header .nav__link.is-active::before { background: currentColor; }
   /* Over a project's coloured title the header has no bar of its own. */
   :global(html[data-hero]) .site-header.is-scrolled { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   .site-header.is-hidden { transform: translateY(-100%); }
@@ -104,15 +107,6 @@ const menu = [...links, { href: '#contact', label: 'Contact', active: false }];
     transition: transform var(--t-hover) var(--ease-out);
   }
   .nav__link:hover::after, .nav__link.is-active::after { transform: scaleX(1); transform-origin: left; }
-  .nav__link.is-active::before {
-    content: '';
-    position: absolute;
-    left: -0.8rem; top: 50%;
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
-    transform: translateY(-50%);
-  }
   .site-header__end { display: flex; align-items: center; gap: 0.75rem; }
   .menu-btn { display: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); place-items: center; }
   .menu-btn__lines { display: grid; gap: 5px; width: 16px; }

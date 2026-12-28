@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
+import Gallery from '../components/Gallery.astro';
 import Wall from '../components/Wall.astro';
 import Reel from '../components/Reel.astro';
 import { profile, byId, projectUrl, url, image, type ImageData } from '../lib/site';
 
-// The home page shows everything at once: all projects on one wall, a short
+// The home page opens in a gallery to walk through, or on a wall with all projects at
+// once, whichever the visitor prefers. After it: a short
 // introduction, details up close, client work, contact. Nothing here depends on scrolling.
 const close: [string, string, string][][] = [
   [['merle', 'slide-14', 'Grey egg boxes with a speckled egg inside.'], ['knuckle', 'slide-05', 'Nine seed packets with a bright picture on each.'], ['both-ends', 'slide-07', 'Two phones and a bank card, half yellow and half blue.'], ['inn', 'slide-09', 'Sleeper train tickets in cream and dark green.']],
@@ -21,6 +23,8 @@ const client = byId('vitruvia');
 const posts = [1, 2, 4, 7, 3, 12, 8, 13, 9, 16, 10, 20].map((n) => image(`projects/vitruvia/singles-${String(n).padStart(2, '0')}`));
 ---
 <Base bodyClass="home">
+  <h1 class="sr-only">{profile.name}, graphic and UI/UX designer</h1>
+  <Gallery />
   <Wall />
 
   <section class="say wrap" aria-label="Introduction">

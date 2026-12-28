@@ -174,3 +174,23 @@ The repository is public. Never upload:
 ## CV
 
 The CV that visitors download is `public/resume/Sami-Ullah-CV.pdf`. Its source is `tools/cv/cv.html`: edit the text, open the file in Chrome, then Print, Save as PDF, A4, no margins, background graphics on, and save it over the PDF. Keep it at two pages, and keep the jobs and dates the same as in `src/data/profile.json`, which the About page uses.
+
+## The gallery on the front page
+
+The front page opens in two round rooms with all projects on their walls. "See all 20 at once"
+changes to the wall of all projects, and the site remembers the choice. Visitors whose computer
+can't draw the rooms get the wall by itself.
+
+- **Which project hangs where:** the `hang` list at the top of `src/components/Gallery.astro`.
+  The number is the place on the wall, counted to the right from the lettering. Room 1 has places
+  1 to 11 (10 is the door), room 2 has 1 to 13 (7 is the door). A published project without a
+  place stops the build with a message that names it.
+- **Picture, title and text** come from `src/data/projects.json`, like everywhere else.
+- **How it works:** `src/scripts/gallery/rooms.ts` builds the shape of the rooms, `gl.ts` holds the
+  drawing code and `gallery.ts` moves the visitor around. No library is used.
+- **The light** in `public/gallery/light-1.webp` and `light-2.webp` is calculated once with
+  `tools/gallery/light.cpp`. Its first lines say how. Run it again only if the shape of a room
+  changes; `rooms.ts` and `light.cpp` describe the same rooms and must match.
+- **First stills:** `public/gallery/first.webp` (2160 x 1080) and `first-tall.webp` (780 x 1600) are
+  shown until the room is ready. If the first pictures change, open the page at those sizes, run
+  `__gallery.still(true)` in the browser console and save the picture that it returns.
